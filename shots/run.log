@@ -28484,3 +28484,49 @@ DONE-REPAIR
 START 2026-12-25T23:36:24Z
 job 9d7266fe5d87240cd144f0a4507eca55 mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-25T23:38:34Z
+job 9d7266fe5d87240cd144f0a4507eca55 mode=repair
+=== fetch apk
+using the apk committed in the repo
+882f6b3820d34ebdaa5d8cfed6e0f94f  app.apk
+-rw-r--r-- 1 runner runner 30217 Dec 25 23:38 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+prep 1 stored=2
+prep 2 stored=3
+prep 3 stored=3
+prep 4 stored=5
+prep 5 stored=6
+prep 6 stored=8
+prep 7 stored=10
+prep 8 stored=14
+prep stopped with 17 stored
+--- repair prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="scheduleError">java.lang.SecurityException: android.permission.ACCESS_NETWORK_STATE required for jobs with a connectivity constraint</string>
+    <string name="scheduleResult">threw</string>
+</map>
+--- jobscheduler grep:
+    10209:com.instinct.quran2=false
+    TopAppTimer{<0>com.instinct.quran2} started at 59244 (141906ms ago)
+      com.instinct.quran2.MainActivity
+  10209: {com.instinct.quran2}
