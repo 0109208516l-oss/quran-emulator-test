@@ -1,11 +1,11 @@
-# trigger 10
+# trigger 11
 name: proof
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
