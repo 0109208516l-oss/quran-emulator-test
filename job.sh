@@ -503,7 +503,16 @@ fi
 if [ "$MODE" = "repair" ]; then
   REC=fares
   download_all $REC || { echo "download could not start"; push_shots "repair-nodl"; exit 1; }
-  wait_library $REC 114 200 || { echo "library never completed"; push_shots "repair-partial"; exit 1; }
+  # PROOF8/9 only need the containers they corrupt, so wait for a dozen and stop the queue
+  for w in $(seq 1 45); do
+    n=$(lib_count $REC); echo "prep $w stored=${n:-0}"
+    [ "${n:-0}" -ge 12 ] && break
+    sleep 10
+  done
+  open_list >/dev/null 2>&1
+  tap_text "إيقاف التنزيل" >/dev/null 2>&1
+  sleep 3
+  echo "prep stopped with $(lib_count $REC) stored"
   push_shots "repair-library-ready"
 
   echo "=== PROOF 8: scheduled 12h repair"
@@ -555,12 +564,12 @@ if [ "$MODE" = "repair" ]; then
   push_shots "proof8"
 
   echo "=== PROOF 9: startup self-check"
-  f20=$LIB/$REC/020.enc; f25=$LIB/$REC/025.enc
+  f20=$LIB/$REC/005.enc; f25=$LIB/$REC/009.enc
   b20=$(file_size $f20); b25=$(file_size $f25)
-  echo "PROOF9 before 020=$b20 025=$b25" | tee shots/09-before.txt
-  adb shell "cp $f20 /sdcard/20.bak; dd if=/dev/zero of=$f20 bs=1 count=40 conv=notrunc"
-  adb shell "cp $f25 /sdcard/25.bak; dd if=/dev/zero of=$f25 bs=1 count=64 conv=notrunc"
-  echo "PROOF9 corrupted 020=$(file_size $f20) 025=$(file_size $f25)" | tee -a shots/09-before.txt
+  echo "PROOF9 before 005=$b20 009=$b25" | tee shots/09-before.txt
+  adb shell "cp $f20 /sdcard/05.bak; dd if=/dev/zero of=$f20 bs=1 count=40 conv=notrunc"
+  adb shell "cp $f25 /sdcard/09.bak; dd if=/dev/zero of=$f25 bs=1 count=64 conv=notrunc"
+  echo "PROOF9 corrupted 005=$(file_size $f20) 009=$(file_size $f25)" | tee -a shots/09-before.txt
   UID9=$(adb shell stat -c %u /data/data/$PKG 2>/dev/null | tr -dc '0-9')
   echo "PROOF9 uid=$UID9"
   adb shell am force-stop $PKG > /dev/null 2>&1; sleep 3
@@ -581,7 +590,7 @@ if [ "$MODE" = "repair" ]; then
   adb shell "ls -la /data/data/$PKG/shared_prefs" > shots/09-prefs-dir-after.txt 2>&1
   a20=$(file_size $f20); a25=$(file_size $f25)
   [ -z "$a20" ] && a20=GONE; [ -z "$a25" ] && a25=GONE
-  echo "PROOF9 after 020=$a20 025=$a25"
+  echo "PROOF9 after 005=$a20 009=$a25"
   adb shell "ls -l $f20 $f25" > shots/09-after.txt 2>&1; cat shots/09-after.txt
   adb shell logcat -d -t 800 > shots/09-logcat.txt 2>&1
   grep -a -iE "selfcheck|self-check|الفحص|quran2" shots/09-logcat.txt | tail -20
