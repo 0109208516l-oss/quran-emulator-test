@@ -1,6 +1,7 @@
 + set +e
 + cat
 + adb root
+restarting adbd as root
 + sleep 5
 + adb devices
 List of devices attached
@@ -10,14 +11,41 @@ emulator-5554	device
 35
 + adb shell wm size
 Physical size: 1080x2400
-+ echo EGRESS-IP
-EGRESS-IP
-+ adb shell ping -c 2 -W 3 8.8.8.8
-connect: Network is unreachable
-+ echo EGRESS-HOST
-EGRESS-HOST
-+ adb shell ping -c 2 -W 3 cdn.mp3quran.net
-ping: unknown host cdn.mp3quran.net
++ echo NET-CONNECTIVITY
+NET-CONNECTIVITY
++ adb shell dumpsys connectivity
++ grep -i -E 'NetworkAgentInfo|VALIDATED|Active default' shots/connectivity.txt
++ head -12
+Active default network: 100
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{WIFI CONNECTED extra: } created=2026-12-25T09:13:18.852Z Score(Policies : TRANSPORT_PRIMARY&IS_UNMETERED ; KeepConnected : 0)  created 40058  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::1f7a:680f:14b4:8f9a/64,fec0::b07f:8e63:f3c4:d160/64,fec0::75cb:1eef:e63:6a35/64,10.0.2.16/24 ] DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 OwnerUid: 10171 AdminUids: [10171] SSID: "AndroidWifi" UnderlyingNetworks: Null]}  factorySerialNumber=5}
+  uid/pid:1000/554 activeRequest: null callbackRequest: 13 [NetworkRequest [ LISTEN id=13, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+  uid/pid:1001/1039 activeRequest: null callbackRequest: 60 [NetworkRequest [ LISTEN id=60, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true
+  NetworkOffer [ Provider Id (1) Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&IA&RCS&XCAP&EIMS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&MCX&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED UnderlyingNetworks: Null] Needed by [75, 26, 78, 2, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
+  NetworkOffer [ Provider Id (3) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: CELLULAR|SATELLITE Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&IA&RCS&XCAP&EIMS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&MCX&ENTERPRISE&MMTEL&PRIORITIZE_LATENCY&PRIORITIZE_BANDWIDTH&NOT_BANDWIDTH_CONSTRAINED Specifier: <android.net.MatchAllNetworkSpecifier@0> EnterpriseId: 1&2&3&4&5 UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (8) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&OEM_PAID&OEM_PRIVATE&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> UnderlyingNetworks: Null] Needed by [75, 26, 78, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
+  NetworkOffer [ Provider Id (9) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> UnderlyingNetworks: Null] Needed by [75, 26, 78, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
+  NetworkOffer [ Provider Id (5) Score(Policies : EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by [75, 26, 78, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
+  NetworkOffer [ Provider Id (6) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by [75, 26, 78, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
+  NetworkOffer [ Provider Id (7) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (4) Score(Policies : EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: CELLULAR|SATELLITE Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&IA&RCS&XCAP&EIMS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&MCX&NOT_VCN_MANAGED&ENTERPRISE&MMTEL&PRIORITIZE_LATENCY&PRIORITIZE_BANDWIDTH&NOT_BANDWIDTH_CONSTRAINED Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> EnterpriseId: 1&2&3&4&5 UnderlyingNetworks: Null] Needed by [75, 26, 78, 2, 32, 38, 45, 23, 47, 19, 49, 71, 62, 51, 54, 66, 40, 34, 69, 1, 56, 64, 73, 58]]
++ echo NET-DNS
+NET-DNS
++ adb shell ping -c 1 -W 3 cdn.mp3quran.net
+PING cdn.mp3quran.net (172.67.73.240) 56(84) bytes of data.
+
+--- cdn.mp3quran.net ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
++ echo NET-NC
+NET-NC
++ head -5
++ adb shell 'toybox nc -w 5 cdn.mp3quran.net 80 < /dev/null'
++ adb shell getprop
++ grep -i -E 'dns|net.dns'
++ cat shots/netprops.txt
+[init.svc.mdnsd]: [running]
+[init.svc_debug_pid.mdnsd]: [458]
+[ro.boottime.mdnsd]: [9666621612]
 + adb install -r app.apk
 Performing Streamed Install
 Success
@@ -28,8 +56,8 @@ Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.instinct.quran2/.MainActivity
-TotalTime: 3170
-WaitTime: 3172
+TotalTime: 2106
+WaitTime: 2156
 Complete
 + sleep 14
 + shot 01-open
@@ -71,10 +99,10 @@ STEP tap exact تنزيل
 ++ adb shell uiautomator dump /sdcard/ui.xml
 ++ adb shell cat /sdcard/ui.xml
 ++ python3 /tmp/tap.py تنزيل
-+ c='889 194'
-+ '[' -z '889 194' ']'
-+ set -- 889 194
-+ adb shell input tap 889 194
++ c='868 1250'
++ '[' -z '868 1250' ']'
++ set -- 868 1250
++ adb shell input tap 868 1250
 + sleep 1
 + sleep 3
 + dump
@@ -89,6 +117,34 @@ SHOT 02c-after-tap
 + adb shell dumpsys download
 + adb shell ls -lR /data/data/com.instinct.quran2/files/quran
 + adb logcat -d
++ adb shell content query --uri content://downloads/my_downloads
++ echo DLDB
+DLDB
++ head -20 shots/downloads-db.txt
+No result found.
++ echo 'DIAG screen'
+DIAG screen
++ tap_text تشخيص
+++ coord تشخيص
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py تشخيص
++ c='278 290'
++ '[' -z '278 290' ']'
++ set -- 278 290
++ adb shell input tap 278 290
++ sleep 1
++ sleep 3
++ shot 04-diagnostics
++ adb exec-out screencap -p
++ echo 'SHOT 04-diagnostics'
+SHOT 04-diagnostics
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/04-diag-ui.xml
++ adb logcat -d
 + echo DLSUMMARY
 DLSUMMARY
 + head -40 shots/dl.txt
@@ -98,7 +154,7 @@ FILESTREE
 + head -20 shots/files.txt
 /data/data/com.instinct.quran2/files/quran:
 total 8
-drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 09:04 fares
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 09:13 fares
 
 /data/data/com.instinct.quran2/files/quran/fares:
 total 0
@@ -106,102 +162,108 @@ total 0
 LOGGREP
 + grep -a -i -E 'download|quran|transcod|codec|exception' shots/logcat.txt
 + tail -50
-12-25 09:05:54.200  1449  4241 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
-12-25 09:05:54.200  1449  4241 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
-12-25 09:05:54.284  1449  2266 I SemanticLocation: [Scheduler] Housekeeping Task com.google.android.gms.semanticlocation.mdd.MddDownloadScheduleService.schedule_mdd_task is scheduled to run at cadence bpjz@3fc4359 [CONTEXT service_id=173 ]
-12-25 09:05:54.301  1449  4224 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddDownloadScheduleService.PulpMddRefreshDownloadTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
-12-25 09:05:54.303  1449  4224 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddDownloadScheduleService.RegionMddRefreshDownloadTask is scheduled to run EVERY_6_HOURS [CONTEXT service_id=173 ]
-12-25 09:05:54.312  1449  4230 W ZappDownloader: No successful Zapp module downloads for requested modules [VisionBarcode.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered, MlkitBarcodeUi.optional:242335100800:permitMetered].
-12-25 09:05:55.085  1449  1456 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~2hnnQ-YxNi1d9Y_ttDSBjA==/com.instinct.quran2-Yi5V4ZGDdYdDlB1V0RbH9Q==/base.apk' with 1 weak references
-12-25 09:05:55.453  1221  3611 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.constellation(change count changed - expected 3  but was 2), resolution=null}]
-12-25 09:05:55.456  1221  4254 W PhenotypeFlagCommitter: java.util.concurrent.ExecutionException: alqy: 29501: Stale snapshot for com.google.android.gms.constellation(change count changed - expected 3  but was 2)
-12-25 09:05:55.457  1221  4254 W PhenotypeCommitHelper: java.util.concurrent.ExecutionException: alqy: 29501: Stale snapshot for com.google.android.gms.constellation(change count changed - expected 3  but was 2)
-12-25 09:05:55.509  1221  1642 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
-12-25 09:05:55.802  1221  2019 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
-12-25 09:05:55.853  1449  4226 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
-12-25 09:05:55.853  1449  4226 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
-12-25 09:05:55.853  1449  4226 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
-12-25 09:05:55.853  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
-12-25 09:05:55.853  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
-12-25 09:05:55.853  1449  4226 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
-12-25 09:05:55.858  1449  4226 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
-12-25 09:05:55.858  1449  4226 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
-12-25 09:05:55.858  1449  4226 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
-12-25 09:05:55.858  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
-12-25 09:05:55.858  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
-12-25 09:05:55.859  1449  4226 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
-12-25 09:05:55.859  1449  4226 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
-12-25 09:05:55.859  1449  4226 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
-12-25 09:05:55.859  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
-12-25 09:05:55.859  1449  4226 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
-12-25 09:05:55.940  1221  2359 E gclu    : java.lang.RuntimeException: ManagedChannel allocation site
-12-25 09:05:56.004  1352  1363 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
-12-25 09:05:56.004  1352  1363 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
-12-25 09:05:56.034  1352  1363 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~2hnnQ-YxNi1d9Y_ttDSBjA==/com.instinct.quran2-Yi5V4ZGDdYdDlB1V0RbH9Q==/base.apk' with 1 weak references
-12-25 09:05:56.060  1221  4277 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-25 09:05:56.266  1221  4277 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-25 09:05:56.361  1221  2321 W AlarmManager: java.lang.IllegalArgumentException: alarm "NetworkLocationLocator" has short window length
-12-25 09:05:57.447  1449  4233 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.common.download [CONTEXT service_id=340 ]
-12-25 09:05:57.451  1221  4243 I PTCommittedOperation: Receive new configuration for com.google.android.gms.common.download
-12-25 09:05:57.454  1221  4250 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.common.download [CONTEXT service_id=204 ]
-12-25 09:05:57.454  1221  4250 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.common.download
-12-25 09:05:57.858  1449  4230 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
-12-25 09:05:57.860  1449  4230 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
-12-25 09:05:58.413  1221  3611 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.westworldfeatures#com.google.android.gms(change count changed - expected 1  but was 0), resolution=null}]
-12-25 09:05:58.569  1449  2266 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
-12-25 09:05:58.569  1449  2266 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
-12-25 09:05:58.693  1221  2363 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
-12-25 09:05:58.806  1221  2812 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
-12-25 09:05:59.247  1449  4242 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
-12-25 09:05:59.247  1449  4242 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
-12-25 09:05:59.823  1449  4240 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
-12-25 09:05:59.860  1449  4240 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
+12-25 09:14:28.808  1382  1631 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
+12-25 09:14:28.808  1382  1631 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
+12-25 09:14:29.010  1382  4282 W ZappDownloader: No successful Zapp module downloads for requested modules [MapsCoreDynamite.integ:241610202100800:permitMetered].
+12-25 09:14:29.115  1382  4282 I ChimeraConfigurator: Checking 1 listeners. All downloaded: false
+12-25 09:14:29.211  1170  3737 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-25 09:14:29.256  1382  4280 I Pay     : Requested immediate check to see whether to show pay module downloading complete notification. [CONTEXT service_id=198 ]
+12-25 09:14:29.306  1382  4277 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-25 09:14:29.306  1382  4277 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-25 09:14:29.306  1382  4277 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-25 09:14:29.306  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-25 09:14:29.306  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-25 09:14:29.306  1382  4277 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 09:14:29.307  1382  4277 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-25 09:14:29.307  1382  4277 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-25 09:14:29.307  1382  4277 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-25 09:14:29.307  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-25 09:14:29.307  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-25 09:14:29.311  1382  4277 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-25 09:14:29.311  1382  4277 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+12-25 09:14:29.311  1382  4277 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3226)
+12-25 09:14:29.311  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3209)
+12-25 09:14:29.311  1382  4277 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3151)
+12-25 09:14:29.320  1382  1392 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~O4bAMu6buChDj7uKQXot3g==/com.instinct.quran2--84JBYBDPuSN1T8HswHAsg==/base.apk' with 1 weak references
+12-25 09:14:29.452  1382  4278 I SemanticLocation: [Scheduler] Housekeeping Task com.google.android.gms.semanticlocation.mdd.MddDownloadScheduleService.schedule_mdd_task is scheduled to run at cadence bpjz@7cbb878 [CONTEXT service_id=173 ]
+12-25 09:14:29.458  1382  4280 W ZappDownloader: No successful Zapp module downloads for requested modules [VisionBarcode.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered, MlkitBarcodeUi.optional:242335100800:permitMetered].
+12-25 09:14:29.469  1382  4278 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddDownloadScheduleService.PulpMddRefreshDownloadTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-25 09:14:29.472  1382  4278 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddDownloadScheduleService.RegionMddRefreshDownloadTask is scheduled to run EVERY_6_HOURS [CONTEXT service_id=173 ]
+12-25 09:14:30.507  1170  3069 E gclu    : java.lang.RuntimeException: ManagedChannel allocation site
+12-25 09:14:30.531  1382  4279 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+12-25 09:14:30.531  1382  4279 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+12-25 09:14:30.661  1170  3069 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-25 09:14:30.661  1170  3069 W GLSUser : java.util.concurrent.ExecutionException: bpcw: Parse Proto Exception with response code 400
+12-25 09:14:30.661  1170  3069 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-25 09:14:30.735  1170  2065 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 09:14:30.786  1170  2065 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 09:14:30.931  1170  1905 W AlarmManager: java.lang.IllegalArgumentException: alarm "NetworkLocationLocator" has short window length
+12-25 09:14:30.975  1382  4277 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+12-25 09:14:30.977  1382  4277 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
+12-25 09:14:31.188  1382  4277 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+12-25 09:14:31.188  1382  4277 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+12-25 09:14:31.293  1170  1456 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 09:14:31.705  1382  4282 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+12-25 09:14:31.705  1382  4282 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+12-25 09:14:31.967  1382  4283 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+12-25 09:14:31.969  1382  4283 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
+12-25 09:14:32.166  1382  4283 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+12-25 09:14:32.166  1382  4283 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+12-25 09:14:32.364  1170  4335 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-25 09:14:32.830  1382  4286 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+12-25 09:14:32.837  1382  4286 I HomeStubModuleLoader: Not downloading Thread module: Thread feature not available. [CONTEXT service_id=336 ]
 + shot 03-after-download-start
 + adb exec-out screencap -p
 + echo 'SHOT 03-after-download-start'
 SHOT 03-after-download-start
 + ls -l shots
-total 6740
--rw-r--r-- 1 runner runner      88 Dec 25 09:05 01-focus.txt
--rw-r--r-- 1 runner runner  116787 Dec 25 09:05 01-open.png
--rw-r--r-- 1 runner runner  116805 Dec 25 09:02 02-list-top.png
--rw-r--r-- 1 runner runner   21009 Dec 25 09:05 02-ui.xml
--rw-r--r-- 1 runner runner   21009 Dec 25 09:05 02b-dialog-ui.xml
--rw-r--r-- 1 runner runner  116608 Dec 25 09:05 02b-download-dialog.png
--rw-r--r-- 1 runner runner    5931 Dec 25 09:05 02c-after-tap-ui.xml
--rw-r--r-- 1 runner runner  122759 Dec 25 09:05 02c-after-tap.png
--rw-r--r-- 1 runner runner  122949 Dec 25 09:06 03-after-download-start.png
--rw-r--r-- 1 runner runner    5325 Dec 25 09:02 03-media.txt
--rw-r--r-- 1 runner runner  116544 Dec 25 09:02 03-play-while-downloading.png
--rw-r--r-- 1 runner runner  112286 Dec 25 09:02 03b-surah1-stored.png
--rw-r--r-- 1 runner runner       2 Dec 25 09:02 04-airplane.txt
--rw-r--r-- 1 runner runner    1407 Dec 25 09:02 04-media.txt
--rw-r--r-- 1 runner runner  116589 Dec 25 09:02 04-offline-playback.png
--rw-r--r-- 1 runner runner  116589 Dec 25 09:02 05-encrypted-cannot-open.png
--rw-r--r-- 1 runner runner      25 Dec 25 09:02 05-filetype.txt
--rw-r--r-- 1 runner runner       0 Dec 25 09:02 05-head.bin
--rw-r--r-- 1 runner runner      73 Dec 25 09:02 05-library.txt
--rw-r--r-- 1 runner runner      98 Dec 25 09:02 05-magic.txt
--rw-r--r-- 1 runner runner      83 Dec 25 09:02 05-open-attempt.txt
--rw-r--r-- 1 runner runner    4833 Dec 25 09:02 06-media.txt
--rw-r--r-- 1 runner runner  120134 Dec 25 09:02 06-timer-dialog.png
--rw-r--r-- 1 runner runner  116627 Dec 25 09:02 06-timer-stopped.png
--rw-r--r-- 1 runner runner   76531 Dec 25 09:02 07-hadith-notification.png
--rw-r--r-- 1 runner runner  121692 Dec 25 09:02 07-hadith-settings.png
--rw-r--r-- 1 runner runner    7172 Dec 25 09:02 07-hadith-ui.xml
--rw-r--r-- 1 runner runner  139930 Dec 25 09:02 07-notification.txt
--rw-r--r-- 1 runner runner   30187 Dec 25 09:02 activity.txt
--rw-r--r-- 1 runner runner      75 Dec 25 09:02 apk.txt
--rw-r--r-- 1 runner runner     475 Dec 25 09:04 avd.log
--rw-r--r-- 1 runner runner     422 Dec 25 09:04 boot.log
--rw-r--r-- 1 runner runner       0 Dec 25 09:02 crash.txt
--rw-r--r-- 1 runner runner   22843 Dec 25 09:02 demo.log
--rw-r--r-- 1 runner runner      29 Dec 25 09:05 dl.txt
--rw-r--r-- 1 runner runner   13456 Dec 25 09:04 emu.log
--rw-r--r-- 1 runner runner     168 Dec 25 09:05 files.txt
--rw-r--r-- 1 runner runner  123877 Dec 25 09:02 licenses.log
--rw-r--r-- 1 runner runner 4747807 Dec 25 09:06 logcat.txt
--rw-r--r-- 1 runner runner    5416 Dec 25 09:02 package.txt
--rw-r--r-- 1 runner runner  117067 Dec 25 09:02 probe.png
--rw-r--r-- 1 runner runner   10556 Dec 25 09:06 run.log
--rw-r--r-- 1 runner runner   15797 Dec 25 09:03 sdk.log
+total 12824
+-rw-r--r-- 1 runner runner      88 Dec 25 09:13 01-focus.txt
+-rw-r--r-- 1 runner runner  116662 Dec 25 09:13 01-open.png
+-rw-r--r-- 1 runner runner  116805 Dec 25 09:11 02-list-top.png
+-rw-r--r-- 1 runner runner   21087 Dec 25 09:13 02-ui.xml
+-rw-r--r-- 1 runner runner    5734 Dec 25 09:13 02b-dialog-ui.xml
+-rw-r--r-- 1 runner runner  112204 Dec 25 09:13 02b-download-dialog.png
+-rw-r--r-- 1 runner runner   21087 Dec 25 09:14 02c-after-tap-ui.xml
+-rw-r--r-- 1 runner runner  116404 Dec 25 09:14 02c-after-tap.png
+-rw-r--r-- 1 runner runner  145105 Dec 25 09:14 03-after-download-start.png
+-rw-r--r-- 1 runner runner    5325 Dec 25 09:11 03-media.txt
+-rw-r--r-- 1 runner runner  116544 Dec 25 09:11 03-play-while-downloading.png
+-rw-r--r-- 1 runner runner  112286 Dec 25 09:11 03b-surah1-stored.png
+-rw-r--r-- 1 runner runner       2 Dec 25 09:11 04-airplane.txt
+-rw-r--r-- 1 runner runner    5801 Dec 25 09:14 04-diag-ui.xml
+-rw-r--r-- 1 runner runner  145105 Dec 25 09:14 04-diagnostics.png
+-rw-r--r-- 1 runner runner    1407 Dec 25 09:11 04-media.txt
+-rw-r--r-- 1 runner runner  116589 Dec 25 09:11 04-offline-playback.png
+-rw-r--r-- 1 runner runner  116589 Dec 25 09:11 05-encrypted-cannot-open.png
+-rw-r--r-- 1 runner runner      25 Dec 25 09:11 05-filetype.txt
+-rw-r--r-- 1 runner runner       0 Dec 25 09:11 05-head.bin
+-rw-r--r-- 1 runner runner      73 Dec 25 09:11 05-library.txt
+-rw-r--r-- 1 runner runner      98 Dec 25 09:11 05-magic.txt
+-rw-r--r-- 1 runner runner      83 Dec 25 09:11 05-open-attempt.txt
+-rw-r--r-- 1 runner runner    4833 Dec 25 09:11 06-media.txt
+-rw-r--r-- 1 runner runner  120134 Dec 25 09:11 06-timer-dialog.png
+-rw-r--r-- 1 runner runner  116627 Dec 25 09:11 06-timer-stopped.png
+-rw-r--r-- 1 runner runner   76531 Dec 25 09:11 07-hadith-notification.png
+-rw-r--r-- 1 runner runner  121692 Dec 25 09:11 07-hadith-settings.png
+-rw-r--r-- 1 runner runner    7172 Dec 25 09:11 07-hadith-ui.xml
+-rw-r--r-- 1 runner runner  139930 Dec 25 09:11 07-notification.txt
+-rw-r--r-- 1 runner runner   30187 Dec 25 09:11 activity.txt
+-rw-r--r-- 1 runner runner      75 Dec 25 09:11 apk.txt
+-rw-r--r-- 1 runner runner     475 Dec 25 09:12 avd.log
+-rw-r--r-- 1 runner runner     422 Dec 25 09:13 boot.log
+-rw-r--r-- 1 runner runner   47573 Dec 25 09:13 connectivity.txt
+-rw-r--r-- 1 runner runner       0 Dec 25 09:11 crash.txt
+-rw-r--r-- 1 runner runner   22843 Dec 25 09:11 demo.log
+-rw-r--r-- 1 runner runner      29 Dec 25 09:14 dl.txt
+-rw-r--r-- 1 runner runner      17 Dec 25 09:14 downloads-db.txt
+-rw-r--r-- 1 runner runner   13456 Dec 25 09:13 emu.log
+-rw-r--r-- 1 runner runner     168 Dec 25 09:14 files.txt
+-rw-r--r-- 1 runner runner  123877 Dec 25 09:11 licenses.log
+-rw-r--r-- 1 runner runner 5305203 Dec 25 09:14 logcat.txt
+-rw-r--r-- 1 runner runner 5439045 Dec 25 09:14 logcat2.txt
+-rw-r--r-- 1 runner runner      96 Dec 25 09:13 netprops.txt
+-rw-r--r-- 1 runner runner    5416 Dec 25 09:11 package.txt
+-rw-r--r-- 1 runner runner  117067 Dec 25 09:11 probe.png
+-rw-r--r-- 1 runner runner   18253 Dec 25 09:14 run.log
+-rw-r--r-- 1 runner runner   15797 Dec 25 09:12 sdk.log

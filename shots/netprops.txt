@@ -1,0 +1,3 @@
+[init.svc.mdnsd]: [running]
+[init.svc_debug_pid.mdnsd]: [458]
+[ro.boottime.mdnsd]: [9666621612]

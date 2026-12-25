@@ -1,6 +1,6 @@
 /data/data/com.instinct.quran2/files/quran:
 total 8
-drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 09:04 fares
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 09:13 fares
 
 /data/data/com.instinct.quran2/files/quran/fares:
 total 0
