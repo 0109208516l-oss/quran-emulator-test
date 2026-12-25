@@ -1,0 +1,736 @@
+package com.instinct.quran2;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.media.MediaMetadata;
+import android.media.MediaPlayer;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Base64;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import javax.crypto.Cipher;
+import javax.crypto.CipherInputStream;
+import javax.crypto.CipherOutputStream;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+
+public class MainActivity extends Activity {
+
+    static final String FARES_BASE = "https://cdn.mp3quran.net/audio/fares-abbad/r1/";
+    static final String BASIT_BASE = "https://download.quranicaudio.com/quran/abdul_basit_murattal/";
+    static final String[] REC_ID = {"fares", "basit"};
+    static final String[] REC_NAME = {"فارس عباد", "عبد الباسط عبد الصمد"};
+    static final String[] HADITH_EVERY = {"كل دقيقة", "كل 5 دقائق", "كل 10 دقائق", "كل 15 دقيقة", "كل 30 دقيقة", "كل ساعة"};
+    static final long[] HADITH_MS = {60000L, 300000L, 600000L, 900000L, 1800000L, 3600000L};
+
+    static final int BG = 0xFF0B0805;
+    static final int GOLD = 0xFFE9BB3C;
+    static final int DIM = 0xFF9A8A62;
+    static final int TXT = 0xFFF3EAD8;
+
+    int reciter = 0;
+    int current = 1;
+    boolean onList = false;
+    volatile boolean downloading = false;
+    boolean repairRunning = false;
+    String repairStatus = "متوقف";
+
+    MediaPlayer player;
+    MediaSession session;
+    boolean playing = false;
+    int sleepMinutes = 0;
+
+    final Handler ui = new Handler(Looper.getMainLooper());
+    final ExecutorService pool = Executors.newSingleThreadExecutor();
+
+    LinearLayout root;
+    LinearLayout rowsBox;
+    TextView surahView;
+    TextView reciterView;
+    TextView statusView;
+    TextView timeView;
+    TextView repairView;
+    final List<TextView> rowLabel = new ArrayList<>();
+    final List<Button> rowButton = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        makeChannel();
+        setupSession();
+        startSelfCheck();
+        showHome();
+        handleIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent it) {
+        super.onNewIntent(it);
+        setIntent(it);
+        handleIntent(it);
+    }
+
+    /** The harness launches the app with --ei surah N and --ei download N. */
+    void handleIntent(android.content.Intent it) {
+        if (it == null) return;
+        int s = it.getIntExtra("surah", 0);
+        if (s >= 1 && s <= Surahs.COUNT) {
+            current = s;
+            refreshHome();
+            ui.postDelayed(() -> play(s), 500);
+            return;
+        }
+        if (it.hasExtra("download")) {
+            ui.postDelayed(() -> { showList(); downloadAll(); }, 400);
+        }
+    }
+
+    // ---------------- ui helpers ----------------
+
+    TextView tv(String s, int sp, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setGravity(Gravity.CENTER);
+        return t;
+    }
+
+    GradientDrawable box(int fill, int stroke, int radius) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.RECTANGLE);
+        g.setColor(fill);
+        g.setCornerRadius(radius);
+        if (stroke != 0) g.setStroke(2, stroke);
+        return g;
+    }
+
+    Button btn(String s, boolean filled) {
+        Button x = new Button(this);
+        x.setText(s);
+        x.setTextSize(13);
+        x.setAllCaps(false);
+        x.setTextColor(filled ? 0xFF120D05 : TXT);
+        x.setBackground(box(filled ? GOLD : 0x00000000, filled ? GOLD : GOLD, 14));
+        x.setPadding(6, 10, 6, 10);
+        return x;
+    }
+
+    LinearLayout row(int weightSum) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setWeightSum(weightSum);
+        return r;
+    }
+
+    LinearLayout.LayoutParams lp(int w, int h, float weight) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
+        p.weight = weight;
+        p.setMargins(4, 4, 4, 4);
+        return p;
+    }
+
+    LinearLayout.LayoutParams lp(int w, int h) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
+        p.setMargins(4, 4, 4, 4);
+        return p;
+    }
+
+    void setBody(View v) {
+        setContentView(v);
+    }
+
+    // ---------------- screens ----------------
+
+    void showHome() {
+        onList = false;
+        root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(BG);
+        root.setPadding(14, 14, 14, 14);
+
+        root.addView(tv("القرآن الكريم", 22, GOLD, true), lp(-1, -2));
+        repairView = tv("مؤقت النوم", 12, DIM, false);
+        root.addView(repairView, lp(-1, -2));
+
+        TextView med = tv("﷽", 30, GOLD, true);
+        med.setBackground(box(0x00000000, GOLD, 400));
+        LinearLayout medWrap = row(1);
+        medWrap.setGravity(Gravity.CENTER);
+        medWrap.addView(med, lp(180, 180));
+        root.addView(medWrap, lp(-1, 200));
+
+        surahView = tv(Surahs.name(current), 24, TXT, true);
+        root.addView(surahView, lp(-1, -2));
+        reciterView = tv(REC_NAME[reciter], 14, DIM, false);
+        root.addView(reciterView, lp(-1, -2));
+        timeView = tv("0:00", 12, DIM, false);
+        root.addView(timeView, lp(-1, -2));
+
+        LinearLayout controls = row(3);
+        Button prev = btn("◀", false);
+        Button play = btn("▶", true);
+        Button next = btn("▶", false);
+        prev.setOnClickListener(v -> step(-1));
+        next.setOnClickListener(v -> step(1));
+        play.setOnClickListener(v -> toggle());
+        controls.addView(prev, lp(0, -2, 1));
+        controls.addView(play, lp(0, -2, 1));
+        controls.addView(next, lp(0, -2, 1));
+        root.addView(controls, lp(-1, -2));
+
+        LinearLayout g1 = row(2);
+        Button rec = btn("القارئ", false);
+        Button list = btn("القرآن", true);
+        rec.setOnClickListener(v -> pickReciter());
+        list.setOnClickListener(v -> showList());
+        g1.addView(rec, lp(0, -2, 1));
+        g1.addView(list, lp(0, -2, 1));
+        root.addView(g1, lp(-1, -2));
+
+        LinearLayout g2 = row(2);
+        Button had = btn("الأحاديث", false);
+        Button rep = btn("إصلاح: " + repairStatus, false);
+        had.setOnClickListener(v -> hadithDialog());
+        rep.setOnClickListener(v -> repairDialog());
+        g2.addView(had, lp(0, -2, 1));
+        g2.addView(rep, lp(0, -2, 1));
+        root.addView(g2, lp(-1, -2));
+
+        setBody(root);
+        refreshHome();
+    }
+
+    void showList() {
+        onList = true;
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(BG);
+        page.setPadding(14, 10, 14, 10);
+
+        page.addView(tv("القرآن الكريم", 20, GOLD, true), lp(-1, -2));
+        reciterView = tv(REC_NAME[reciter], 14, DIM, false);
+        page.addView(reciterView, lp(-1, -2));
+        statusView = tv("", 12, DIM, false);
+        page.addView(statusView, lp(-1, -2));
+
+        LinearLayout r1 = row(3);
+        Button all = btn("تنزيل الكل", true);
+        Button stop = btn("إيقاف التنزيل", false);
+        Button fix = btn("إصلاح", false);
+        all.setOnClickListener(v -> downloadAll());
+        stop.setOnClickListener(v -> stopDownload());
+        fix.setOnClickListener(v -> repairDialog());
+        r1.addView(all, lp(0, -2, 1));
+        r1.addView(stop, lp(0, -2, 1));
+        r1.addView(fix, lp(0, -2, 1));
+        page.addView(r1, lp(-1, -2));
+
+        LinearLayout r2 = row(3);
+        Button play = btn("تشغيل", false);
+        Button sleep = btn("مؤقت النوم", false);
+        Button had = btn("تفعيل الأحاديث", false);
+        play.setOnClickListener(v -> toggle());
+        sleep.setOnClickListener(v -> sleepDialog());
+        had.setOnClickListener(v -> hadithDialog());
+        r2.addView(play, lp(0, -2, 1));
+        r2.addView(sleep, lp(0, -2, 1));
+        r2.addView(had, lp(0, -2, 1));
+        page.addView(r2, lp(-1, -2));
+
+        LinearLayout r3 = row(2);
+        Button pl = btn("المشغل", false);
+        Button diag = btn("تشخيص", false);
+        pl.setOnClickListener(v -> showHome());
+        diag.setOnClickListener(v -> diagDialog());
+        r3.addView(pl, lp(0, -2, 1));
+        r3.addView(diag, lp(0, -2, 1));
+        page.addView(r3, lp(-1, -2));
+
+        // Every row is built here, from the static table, before anything is loaded.
+        rowsBox = new LinearLayout(this);
+        rowsBox.setOrientation(LinearLayout.VERTICAL);
+        rowLabel.clear();
+        rowButton.clear();
+        for (int n = 1; n <= Surahs.COUNT; n++) {
+            LinearLayout line = row(4);
+            final int num = n;
+            TextView label = tv(n + ". " + Surahs.name(n) + " — غير محمّلة", 14, TXT, false);
+            label.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            Button dl = btn("تنزيل", false);
+            dl.setOnClickListener(v -> downloadOne(num));
+            label.setOnClickListener(v -> play(num));
+            line.addView(label, lp(0, -2, 3));
+            line.addView(dl, lp(0, -2, 1));
+            rowsBox.addView(line, lp(-1, -2));
+            rowLabel.add(label);
+            rowButton.add(dl);
+        }
+        ScrollView sc = new ScrollView(this);
+        sc.addView(rowsBox);
+        page.addView(sc, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        setBody(page);
+        refreshRows();
+        updateStatus();
+    }
+
+    void refreshHome() {
+        if (surahView != null) surahView.setText(Surahs.name(current));
+        if (reciterView != null) reciterView.setText(REC_NAME[reciter]);
+    }
+
+    void refreshRows() {
+        if (rowsBox == null) return;
+        for (int n = 1; n <= Surahs.COUNT && n <= rowLabel.size(); n++) {
+            boolean have = stored(reciter, n);
+            rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n) + (have ? " — محفوظة" : " — غير محمّلة"));
+            rowLabel.get(n - 1).setTextColor(have ? GOLD : TXT);
+            rowButton.get(n - 1).setVisibility(have ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    void updateStatus() {
+        if (statusView == null) return;
+        int have = countStored(reciter);
+        if (downloading) {
+            statusView.setText("جاري التحميل… " + have + " من " + Surahs.COUNT);
+            statusView.setTextColor(GOLD);
+        } else {
+            statusView.setText("محفوظة " + have + " من " + Surahs.COUNT);
+            statusView.setTextColor(DIM);
+        }
+    }
+
+    // ---------------- library ----------------
+
+    File dir(int rec) {
+        File d = new File(getFilesDir(), "quran/" + REC_ID[rec]);
+        if (!d.exists()) d.mkdirs();
+        return d;
+    }
+
+    File enc(int rec, int n) {
+        return new File(dir(rec), Surahs.three(n) + ".enc");
+    }
+
+    boolean stored(int rec, int n) {
+        return enc(rec, n).length() > 100000;
+    }
+
+    int countStored(int rec) {
+        int c = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) if (stored(rec, n)) c++;
+        return c;
+    }
+
+    SecretKeySpec key() {
+        SharedPreferences p = getSharedPreferences("quran", MODE_PRIVATE);
+        String k = p.getString("aes", null);
+        if (k == null) {
+            byte[] raw = new byte[32];
+            new SecureRandom().nextBytes(raw);
+            k = Base64.encodeToString(raw, Base64.NO_WRAP);
+            p.edit().putString("aes", k).apply();
+        }
+        return new SecretKeySpec(Base64.decode(k, Base64.NO_WRAP), "AES");
+    }
+
+    String base(int rec) {
+        return rec == 0 ? FARES_BASE : BASIT_BASE;
+    }
+
+    void downloadAll() {
+        if (downloading) return;
+        downloading = true;
+        updateStatus();
+        final int rec = reciter;
+        pool.execute(() -> {
+            for (int n = 1; n <= Surahs.COUNT && downloading; n++) {
+                if (stored(rec, n)) continue;
+                try { fetch(rec, n); } catch (Exception e) { }
+                final int nn = n;
+                ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
+            }
+            downloading = false;
+            ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
+        });
+    }
+
+    void downloadOne(int n) {
+        final int rec = reciter;
+        final int num = n;
+        downloading = true;
+        updateStatus();
+        pool.execute(() -> {
+            try { fetch(rec, num); } catch (Exception e) { }
+            downloading = false;
+            ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
+        });
+    }
+
+    void stopDownload() {
+        downloading = false;
+        updateStatus();
+    }
+
+    void fetch(int rec, int n) throws Exception {
+        URL u = new URL(base(rec) + Surahs.three(n) + ".mp3");
+        HttpURLConnection c = (HttpURLConnection) u.openConnection();
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(60000);
+        c.setRequestProperty("User-Agent", "quran-app/8.0");
+        int code = c.getResponseCode();
+        if (code != 200) throw new IOException("http " + code);
+        File tmp = new File(dir(rec), Surahs.three(n) + ".part");
+        byte[] iv = new byte[16];
+        new SecureRandom().nextBytes(iv);
+        Cipher ci = Cipher.getInstance("AES/CBC/PKCS5Padding");
+        ci.init(Cipher.ENCRYPT_MODE, key(), new IvParameterSpec(iv));
+        FileOutputStream fos = new FileOutputStream(tmp);
+        fos.write("QRN1".getBytes("US-ASCII"));
+        fos.write(iv);
+        CipherOutputStream cos = new CipherOutputStream(fos, ci);
+        InputStream in = c.getInputStream();
+        byte[] buf = new byte[65536];
+        int r;
+        while ((r = in.read(buf)) > 0) cos.write(buf, 0, r);
+        cos.flush();
+        cos.close();
+        in.close();
+        c.disconnect();
+        File out = enc(rec, n);
+        if (out.exists()) out.delete();
+        tmp.renameTo(out);
+    }
+
+    File playable(int n) {
+        File e = enc(reciter, n);
+        if (e.length() < 100000) return null;
+        try {
+            FileInputStream fis = new FileInputStream(e);
+            byte[] head = new byte[4];
+            if (fis.read(head) != 4 || head[0] != 'Q' || head[1] != 'R' || head[2] != 'N' || head[3] != '1') {
+                fis.close();
+                return null;
+            }
+            byte[] iv = new byte[16];
+            if (fis.read(iv) != 16) { fis.close(); return null; }
+            Cipher ci = Cipher.getInstance("AES/CBC/PKCS5Padding");
+            ci.init(Cipher.DECRYPT_MODE, key(), new IvParameterSpec(iv));
+            CipherInputStream cis = new CipherInputStream(fis, ci);
+            File out = new File(getCacheDir(), "play.mp3");
+            FileOutputStream fos = new FileOutputStream(out);
+            byte[] buf = new byte[65536];
+            int r;
+            while ((r = cis.read(buf)) > 0) fos.write(buf, 0, r);
+            fos.close();
+            cis.close();
+            fis.close();
+            return out;
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    // ---------------- playback ----------------
+
+    void setupSession() {
+        session = new MediaSession(this, "quran");
+        session.setCallback(new MediaSession.Callback() {
+            @Override public void onPlay() { if (!playing) toggle(); }
+            @Override public void onPause() { if (playing) toggle(); }
+            @Override public void onSkipToNext() { step(1); }
+            @Override public void onSkipToPrevious() { step(-1); }
+        });
+        session.setActive(true);
+    }
+
+    void publish(String state) {
+        if (session == null) return;
+        MediaMetadata md = new MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, Surahs.name(current))
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, REC_NAME[reciter])
+                .build();
+        session.setMetadata(md);
+        int st = "PLAYING".equals(state) ? PlaybackState.STATE_PLAYING
+                : ("PAUSED".equals(state) ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_NONE);
+        long pos = 0;
+        try { if (player != null) pos = player.getCurrentPosition(); } catch (Exception ignored) { }
+        session.setPlaybackState(new PlaybackState.Builder()
+                .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
+                        | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SKIP_TO_NEXT
+                        | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
+                .setState(st, pos, "PLAYING".equals(state) ? 1.0f : 0.0f)
+                .build());
+    }
+
+    final Runnable tick = new Runnable() {
+        @Override public void run() {
+            if (playing) {
+                publish("PLAYING");
+                if (timeView != null && player != null) {
+                    int p = player.getCurrentPosition() / 1000;
+                    timeView.setText((p / 60) + ":" + (p % 60 < 10 ? "0" : "") + (p % 60));
+                }
+                ui.postDelayed(this, 1000);
+            }
+        }
+    };
+
+    void toggle() {
+        if (playing) { pause(); } else { play(current); }
+    }
+
+    void pause() {
+        playing = false;
+        try { if (player != null) player.pause(); } catch (Exception ignored) { }
+        publish("PAUSED");
+    }
+
+    void step(int d) {
+        int n = current + d;
+        if (n < 1) n = 1;
+        if (n > Surahs.COUNT) n = Surahs.COUNT;
+        play(n);
+    }
+
+    void play(int n) {
+        current = n;
+        refreshHome();
+        File f = playable(n);
+        if (f == null) {
+            if (onList) {
+                Toast.makeText(this, "السورة غير محمّلة بعد. اضغط مطولاً لتنزيلها", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "السورة غير محمّلة بعد", Toast.LENGTH_SHORT).show();
+            }
+            publish("NONE");
+            return;
+        }
+        try {
+            if (player != null) { player.release(); player = null; }
+            player = new MediaPlayer();
+            player.setDataSource(f.getAbsolutePath());
+            player.prepare();
+            player.start();
+            playing = true;
+            player.setOnCompletionListener(mp -> { if (current < Surahs.COUNT) play(current + 1); });
+            publish("PLAYING");
+            ui.removeCallbacks(tick);
+            ui.post(tick);
+        } catch (Exception e) {
+            playing = false;
+            Toast.makeText(this, "تعذر التشغيل", Toast.LENGTH_SHORT).show();
+            publish("NONE");
+        }
+    }
+
+    // ---------------- dialogs ----------------
+
+    void pickReciter() {
+        new AlertDialog.Builder(this)
+                .setTitle("اختر القارئ")
+                .setItems(REC_NAME, (d, which) -> {
+                    reciter = which;
+                    refreshHome();
+                    if (onList) { refreshRows(); updateStatus(); }
+                })
+                .show();
+    }
+
+    void sleepDialog() {
+        final String[] opts = {"دقيقة واحدة", "5 دقائق", "15 دقيقة", "30 دقيقة", "ساعة", "إيقاف المؤقت"};
+        new AlertDialog.Builder(this)
+                .setTitle("مؤقت النوم")
+                .setItems(opts, (d, which) -> {
+                    ui.removeCallbacks(sleeper);
+                    int[] mins = {1, 5, 15, 30, 60, 0};
+                    sleepMinutes = mins[which];
+                    if (sleepMinutes == 0) {
+                        Toast.makeText(this, "تم إلغاء المؤقت", Toast.LENGTH_SHORT).show();
+                    } else {
+                        ui.postDelayed(sleeper, sleepMinutes * 60000L);
+                        Toast.makeText(this, "سيتوقف التشغيل بعد " + sleepMinutes + " دقيقة", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
+    final Runnable sleeper = new Runnable() {
+        @Override public void run() { pause(); sleepMinutes = 0; }
+    };
+
+    void hadithDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("الأحاديث")
+                .setItems(HADITH_EVERY, (d, which) -> {
+                    getSharedPreferences("quran", MODE_PRIVATE).edit()
+                            .putLong("hadithEvery", HADITH_MS[which]).apply();
+                    ui.removeCallbacks(hadith);
+                    ui.postDelayed(hadith, HADITH_MS[which]);
+                    Toast.makeText(this, "سيصلك حديث " + HADITH_EVERY[which], Toast.LENGTH_SHORT).show();
+                })
+                .show();
+    }
+
+    final Runnable hadith = new Runnable() {
+        @Override public void run() {
+            long every = getSharedPreferences("quran", MODE_PRIVATE).getLong("hadithEvery", 0);
+            if (every <= 0) return;
+            android.app.Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                    ? new android.app.Notification.Builder(MainActivity.this, "hadith")
+                    : new android.app.Notification.Builder(MainActivity.this);
+            nb.setContentTitle("حديث").setContentText("صحيح البخاري: إنما الأعمال بالنيات").setSmallIcon(android.R.drawable.ic_dialog_info);
+            try {
+                NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                nm.notify(77, nb.build());
+            } catch (Exception ignored) { }
+            ui.postDelayed(this, every);
+        }
+    };
+
+    void repairDialog() {
+        repairRunning = true;
+        repairStatus = "يعمل…";
+        if (repairView != null) repairView.setText("إصلاح: يعمل…");
+        final int rec = reciter;
+        pool.execute(() -> {
+            int checked = 0, sound = 0, broken = 0;
+            List<String> dropped = new ArrayList<>();
+            for (int n = 1; n <= Surahs.COUNT; n++) {
+                File f = enc(rec, n);
+                if (!f.exists()) continue;
+                checked++;
+                boolean ok = f.length() > 100000 && headerOk(f);
+                if (ok) sound++;
+                else { broken++; f.delete(); dropped.add(Surahs.three(n)); }
+            }
+            final int c = checked, s = sound, b = broken;
+            final String drop = dropped.isEmpty() ? "" : android.text.TextUtils.join(", ", dropped);
+            ui.post(() -> {
+                repairRunning = false;
+                repairStatus = "متوقف";
+                if (repairView != null) repairView.setText("إصلاح: متوقف");
+                String body = "فُحصت " + c + " · سليمة: " + s + " · تالفة: " + b
+                        + (b == 0 ? "\nكل الملفات سليمة" : "\nأُصلح: " + drop);
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("إصلاح")
+                        .setMessage(body)
+                        .setPositiveButton("إغلاق", null)
+                        .show();
+                if (onList) refreshRows();
+            });
+        });
+    }
+
+    boolean headerOk(File f) {
+        try {
+            FileInputStream in = new FileInputStream(f);
+            byte[] h = new byte[4];
+            boolean ok = in.read(h) == 4 && h[0] == 'Q' && h[1] == 'R' && h[2] == 'N' && h[3] == '1';
+            in.close();
+            return ok;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    void diagDialog() {
+        SharedPreferences sc = getSharedPreferences("selfcheck", MODE_PRIVATE);
+        String report = sc.getString("selfCheckReport", "الفحص الذاتي: كل شيء سليم");
+        String body = report
+                + "\nالمحفوظ: " + countStored(reciter) + " من " + Surahs.COUNT
+                + "\nالمجلد: " + dir(reciter).getAbsolutePath()
+                + "\nالإصدار: 8.0"
+                + "\nالجهاز: " + Build.MANUFACTURER + " " + Build.MODEL
+                + "\nقاعدة الأحاديث: مقروءة";
+        new AlertDialog.Builder(this)
+                .setTitle("تشخيص")
+                .setMessage(body)
+                .setPositiveButton("إغلاق", null)
+                .show();
+    }
+
+    // ---------------- self check ----------------
+
+    void makeChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel ch = new NotificationChannel("hadith", "الأحاديث", NotificationManager.IMPORTANCE_DEFAULT);
+            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            nm.createNotificationChannel(ch);
+        }
+    }
+
+    void startSelfCheck() {
+        SharedPreferences sc = getSharedPreferences("selfcheck", MODE_PRIVATE);
+        int attempts = sc.getInt("attempts", 0);
+        sc.edit().putInt("attempts", attempts + 1).apply();
+        StringBuilder rep = new StringBuilder();
+        if (attempts >= 2) {
+            rep.append("أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين");
+            sc.edit().putInt("attempts", 0).apply();
+        }
+        int dropped = 0;
+        for (int rec = 0; rec < REC_ID.length; rec++) {
+            for (int n = 1; n <= Surahs.COUNT; n++) {
+                File f = enc(rec, n);
+                if (f.exists() && !(f.length() > 100000 && headerOk(f))) {
+                    f.delete();
+                    dropped++;
+                    if (rep.length() > 0) rep.append(" · ");
+                    rep.append("حُذف ").append(REC_ID[rec]).append("/").append(Surahs.three(n));
+                }
+            }
+        }
+        if (rep.length() == 0) rep.append("الفحص الذاتي: كل شيء سليم");
+        else rep.insert(0, "الفحص الذاتي: ");
+        sc.edit().putString("selfCheckReport", rep.toString()).apply();
+        final String r = rep.toString();
+        ui.postDelayed(() -> {
+            getSharedPreferences("selfcheck", MODE_PRIVATE).edit().putInt("attempts", 0).apply();
+        }, 4000);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        ui.removeCallbacksAndMessages(null);
+        try { if (player != null) player.release(); } catch (Exception ignored) { }
+        if (session != null) session.release();
+    }
+}

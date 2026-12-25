@@ -1,0 +1,51 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+    }
+}
+
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.instinct.quran2'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.instinct.quran2'
+        minSdk 24
+        targetSdk 34
+        versionCode 80
+        versionName '8.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // The Java sources live in src/ at the repo root so the whole project can be
+    // committed and rebuilt from the repository alone.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            java.exclude 'build/**'
+            java.exclude 'apk/**'
+            java.exclude '.gradle/**'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
