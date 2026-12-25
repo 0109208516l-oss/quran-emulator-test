@@ -35,6 +35,7 @@ jobs:
 
       - name: Verify packaged network permissions
         run: |
+          mkdir -p v2fun/shots
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           AAPT="$(find "$SDK_ROOT/build-tools" -type f -name aapt -print -quit)"
           test -n "$AAPT" && test -x "$AAPT"
