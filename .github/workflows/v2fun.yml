@@ -38,6 +38,8 @@ jobs:
           AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager -print -quit)"
           test -x "$SDKMANAGER"
           test -x "$AVDMANAGER"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
           set +o pipefail
           yes | "$SDKMANAGER" --licenses
           set -o pipefail
