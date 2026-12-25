@@ -361,7 +361,10 @@ public class MainActivity extends Activity {
                 if (stored(rec, n)) continue;
                 try { Lib.fetch(MainActivity.this, rec, n); } catch (Exception e) { }
                 // the library changed, so arm the 12-hour repair now rather than waiting for the queue
-                if (stored(rec, n)) RepairJob.schedule(MainActivity.this);
+                if (stored(rec, n)) {
+                    android.util.Log.i("quran", "library changed, arming repair after surah " + n);
+                    RepairJob.schedule(MainActivity.this);
+                }
                 final int nn = n;
                 ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
             }

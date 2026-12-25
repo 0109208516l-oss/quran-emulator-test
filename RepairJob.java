@@ -27,9 +27,11 @@ public class RepairJob extends JobService {
                     .setPeriodic(12L * 60L * 60L * 1000L)
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                     .setPersisted(false);
-            js.schedule(b.build());
-            c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit().putBoolean("armed", true).apply();
-        } catch (Exception ignored) {
+            int r = js.schedule(b.build());
+            android.util.Log.i("quran", "repair schedule result=" + r + " job=" + JOB_ID);
+            c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit().putBoolean("armed", r == JobScheduler.RESULT_SUCCESS).apply();
+        } catch (Exception e) {
+            android.util.Log.e("quran", "repair schedule failed: " + e);
         }
     }
 
