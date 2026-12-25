@@ -1,23 +1,23 @@
 ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
 Display #0 (activities from top to bottom):
-  * Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+  * Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
     mLastNonFullscreenBounds=Rect(334, 830 - 746, 1562)
     isSleeping=false
-    topResumedActivity=ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
-    * Hist  #0: ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
+    topResumedActivity=ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
+    * Hist  #0: ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
       packageName=com.instinct.quran2 processName=com.instinct.quran2
       launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
-      app=ProcessRecord{9836c0e 2059:com.instinct.quran2/u0a209}
+      app=ProcessRecord{4eaedf2 2636:com.instinct.quran2/u0a209}
       Intent { flg=0x10000000 cmp=com.instinct.quran2/.MainActivity }
-      rootOfTask=true task=Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2}
+      rootOfTask=true task=Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2}
       taskAffinity=10209:com.instinct.quran2
       mActivityComponent=com.instinct.quran2/.MainActivity
-      baseDir=/data/app/~~HHZsLydIKdSuM-HeJ9vT4g==/com.instinct.quran2-o-_j_uN8sVIVekJPZIG_aA==/base.apk
+      baseDir=/data/app/~~SjxaoTTdLt6z6qVwc8q9bg==/com.instinct.quran2-Ip4NbjV51jf8Mxn8JN7hFg==/base.apk
       dataDir=/data/user/0/com.instinct.quran2
       stateNotNeeded=false componentSpecified=true mActivityType=standard
       compat={160dpi always-compat} theme=0x7f050000
       mLastReportedConfigurations:
-        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.20 fontWeightAdjustment=0}
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.26 fontWeightAdjustment=0}
         mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.3 fontWeightAdjustment=0}
       mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400)}
       CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.3 fontWeightAdjustment=0}
@@ -26,14 +26,14 @@ Display #0 (activities from top to bottom):
       taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff1a1b21
         backgroundColor=ff1a1b21 statusBarColor=ff1a1b21 navigationBarColor=808080
        backgroundColorFloating=ff1a1b21
-      launchFailed=false launchCount=1 lastLaunchTime=-11s589ms
+      launchFailed=false launchCount=1 lastLaunchTime=-12s902ms
       mHaveState=false mIcicle=null
       state=RESUMED delayedResume=false finishing=false
       keysPaused=false inHistory=true idle=true
       occludesParent=true noDisplay=false immersive=false launchMode=1
       mActivityType=standard
       mImeInsetsFrozenUntilStartInput=false
-      windows=[Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}]
+      windows=[Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}]
       windowType=2
       mOccludesParent=true
       overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
@@ -41,7 +41,7 @@ Display #0 (activities from top to bottom):
       mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
       mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=false)
       startingData=null firstWindowDrawn=true mIsExiting=false
-      nowVisible=true lastVisibleTime=-9s953ms
+      nowVisible=true lastVisibleTime=-11s137ms
       resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
       mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
       supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
@@ -52,17 +52,17 @@ Display #0 (activities from top to bottom):
       mCameraCompatControlState=hidden
       mCameraCompatControlEnabled=true
 
-  * Task{1b6e9d0 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
-    * Task{3d6ee69 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
-      mLastPausedActivity: ActivityRecord{4ff18f0 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-      mLastNonFullscreenBounds=Rect(334, 846 - 746, 1578)
+  * Task{ecceb22 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{9c73222 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+      mLastPausedActivity: ActivityRecord{9a5a3ed u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+      mLastNonFullscreenBounds=Rect(334, 834 - 746, 1566)
       isSleeping=false
-      * Hist  #1: ActivityRecord{4ff18f0 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+      * Hist  #1: ActivityRecord{9a5a3ed u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
         packageName=com.google.android.apps.nexuslauncher processName=com.google.android.apps.nexuslauncher
         launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
-        app=ProcessRecord{7825010 1165:com.google.android.apps.nexuslauncher/u0a179}
+        app=ProcessRecord{bc57415 1151:com.google.android.apps.nexuslauncher/u0a179}
         Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
-        rootOfTask=true task=Task{3d6ee69 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+        rootOfTask=true task=Task{9c73222 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
         taskAffinity=null
         mActivityComponent=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
         baseDir=/system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk
@@ -70,7 +70,7 @@ Display #0 (activities from top to bottom):
         stateNotNeeded=true componentSpecified=true mActivityType=home
         compat={160dpi always-compat} theme=0x7f140019
         mLastReportedConfigurations:
-          mGlobalConfig={1.0 ?mcc0mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.10 fontWeightAdjustment=0}
+          mGlobalConfig={1.0 ?mcc0mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.16 fontWeightAdjustment=0}
           mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.5 fontWeightAdjustment=0}
         mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400)}
         CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.5 fontWeightAdjustment=0}
@@ -78,22 +78,23 @@ Display #0 (activities from top to bottom):
         taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff1f0f7
           backgroundColor=fff1f0f7 statusBarColor=0 navigationBarColor=0
          backgroundColorFloating=fff1f0f7
-        launchFailed=false launchCount=0 lastLaunchTime=-15s245ms
-        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=6420]
+        launchFailed=false launchCount=0 lastLaunchTime=-27s874ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=9272]
         state=STOPPED delayedResume=false finishing=false
         keysPaused=false inHistory=true idle=true
         occludesParent=true noDisplay=false immersive=false launchMode=2
         mActivityType=home
-        mImeInsetsFrozenUntilStartInput=false
-        windows=[Window{3ffc10d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{99de46b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
         windowType=2
         mOccludesParent=true
         overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
         requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
         mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
         mAppStopped=true
-        mNumInterestingWindows=1 mNumDrawnWindows=0 allDrawn=false lastAllDrawn=false)
-        connections={ConnectionRecord{fb26561 u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@202b0c8 flags=0x0}}
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=false)
+        nowVisible=false lastVisibleTime=-24s638ms
+        connections={ConnectionRecord{1581d02 u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@94dee4d flags=0x0}}
         resizeMode=RESIZE_MODE_RESIZEABLE
         mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
         supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
@@ -103,49 +104,49 @@ Display #0 (activities from top to bottom):
         areBoundsLetterboxed=false
         mCameraCompatControlState=hidden
         mCameraCompatControlEnabled=true
-      * TaskFragment{4732977 mode=multi-window organizerUid=10179 organizerProc=com.google.android.apps.nexuslauncher}
+      * TaskFragment{efdf9f7 mode=multi-window organizerUid=10179 organizerProc=com.google.android.apps.nexuslauncher}
 
-  * Task{3a25241 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+  * Task{7aae042 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
     mCreatedByOrganizer=true
-    * Task{3e4a9be #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{fbf2e89 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mBounds=Rect(0, 2400 - 1080, 3600)
       mCreatedByOrganizer=true
       isSleeping=false
-    * Task{7d134c3 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{921c853 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mCreatedByOrganizer=true
       isSleeping=false
 
   Resumed activities in task display areas (from top to bottom):
-    Resumed: ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
+    Resumed: ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
 
-  ResumedActivity: ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
+  ResumedActivity: ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
 
 ActivityTaskSupervisor state:
-  topDisplayFocusedRootTask=Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2}
+  topDisplayFocusedRootTask=Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2}
   Display: mDisplayId=0 (organized)
     init=1080x2400 160dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2400 app=1080x2400 rng=1080x1080-2400x2400
     deferred=false mLayoutNeeded=false
-  mLastOrientationSource=WindowedMagnification:0:31@169073282
-  deepestLastOrientationSource=ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
-  overrideConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.20 fontWeightAdjustment=0}
-  mLayoutSeq=69
-  mCurrentFocus=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
-  mFocusedApp=ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
+  mLastOrientationSource=WindowedMagnification:0:31@118993668
+  deepestLastOrientationSource=ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
+  overrideConfig={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.26 fontWeightAdjustment=0}
+  mLayoutSeq=64
+  mCurrentFocus=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+  mFocusedApp=ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
 
   mHoldScreenWindow=null
-  mObscuringWindow=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+  mObscuringWindow=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
   mLastWakeLockHoldingWindow=null
   mLastWakeLockObscuringWindow=null
 
   displayId=0
   mWallpaperTarget=null
   mLastWallpaperZoomOut=0.0
-  token WallpaperWindowToken{3503a14 token=android.os.Binder@e2ec67}:
+  token WallpaperWindowToken{e3c548f token=android.os.Binder@93b47ee}:
     canShowWhenLocked=true
-    mWallpaperX=NA
-    mWallpaperY=NA
-    mWallpaperXStep=NA
-    mWallpaperYStep=NA
+    mWallpaperX=0.0
+    mWallpaperY=0.5
+    mWallpaperXStep=0.33333334
+    mWallpaperYStep=1.0
     mWallpaperDisplayOffsetX=NA
     mWallpaperDisplayOffsetY=NA
 
@@ -196,24 +197,24 @@ ActivityTaskSupervisor state:
   Task display areas in top down Z order:
     TaskDisplayArea DefaultTaskDisplayArea
       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
-      mPreferredTopFocusableRootTask=Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2}
-      mLastFocusedRootTask=Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2}
+      mPreferredTopFocusableRootTask=Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2}
+      mLastFocusedRootTask=Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2}
       Application tokens in top down Z order:
-      * Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      * Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
         bounds=[0,0][1080,2400]
-        * ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}
-      * Task{1b6e9d0 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        * ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}
+      * Task{ecceb22 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
         bounds=[0,0][1080,2400]
-        * Task{3d6ee69 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+        * Task{9c73222 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
           bounds=[0,0][1080,2400]
-          * ActivityRecord{4ff18f0 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-          * TaskFragment{4732977 mode=multi-window organizerUid=10179 organizerProc=com.google.android.apps.nexuslauncher}
+          * ActivityRecord{9a5a3ed u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+          * TaskFragment{efdf9f7 mode=multi-window organizerUid=10179 organizerProc=com.google.android.apps.nexuslauncher}
             bounds=[0,0][1080,2400]
-      * Task{3a25241 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+      * Task{7aae042 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
         bounds=[0,0][1080,2400]
-        * Task{3e4a9be #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{fbf2e89 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[0,2400][1080,3600]
-        * Task{7d134c3 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{921c853 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[0,0][1080,2400]
 
   no ScreenRotationAnimation 
@@ -236,27 +237,27 @@ ActivityTaskSupervisor state:
     mHdmiPlugged=false
     mLastBehavior=DEFAULT
     mShowingDream=false mDreamingLockscreen=false
-    mStatusBar=Window{55bc450 u0 StatusBar}
-    mExpandedPanel=Window{fb1b376 u0 NotificationShade}
+    mStatusBar=Window{89d98e9 u0 StatusBar}
+    mExpandedPanel=Window{cb27504 u0 NotificationShade}
     isKeyguardShowing=false
-    mNavigationBar=Window{3810570 u0 Taskbar}
+    mNavigationBar=Window{36ee482 u0 Taskbar}
     mNavBarOpacityMode=2
     mNavigationBarCanMove=false
     mNavigationBarPosition=4
-    mLeftGestureHost=Window{3810570 u0 Taskbar}
-    mTopGestureHost=Window{55bc450 u0 StatusBar}
-    mRightGestureHost=Window{3810570 u0 Taskbar}
-    mBottomGestureHost=Window{3810570 u0 Taskbar}
-    mFocusedWindow=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
-    mTopFullscreenOpaqueWindowState=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
-    mSystemBarColorApps={ActivityRecord{f2fe157 u0 com.instinct.quran2/.MainActivity t8}}
-    mNavBarColorWindowCandidate=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
-    mNavBarBackgroundWindowCandidate=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+    mLeftGestureHost=Window{36ee482 u0 Taskbar}
+    mTopGestureHost=Window{89d98e9 u0 StatusBar}
+    mRightGestureHost=Window{36ee482 u0 Taskbar}
+    mBottomGestureHost=Window{36ee482 u0 Taskbar}
+    mFocusedWindow=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+    mTopFullscreenOpaqueWindowState=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+    mSystemBarColorApps={ActivityRecord{b664bed u0 com.instinct.quran2/.MainActivity t8}}
+    mNavBarColorWindowCandidate=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+    mNavBarBackgroundWindowCandidate=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
     mLastStatusBarAppearanceRegions=
       AppearanceRegion{ bounds=[0,0][1080,2400]}
     mLastLetterboxDetails=
     mStatusBarBackgroundWindows=
-      Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+      Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
     mTopIsFullscreen=false
     mImeInsetsConsumed=false
     mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
@@ -290,7 +291,7 @@ ActivityTaskSupervisor state:
         mLastFilteredX=0.0
         mLastFilteredY=9.776321
         mLastFilteredZ=0.812345
-        mLastFilteredTimestampNanos=45224534705 (7.228079ms ago)
+        mLastFilteredTimestampNanos=58983967267 (14.645913ms ago)
         mTiltHistory={last: 5.0}
         mFlat=false
         mSwinging=false
@@ -313,10 +314,10 @@ ActivityTaskSupervisor state:
     mDeviceState=FOLDED
 
     RotationLockHistory
-      12-25 07:57:36.385: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=DeviceStateRotationLockSettingController#readPersistedSetting
+      12-25 08:35:20.774: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=DeviceStateRotationLockSettingController#readPersistedSetting
 
   InputConsumers:
-    name=recents_animation_input_consumer pid=1165 user=UserHandle{0}
+    name=recents_animation_input_consumer pid=1151 user=UserHandle{0}
 
   WindowInsetsStateController
     InsetsState
@@ -326,83 +327,83 @@ ActivityTaskSupervisor state:
       mRoundedCornerFrame=Rect(0, 0 - 0, 0)
       mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(984, 0 - 1066, 24) rotation=0}
       mDisplayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
-        InsetsSource id=e16f0000 type=statusBars frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
-        InsetsSource id=e16f0005 type=mandatorySystemGestures frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
-        InsetsSource id=e16f0006 type=tappableElement frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        InsetsSource id=94dd0000 type=statusBars frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        InsetsSource id=94dd0005 type=mandatorySystemGestures frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        InsetsSource id=94dd0006 type=tappableElement frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        InsetsSource id=c18c0001 type=navigationBars frame=[0,2368][1080,2400] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
+        InsetsSource id=c18c0004 type=systemGestures frame=[0,0][30,2400] visible=true flags= sideHint=LEFT boundingRects=null
+        InsetsSource id=c18c0005 type=mandatorySystemGestures frame=[0,2368][1080,2400] visible=true flags= sideHint=BOTTOM boundingRects=null
+        InsetsSource id=c18c0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
+        InsetsSource id=c18c0024 type=systemGestures frame=[1050,0][1080,2400] visible=true flags= sideHint=RIGHT boundingRects=null
         InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= sideHint=NONE boundingRects=null
-        InsetsSource id=33fd0001 type=navigationBars frame=[0,2368][1080,2400] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
-        InsetsSource id=33fd0004 type=systemGestures frame=[0,0][30,2400] visible=true flags= sideHint=LEFT boundingRects=null
-        InsetsSource id=33fd0005 type=mandatorySystemGestures frame=[0,2368][1080,2400] visible=true flags= sideHint=BOTTOM boundingRects=null
-        InsetsSource id=33fd0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
-        InsetsSource id=33fd0024 type=systemGestures frame=[1050,0][1080,2400] visible=true flags= sideHint=RIGHT boundingRects=null
     Control map:
-      Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}:
-        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(250, 2368) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
-        InsetsSourceControl: {e16f0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0}}
-        InsetsSourceControl: {33fd0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2231) mInsetsHint=Insets{left=0, top=0, right=0, bottom=32}}
+      Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(540, 2400) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
+        InsetsSourceControl: {94dd0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0}}
+        InsetsSourceControl: {c18c0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2231) mInsetsHint=Insets{left=0, top=0, right=0, bottom=32}}
     InsetsSourceProviders:
-      InsetsSourceProvider
-        mSource=InsetsSource id=33fd0024 type=systemGestures frame=[1050,0][1080,2400] visible=true flags= sideHint=RIGHT boundingRects=null
-        mSourceFrame=Rect(1050, 0 - 1080, 2400)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{3810570 u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=33fd0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
-        mSourceFrame=Rect(0, 0 - 0, 0)
-        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 0 - 0, 0)}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{3810570 u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=33fd0005 type=mandatorySystemGestures frame=[0,2368][1080,2400] visible=true flags= sideHint=BOTTOM boundingRects=null
-        mSourceFrame=Rect(0, 2368 - 1080, 2400)
-        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 2368 - 1080, 2400)}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{3810570 u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=33fd0004 type=systemGestures frame=[0,0][30,2400] visible=true flags= sideHint=LEFT boundingRects=null
-        mSourceFrame=Rect(0, 0 - 30, 2400)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{3810570 u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=33fd0001 type=navigationBars frame=[0,2368][1080,2400] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
-        mSourceFrame=Rect(0, 2368 - 1080, 2400)
-        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 2368 - 1080, 2400)}
-        mControl=InsetsSourceControl mId=33fd0001 mType=navigationBars mLeash=Surface(name=Surface(name=3810570 Taskbar)/@0x80bbc65 - animation-leash of insets_animation)/@0xe8b115c mInitiallyVisible=true mSurfacePosition=Point(0, 2231) mInsetsHint=Insets{left=0, top=0, right=0, bottom=32} mSkipAnimationOnce=false
-        mInsetsHint=Insets{left=0, top=0, right=0, bottom=32}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{3810570 u0 Taskbar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=3810570 Taskbar)/@0x80bbc65 - animation-leash of insets_animation)/@0xe8b115c
-        mControlTarget=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
       ImeInsetsSourceProvider
         mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= sideHint=NONE boundingRects=null
-        mSourceFrame=Rect(250, 2400 - 830, 2400)
-        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=7840f06 InputMethod)/@0x7dbdbf4 - animation-leash of insets_animation)/@0x9a89c65 mInitiallyVisible=false mSurfacePosition=Point(250, 2368) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
+        mSourceFrame=Rect(540, 2400 - 540, 2400)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=2d44bfd InputMethod)/@0xbd6e5ec - animation-leash of insets_animation)/@0xbb97498 mInitiallyVisible=false mSurfacePosition=Point(540, 2400) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
         mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} stale
         mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{7840f06 u0 InputMethod}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=7840f06 InputMethod)/@0x7dbdbf4 - animation-leash of insets_animation)/@0x9a89c65
-        mControlTarget=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+        mWindowContainer=Window{2d44bfd u0 InputMethod}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=2d44bfd InputMethod)/@0xbd6e5ec - animation-leash of insets_animation)/@0xbb97498
+        mControlTarget=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
         mImeShowing=false        showImePostLayout not scheduled, mImeRequester=null
 
       InsetsSourceProvider
-        mSource=InsetsSource id=e16f0006 type=tappableElement frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        mSource=InsetsSource id=c18c0024 type=systemGestures frame=[1050,0][1080,2400] visible=true flags= sideHint=RIGHT boundingRects=null
+        mSourceFrame=Rect(1050, 0 - 1080, 2400)
+        mIsLeashReadyForDispatching=true mHasPendingPosition=false
+        mWindowContainer=Window{36ee482 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=c18c0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 0 - 0, 0)}
+        mIsLeashReadyForDispatching=true mHasPendingPosition=false
+        mWindowContainer=Window{36ee482 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=c18c0005 type=mandatorySystemGestures frame=[0,2368][1080,2400] visible=true flags= sideHint=BOTTOM boundingRects=null
+        mSourceFrame=Rect(0, 2368 - 1080, 2400)
+        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 2368 - 1080, 2400)}
+        mIsLeashReadyForDispatching=true mHasPendingPosition=false
+        mWindowContainer=Window{36ee482 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=c18c0004 type=systemGestures frame=[0,0][30,2400] visible=true flags= sideHint=LEFT boundingRects=null
+        mSourceFrame=Rect(0, 0 - 30, 2400)
+        mIsLeashReadyForDispatching=true mHasPendingPosition=false
+        mWindowContainer=Window{36ee482 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=c18c0001 type=navigationBars frame=[0,2368][1080,2400] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
+        mSourceFrame=Rect(0, 2368 - 1080, 2400)
+        mOverrideFrames={2011=Rect(0, 2368 - 1080, 2400), 2031=Rect(0, 2368 - 1080, 2400)}
+        mControl=InsetsSourceControl mId=c18c0001 mType=navigationBars mLeash=Surface(name=Surface(name=36ee482 Taskbar)/@0x8ff85f1 - animation-leash of insets_animation)/@0x50d24f1 mInitiallyVisible=true mSurfacePosition=Point(0, 2231) mInsetsHint=Insets{left=0, top=0, right=0, bottom=32} mSkipAnimationOnce=false
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=32}
+        mIsLeashReadyForDispatching=true mHasPendingPosition=false
+        mWindowContainer=Window{36ee482 u0 Taskbar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=36ee482 Taskbar)/@0x8ff85f1 - animation-leash of insets_animation)/@0x50d24f1
+        mControlTarget=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+      InsetsSourceProvider
+        mSource=InsetsSource id=94dd0006 type=tappableElement frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
         mSourceFrame=Rect(0, 0 - 1080, 24)
         mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{55bc450 u0 StatusBar}
+        mWindowContainer=Window{89d98e9 u0 StatusBar}
       InsetsSourceProvider
-        mSource=InsetsSource id=e16f0005 type=mandatorySystemGestures frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        mSource=InsetsSource id=94dd0005 type=mandatorySystemGestures frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
         mSourceFrame=Rect(0, 0 - 1080, 24)
         mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{55bc450 u0 StatusBar}
+        mWindowContainer=Window{89d98e9 u0 StatusBar}
       InsetsSourceProvider
-        mSource=InsetsSource id=e16f0000 type=statusBars frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
+        mSource=InsetsSource id=94dd0000 type=statusBars frame=[0,0][1080,24] visible=true flags= sideHint=TOP boundingRects=null
         mSourceFrame=Rect(0, 0 - 1080, 24)
-        mControl=InsetsSourceControl mId=e16f0000 mType=statusBars mLeash=Surface(name=Surface(name=55bc450 StatusBar)/@0x354c267 - animation-leash of insets_animation)/@0x78f8d3a mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0} mSkipAnimationOnce=false
+        mControl=InsetsSourceControl mId=94dd0000 mType=statusBars mLeash=Surface(name=Surface(name=89d98e9 StatusBar)/@0xf1deb73 - animation-leash of insets_animation)/@0xb4058d6 mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0} mSkipAnimationOnce=false
         mInsetsHint=Insets{left=0, top=24, right=0, bottom=0}
         mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{55bc450 u0 StatusBar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=55bc450 StatusBar)/@0x354c267 - animation-leash of insets_animation)/@0x78f8d3a
-        mControlTarget=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+        mWindowContainer=Window{89d98e9 u0 StatusBar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=89d98e9 StatusBar)/@0xf1deb73 - animation-leash of insets_animation)/@0xb4058d6
+        mControlTarget=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
   InsetsPolicy
     status: WINDOW_STATE_SHOWING
     nav: WINDOW_STATE_SHOWING
@@ -426,12 +427,12 @@ ActivityTaskSupervisor state:
   mNoHistoryActivities=[]
 
   TaskOrganizerController:
-      android.window.ITaskOrganizer$Stub$Proxy@fe7d266 uid=10181 (active):
-        (fullscreen) Task{1b6e9d0 #1 type=home}
-        (fullscreen) Task{3a25241 #2 type=undefined}
-        (multi-window) Task{7d134c3 #3 type=undefined}
-        (multi-window) Task{3e4a9be #4 type=undefined}
-        (fullscreen) Task{3673bf3 #8 type=standard A=10209:com.instinct.quran2}
+      android.window.ITaskOrganizer$Stub$Proxy@16aa2dd uid=10181 (active):
+        (fullscreen) Task{ecceb22 #1 type=home}
+        (fullscreen) Task{7aae042 #2 type=undefined}
+        (multi-window) Task{921c853 #3 type=undefined}
+        (multi-window) Task{fbf2e89 #4 type=undefined}
+        (fullscreen) Task{77ccb3 #8 type=standard A=10209:com.instinct.quran2}
 
-  VisibleActivityProcess:[ ProcessRecord{9836c0e 2059:com.instinct.quran2/u0a209}]
+  VisibleActivityProcess:[ ProcessRecord{4eaedf2 2636:com.instinct.quran2/u0a209}]
   NumNonAppVisibleWindowUidMap:[ 10181:1 10179:1]
