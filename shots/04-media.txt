@@ -3,7 +3,7 @@ MEDIA SESSION SERVICE (dumpsys media_session)
 5 sessions listeners.
 Global priority session is com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
   HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
-    ownerPid=556, ownerUid=1000, userId=0
+    ownerPid=555, ownerUid=1000, userId=0
     package=com.android.server.telecom
     launchIntent=null
     mediaButtonReceiver=null
@@ -28,7 +28,7 @@ Record for full_user=0
   Media button session is com.instinct.quran2/quran/9 (userId=0)
   Sessions Stack - have 2 sessions:
     quran com.instinct.quran2/quran/9 (userId=0)
-      ownerPid=4875, ownerUid=10209, userId=0
+      ownerPid=5231, ownerUid=10209, userId=0
       package=com.instinct.quran2
       launchIntent=null
       mediaButtonReceiver=null
@@ -36,13 +36,13 @@ Record for full_user=0
       flags=0
       rating type=0
       controllers: 6
-      state=PlaybackState {state=PLAYING(3), position=14563, buffered position=0, speed=1.0, updated=207509, actions=567, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=PLAYING(3), position=14325, buffered position=0, speed=1.0, updated=217994, actions=567, custom actions=[], active item id=-1, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: size=2, description=البقرة, فارس عباد, null
       queueTitle=null, size=0
     AssistantMediaPlayer: AMP-auto-session-identifier com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
-      ownerPid=1508, ownerUid=10144, userId=0
+      ownerPid=1593, ownerUid=10144, userId=0
       package=com.google.android.googlequicksearchbox
       launchIntent=null
       mediaButtonReceiver=null
@@ -50,7 +50,7 @@ Record for full_user=0
       flags=3
       rating type=0
       controllers: 1
-      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=33286, actions=2616839, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=39299, actions=2616839, custom actions=[], active item id=-1, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: size=0, description=null, null, null

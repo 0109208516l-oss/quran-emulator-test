@@ -3,7 +3,7 @@ MEDIA SESSION SERVICE (dumpsys media_session)
 7 sessions listeners.
 Global priority session is com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
   HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
-    ownerPid=556, ownerUid=1000, userId=0
+    ownerPid=555, ownerUid=1000, userId=0
     package=com.android.server.telecom
     launchIntent=null
     mediaButtonReceiver=null
@@ -24,12 +24,12 @@ Record for full_user=0
   Media key listener package: 
   OnMediaKeyEventDispatchedListener: added 0 listener(s)
   OnMediaKeyEventSessionChangedListener: added 1 listener(s)
-    from com.android.bluetooth
+    from com.google.android.bluetooth
   Last MediaButtonReceiver: null
   Media button session is com.instinct.quran2/quran/14 (userId=0)
   Sessions Stack - have 5 sessions:
     quran com.instinct.quran2/quran/14 (userId=0)
-      ownerPid=5757, ownerUid=10209, userId=0
+      ownerPid=6077, ownerUid=10209, userId=0
       package=com.instinct.quran2
       launchIntent=null
       mediaButtonReceiver=null
@@ -37,13 +37,13 @@ Record for full_user=0
       flags=0
       rating type=0
       controllers: 9
-      state=PlaybackState {state=PLAYING(3), position=915249, buffered position=0, speed=1.0, updated=1351141, actions=567, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=PLAYING(3), position=920010, buffered position=0, speed=1.0, updated=1368051, actions=567, custom actions=[], active item id=-1, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: size=2, description=البقرة, فارس عباد, null
       queueTitle=null, size=0
     AssistantMediaPlayer: AMP-auto-session-identifier com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
-      ownerPid=1508, ownerUid=10144, userId=0
+      ownerPid=1593, ownerUid=10144, userId=0
       package=com.google.android.googlequicksearchbox
       launchIntent=null
       mediaButtonReceiver=null
@@ -51,27 +51,27 @@ Record for full_user=0
       flags=3
       rating type=0
       controllers: 1
-      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=33286, actions=2616839, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=39299, actions=2616839, custom actions=[], active item id=-1, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: size=0, description=null, null, null
       queueTitle=null, size=0
     YouTube playerlib com.google.android.apps.youtube.music/YouTube playerlib/10 (userId=0)
-      ownerPid=4986, ownerUid=10157, userId=0
+      ownerPid=5336, ownerUid=10152, userId=0
       package=com.google.android.apps.youtube.music
       launchIntent=null
-      mediaButtonReceiver=MBR {pi=PendingIntent{8a0ff65: PendingIntentRecord{77bb43a com.google.android.apps.youtube.music broadcastIntent}}, componentName=ComponentInfo{com.google.android.apps.youtube.music/androidx.media.session.MediaButtonReceiver}, type=1, pkg=com.google.android.apps.youtube.music}
+      mediaButtonReceiver=MBR {pi=PendingIntent{d3f2aaf: PendingIntentRecord{540aebc com.google.android.apps.youtube.music broadcastIntent}}, componentName=ComponentInfo{com.google.android.apps.youtube.music/androidx.media.session.MediaButtonReceiver}, type=1, pkg=com.google.android.apps.youtube.music}
       active=false
       flags=3
       rating type=2
       controllers: 0
-      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=1.0, updated=219081, actions=11828, custom actions=[], active item id=-1, error=Please sign in to YouTube Music.}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=1.0, updated=229309, actions=11828, custom actions=[], active item id=-1, error=Please sign in to YouTube Music.}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: null
       queueTitle=null, size=0
     BluetoothMediaBrowserService com.google.android.bluetooth/BluetoothMediaBrowserService/11 (userId=0)
-      ownerPid=5145, ownerUid=1002, userId=0
+      ownerPid=5466, ownerUid=1002, userId=0
       package=com.google.android.bluetooth
       launchIntent=null
       mediaButtonReceiver=null
@@ -79,13 +79,13 @@ Record for full_user=0
       flags=3
       rating type=0
       controllers: 0
-      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=218779, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=229133, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: null
       queueTitle=Now Playing, size=0
     BluetoothMediaBrowserService com.google.android.bluetooth/BluetoothMediaBrowserService/12 (userId=0)
-      ownerPid=5145, ownerUid=1002, userId=0
+      ownerPid=5466, ownerUid=1002, userId=0
       package=com.google.android.bluetooth
       launchIntent=null
       mediaButtonReceiver=null
@@ -93,13 +93,13 @@ Record for full_user=0
       flags=3
       rating type=0
       controllers: 0
-      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=219020, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=229267, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: null
       queueTitle=Now Playing, size=0
 Audio playback (lastly played comes first)
-  uid=1000 packages=com.android.location.fused android com.android.inputdevices com.android.settings com.android.DeviceAsWebcam com.android.keychain com.android.providers.settings com.android.localtransport com.android.dynsystem com.android.server.telecom com.android.emulator.multidisplay 
+  uid=1000 packages=com.android.keychain com.android.inputdevices com.android.localtransport android com.android.settings com.android.server.telecom com.android.location.fused com.android.emulator.multidisplay com.android.dynsystem com.android.DeviceAsWebcam com.android.providers.settings 
   uid=10209 packages=com.instinct.quran2 
 Media session config:
   media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
