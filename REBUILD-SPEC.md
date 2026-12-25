@@ -97,3 +97,38 @@ APK_MD5 at the top. That closes the loop: source -> build -> proof, all reproduc
 The five screenshots required before any build reaches the user: the list with all 114 rows and
 الناس at the bottom, the player with elapsed time advancing, a surah mid-download, the reciter
 picker listing both reciters, and the hadith dialog with its intervals.
+
+## State at 00:00 EET (first slice of the rebuild)
+
+Committed at the repo root: `MainActivity.java`, `Surahs.java`, `AndroidManifest.xml`,
+`build.gradle`, `settings.gradle`, and the first version of `.github/workflows/build.yml`.
+Java sources live at the repo root and `build.gradle` points `java.srcDirs` at `.` with
+`build/`, `apk/` and `.gradle/` excluded, so every source file can be committed through the
+GitHub upload page without needing subdirectories.
+
+What the slice does: player-first home with the medallion, the four buttons and the reciter
+picker; the list screen builds all 114 rows from `Surahs.NAMES` **before** any status or
+library load (the 7.6 bug), then updates each row; download-all and per-surah download writing
+`QRN1` + IV + AES-CBC to `files/quran/<rec>/NNN.enc`; playback with a MediaSession whose
+metadata carries the surah name as TITLE and the reciter as ARTIST, republished every second so
+the harness can watch the position move; sleep timer; hadith interval dialog with a notification
+channel; repair scan that drops containers failing the header/size test; and a startup self-check
+using `shared_prefs/selfcheck.xml` (`attempts`, `selfCheckReport`).
+
+### Known failure in build.yml and its fix
+
+Run 51853109118 failed after 34 s in `build apk` with exit code 2. The cause is
+`unzip -q /tmp/gradle.zip -d /opt`: the runner user cannot write to `/opt`. The corrected
+workflow is committed as `apk-workflow.yml` at the repo root — it extracts Gradle into `$HOME/g`
+instead, writes the whole build to `build.log`, and always commits `build.log` plus
+`apk/quran-debug.apk` and `apk/md5.txt`, so a build failure is readable from the repository
+without Actions log access (anonymous log download returns 403).
+
+To install it: replace `.github/workflows/build.yml` with the contents of `apk-workflow.yml`,
+then delete `apk-workflow.yml`. Note that as of 00:00 EET the GitHub web code editor
+(`/new/...` and `/edit/...`) stopped mounting in the cloud browser — the upload page still works
+for repo-root files, so keep workflow content at the root until the editor mounts again.
+
+Still to build: the JobScheduler 12-hour repair (currently only the manual scan exists), the
+hadith notification scheduler surviving process death, play-while-downloading, and doze-safe
+screen-off playback. Then the harness `screens` mode proves it.
