@@ -13,7 +13,7 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `t` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2432
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2608
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -120,7 +120,7 @@ INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0
 INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAAGW74FuTAUU/eWeHSmwwRYWxCK7Dvnqfo4cf7TpEMkM/XeKcOUskwe5rfh6fkOXXkv6tp8Focp0TxNvncPfISztaNz2lk0KvwfIFC6j+hda4p2JNxd5cN0CjgI/CZcFS02yU/jwlOjlc/Udg68gVWaSJz/66SQOHai05okOc4d3ye9bcLQbA1cKqe5vdDVj3QcwbN4sOgrEogjSYfecKeCbW507JSXCbi9WXkcFjOhbL0YwQwz8sfcsLFW33TvPfWPAySPU+D96WVsS5v2sn5joCrC2Xhm07ZDEyseu5cLR/iLGESTC5e/376tSQwaNrwgBA/WRlUH5kNEW+F057dQavI6+0AQtou3/eM+At6HxgVmdtfjHiuNWzTflQXE2NO5DVY0aZWHXN7D6jrA8cWPEaeHcteHN2kCibfjAOVDqrG5iyRMlcMZ43jhlAmUa4U1FYps6c0hefJ9so4da/PP9a7MjSM/KZUcf6iIISRzxCYoFIh07BGXRtnEvNQSm3ZATh11orMO5PUaQZ5pBiQgwfjppKt7/2YdJkRBsTNiRIktZLSFtys7C+JlDJVx12kIUBvXyZeP9nG7qktOFZV7sFzdwKif94Wz99zreiehv8R6eIA/Y7+FXJDJ7Ko3Q9rPjwSWO8hWnBJNr7Z6s03D/JuxR0nkx/19Me1rcXdaW9vdErWwEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAAJvTTbptpQ5jQjDK/rY6yb4oRThtXystYlsC0OEPtuf1x+hmDKzWFZUj/d0HDo/Ybb17+g7AKDC8YIgw0FABTbFb9gRGPiswiOdBJJf6cX1inCapVA026BnHfAf6WyRtBblyC4jACiTFz/OIC/HHDxT/mXzAiFaGInqDZgmkMO4jut+QB2ywpL0DIioYjd0CFxkHb4S3LSxDxWxA8VXPnTJZSB06uS9UtJGfEakgz47RKRcFeo9YKmjrLAS7tVizi/n+7MZEFvUwT9VJB+gIkEY58+S6WOwSBUw7+3ITQ8R22POR/irivy1ONx21U+NtVbaqtHEodFwbL1RFHAWrCyZC6xiv9RWnws1pAT5N77l83DkKEEXgmDHhSScGHeVhzPvyDhoF85PR/crVtfK+x5Qxv72v4QN3fnmI84mnrREWR11f8c08J45VxpsPUXtiubwAdCkWpOdkueSvBF5b5yUEkULgpkGlyN8EKsoqWJ5gyuY0ei0lNCXekN+ezvYb3IaDE5VZQ6o3jU7yx2Zyia5WmHiTkvypUobAuUDEenBplgODlhyq3maX1J2UupdN+i9vwH0cXb46pzoe2zlyxucdVDlG0dZ5ZlGkoKJKehORC5nfciOvc/ypxNQ1jMrNVP54jxGDOq8RCQ7phEFLQqwgo4btDrcRC2py33EXJvV9HorFfAEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -132,7 +132,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAGW74FuTAUU/eWeHSmwwRYWxCK7Dvnqfo4cf7TpEMkM/XeKcOUskwe5rfh6fkOXXkv6tp8Focp0TxNvncPfISztaNz2lk0KvwfIFC6j+hda4p2JNxd5cN0CjgI/CZcFS02yU/jwlOjlc/Udg68gVWaSJz/66SQOHai05okOc4d3ye9bcLQbA1cKqe5vdDVj3QcwbN4sOgrEogjSYfecKeCbW507JSXCbi9WXkcFjOhbL0YwQwz8sfcsLFW33TvPfWPAySPU+D96WVsS5v2sn5joCrC2Xhm07ZDEyseu5cLR/iLGESTC5e/376tSQwaNrwgBA/WRlUH5kNEW+F057dQavI6+0AQtou3/eM+At6HxgVmdtfjHiuNWzTflQXE2NO5DVY0aZWHXN7D6jrA8cWPEaeHcteHN2kCibfjAOVDqrG5iyRMlcMZ43jhlAmUa4U1FYps6c0hefJ9so4da/PP9a7MjSM/KZUcf6iIISRzxCYoFIh07BGXRtnEvNQSm3ZATh11orMO5PUaQZ5pBiQgwfjppKt7/2YdJkRBsTNiRIktZLSFtys7C+JlDJVx12kIUBvXyZeP9nG7qktOFZV7sFzdwKif94Wz99zreiehv8R6eIA/Y7+FXJDJ7Ko3Q9rPjwSWO8hWnBJNr7Z6s03D/JuxR0nkx/19Me1rcXdaW9vdErWwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJvTTbptpQ5jQjDK/rY6yb4oRThtXystYlsC0OEPtuf1x+hmDKzWFZUj/d0HDo/Ybb17+g7AKDC8YIgw0FABTbFb9gRGPiswiOdBJJf6cX1inCapVA026BnHfAf6WyRtBblyC4jACiTFz/OIC/HHDxT/mXzAiFaGInqDZgmkMO4jut+QB2ywpL0DIioYjd0CFxkHb4S3LSxDxWxA8VXPnTJZSB06uS9UtJGfEakgz47RKRcFeo9YKmjrLAS7tVizi/n+7MZEFvUwT9VJB+gIkEY58+S6WOwSBUw7+3ITQ8R22POR/irivy1ONx21U+NtVbaqtHEodFwbL1RFHAWrCyZC6xiv9RWnws1pAT5N77l83DkKEEXgmDHhSScGHeVhzPvyDhoF85PR/crVtfK+x5Qxv72v4QN3fnmI84mnrREWR11f8c08J45VxpsPUXtiubwAdCkWpOdkueSvBF5b5yUEkULgpkGlyN8EKsoqWJ5gyuY0ei0lNCXekN+ezvYb3IaDE5VZQ6o3jU7yx2Zyia5WmHiTkvypUobAuUDEenBplgODlhyq3maX1J2UupdN+i9vwH0cXb46pzoe2zlyxucdVDlG0dZ5ZlGkoKJKehORC5nfciOvc/ypxNQ1jMrNVP54jxGDOq8RCQ7phEFLQqwgo4btDrcRC2py33EXJvV9HorFfAEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=t
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -151,14 +151,14 @@ INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e0
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f8e08001000 as it is in the protected range from 0x7f8d68000000 to 0x7f8e08200000
+WARNING: cannnot unmap ptr 0x7f4f22e01000 as it is in the protected range from 0x7f4e82e00000 to 0x7f4f23000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2432/jwks/670e86bf-763a-4095-b66d-d41bb82b99c6/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2432/jwks/670e86bf-763a-4095-b66d-d41bb82b99c6 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2608/jwks/2e65b269-85d7-475b-819e-cb3241324453/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2608/jwks/2e65b269-85d7-475b-819e-cb3241324453 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2432.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2608.ini
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 160x160 
@@ -167,7 +167,5 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 30333 ms
+INFO         | Boot completed in 36786 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: ''
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: 'adb: device 'emulator-5554' not found'
