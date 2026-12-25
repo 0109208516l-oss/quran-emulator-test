@@ -1,4 +1,4 @@
-# trigger 11
+# trigger 12 - mode selectable, harness committed in the repo
 name: proof
 
 on:
@@ -7,12 +7,24 @@ on:
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe | repair | sweep-fares | sweep-basit"
+        required: true
+        default: "probe"
+        type: choice
+        options:
+          - probe
+          - repair
+          - sweep-fares
+          - sweep-basit
 
 permissions:
   contents: write
 
 env:
   JOB_URL: "https://drive.usercontent.google.com/download?id=1EKfHqrne2C5dXUjubHzdFJCWBgVfA6nU&export=download&confirm=t"
+  MODE: ${{ github.event.inputs.mode }}
 
 jobs:
   run:
@@ -23,7 +35,11 @@ jobs:
       - name: fetch job script
         run: |
           mkdir -p shots
-          curl -sSL --retry 3 --max-time 120 -o job.sh "$JOB_URL"
+          if [ -s job.sh ]; then
+            echo "using the job.sh committed in the repo"
+          else
+            curl -sSL --retry 3 --max-time 120 -o job.sh "$JOB_URL"
+          fi
           wc -c job.sh
           head -3 job.sh
       - name: execute
