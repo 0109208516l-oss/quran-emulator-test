@@ -1,7 +1,7 @@
 PROOF1 install+launch: 1
-PROOF3 play-while-downloading: state= pos1=0 pos2=0
+PROOF3 play-while-downloading: state= pos1= pos2=
 PROOF4a surah1 stored: 1
-PROOF4 offline: state= pos1=9878 pos2=14880 airplane=1
+PROOF4 offline: state=3 pos1=9917 pos2=14918 airplane=1
 PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data
-PROOF6 sleep timer: before= after= pos=0
+PROOF6 sleep timer: before=3 after= pos=
 PROOF7 hadith notification: hadith_lines=2
