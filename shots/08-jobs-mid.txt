@@ -1,4 +1,4 @@
     10209:com.instinct.quran2=false
-    TopAppTimer{<0>com.instinct.quran2} started at 56195 (466492ms ago)
+    TopAppTimer{<0>com.instinct.quran2} started at 59244 (507489ms ago)
       com.instinct.quran2.MainActivity
   10209: {com.instinct.quran2}
