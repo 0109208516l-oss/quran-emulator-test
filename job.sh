@@ -282,6 +282,10 @@ open_list() {
   if on_list; then echo "LIST via القرآن"; return 0; fi
   tap_text "القرآن"; sleep 3
   if on_list; then echo "LIST via القرآن x2"; return 0; fi
+  echo "no list yet - relaunching the app once"
+  launch_home
+  tap_text "القرآن"; sleep 4
+  if on_list; then echo "LIST via relaunch"; return 0; fi
   echo "LIST NOT REACHED"
   cp /tmp/ui.xml shots/err-list.xml
   shot err-list
@@ -334,6 +338,7 @@ pick_reciter() { # $1 = reciter display name
 }
 
 download_all() { # $1 = rec id
+  launch_home
   open_list || return 1
   uitxt list-before-download
   tap_text "تنزيل الكل" || { echo "NO تنزيل الكل"; return 1; }
