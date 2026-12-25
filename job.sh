@@ -386,25 +386,36 @@ if [ "$MODE" = "probe" ]; then
   cat shots/probe-state.txt
 
   echo "=== PROBE screens"
+  # The dialogs live on the player home (القارئ / الأحاديث / إصلاح / تشخيص).
+  # The list is behind القرآن and is the only place with تنزيل الكل and المشغل.
+  # Walk each dialog from the player home and verify the return before the next tap.
   launch_home
   uitxt p1-home; shot p1-home; echo "--- HOME TEXTS"; alltext
-  echo "=== tap القرآن"
-  tap_text "القرآن"; sleep 3; uitxt p2-list; shot p2-list; echo "--- LIST TEXTS"; alltext
-  echo "=== tap القارئ"
-  tap_text "القارئ"; sleep 3; uitxt p3-reciter; shot p3-reciter; echo "--- RECITER TEXTS"; alltext
-  adb shell input keyevent 4; sleep 2
-  echo "=== tap الأحاديث"
-  tap_text "الأحاديث"; sleep 3; uitxt p4-hadith; shot p4-hadith; echo "--- HADITH TEXTS"; alltext
-  adb shell input keyevent 4; sleep 2
-  echo "=== tap إصلاح"
-  tap_text "إصلاح"; sleep 6; uitxt p5-repair; shot p5-repair; echo "--- REPAIR TEXTS"; alltext
-  adb shell input keyevent 4; sleep 2
-  echo "=== tap تشخيص"
-  tap_text "تشخيص"; sleep 6; uitxt p6-diag; shot p6-diag; echo "--- DIAG TEXTS"; alltext
-  adb shell input keyevent 4; sleep 2
-  echo "=== tap المشغل"
-  tap_text "المشغل"; sleep 3; uitxt p7-player; shot p7-player; echo "--- PLAYER TEXTS"; alltext
-
+  for pair in "القارئ:p3-reciter" "الأحاديث:p4-hadith" "إصلاح:p5-repair" "تشخيص:p6-diag"; do
+    btn=${pair%%:*}; name=${pair##*:}
+    echo "=== tap $btn from the player home"
+    if tap_text "$btn"; then
+      sleep 5
+      uitxt $name; shot $name
+      echo "--- $name TEXTS"; alltext
+      adb shell input keyevent 4; sleep 3
+      dump
+      if has_text "القرآن الكريم" && ! has_text "تنزيل الكل"; then echo "back on player home"; else
+        echo "not on the player home after $btn, relaunching"; launch_home
+      fi
+    else
+      echo "$btn NOT FOUND on the player home"; uitxt err-$name
+    fi
+  done
+  echo "=== tap القرآن -> the list screen"
+  if tap_text "القرآن"; then
+    sleep 4
+    uitxt p2-list; shot p2-list; echo "--- LIST TEXTS"; alltext
+    dump; echo "list surah rows in the hierarchy: $(grep -o 'text="[0-9]*\. ' /tmp/ui.xml | wc -l)"
+    if tap_text "المشغل"; then sleep 4; uitxt p7-player; shot p7-player; echo "--- PLAYER TEXTS"; alltext; fi
+  else
+    echo "القرآن NOT FOUND"; uitxt err-list
+  fi
   echo "=== PROBE one-surah download"
   open_list || echo "list unreachable"
   # first per-surah download button
