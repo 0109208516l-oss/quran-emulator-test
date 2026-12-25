@@ -92,6 +92,7 @@ public class MainActivity extends Activity {
         makeChannel();
         setupSession();
         startSelfCheck();
+        if (Lib.countStored(this, 0) > 0 || Lib.countStored(this, 1) > 0) RepairJob.schedule(this);
         showHome();
         handleIntent(getIntent());
     }
@@ -336,43 +337,19 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------------- library ----------------
+    // ---------------- library (delegated to Lib, shared with the repair job) ----------------
 
-    File dir(int rec) {
-        File d = new File(getFilesDir(), "quran/" + REC_ID[rec]);
-        if (!d.exists()) d.mkdirs();
-        return d;
-    }
+    File dir(int rec) { return Lib.dir(this, rec); }
 
-    File enc(int rec, int n) {
-        return new File(dir(rec), Surahs.three(n) + ".enc");
-    }
+    File enc(int rec, int n) { return Lib.enc(this, rec, n); }
 
-    boolean stored(int rec, int n) {
-        return enc(rec, n).length() > 100000;
-    }
+    boolean stored(int rec, int n) { return Lib.stored(this, rec, n); }
 
-    int countStored(int rec) {
-        int c = 0;
-        for (int n = 1; n <= Surahs.COUNT; n++) if (stored(rec, n)) c++;
-        return c;
-    }
+    int countStored(int rec) { return Lib.countStored(this, rec); }
 
-    SecretKeySpec key() {
-        SharedPreferences p = getSharedPreferences("quran", MODE_PRIVATE);
-        String k = p.getString("aes", null);
-        if (k == null) {
-            byte[] raw = new byte[32];
-            new SecureRandom().nextBytes(raw);
-            k = Base64.encodeToString(raw, Base64.NO_WRAP);
-            p.edit().putString("aes", k).apply();
-        }
-        return new SecretKeySpec(Base64.decode(k, Base64.NO_WRAP), "AES");
-    }
+    SecretKeySpec key() { return Lib.key(this); }
 
-    String base(int rec) {
-        return rec == 0 ? FARES_BASE : BASIT_BASE;
-    }
+    String base(int rec) { return Lib.base(rec); }
 
     void downloadAll() {
         if (downloading) return;
@@ -382,12 +359,16 @@ public class MainActivity extends Activity {
         pool.execute(() -> {
             for (int n = 1; n <= Surahs.COUNT && downloading; n++) {
                 if (stored(rec, n)) continue;
-                try { fetch(rec, n); } catch (Exception e) { }
+                try { Lib.fetch(MainActivity.this, rec, n); } catch (Exception e) { }
                 final int nn = n;
                 ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
             }
             downloading = false;
-            ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
+            ui.post(() -> {
+                if (onList) { refreshRows(); updateStatus(); }
+                // the library changed, so the 12-hour repair is armed again
+                if (countStored(reciter) > 0) RepairJob.schedule(MainActivity.this);
+            });
         });
     }
 
@@ -397,9 +378,12 @@ public class MainActivity extends Activity {
         downloading = true;
         updateStatus();
         pool.execute(() -> {
-            try { fetch(rec, num); } catch (Exception e) { }
+            try { Lib.fetch(MainActivity.this, rec, num); } catch (Exception e) { }
             downloading = false;
-            ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
+            ui.post(() -> {
+                if (onList) { refreshRows(); updateStatus(); }
+                if (countStored(reciter) > 0) RepairJob.schedule(MainActivity.this);
+            });
         });
     }
 
@@ -408,41 +392,17 @@ public class MainActivity extends Activity {
         updateStatus();
     }
 
-    void fetch(int rec, int n) throws Exception {
-        URL u = new URL(base(rec) + Surahs.three(n) + ".mp3");
-        HttpURLConnection c = (HttpURLConnection) u.openConnection();
-        c.setConnectTimeout(20000);
-        c.setReadTimeout(60000);
-        c.setRequestProperty("User-Agent", "quran-app/8.0");
-        int code = c.getResponseCode();
-        if (code != 200) throw new IOException("http " + code);
-        File tmp = new File(dir(rec), Surahs.three(n) + ".part");
-        byte[] iv = new byte[16];
-        new SecureRandom().nextBytes(iv);
-        Cipher ci = Cipher.getInstance("AES/CBC/PKCS5Padding");
-        ci.init(Cipher.ENCRYPT_MODE, key(), new IvParameterSpec(iv));
-        FileOutputStream fos = new FileOutputStream(tmp);
-        fos.write("QRN1".getBytes("US-ASCII"));
-        fos.write(iv);
-        CipherOutputStream cos = new CipherOutputStream(fos, ci);
-        InputStream in = c.getInputStream();
-        byte[] buf = new byte[65536];
-        int r;
-        while ((r = in.read(buf)) > 0) cos.write(buf, 0, r);
-        cos.flush();
-        cos.close();
-        in.close();
-        c.disconnect();
-        File out = enc(rec, n);
-        if (out.exists()) out.delete();
-        tmp.renameTo(out);
-    }
-
+    /** Decrypts a container to a playable cache file. A partial download is playable too,
+     *  which is what makes play-while-downloading work. */
     File playable(int n) {
         File e = enc(reciter, n);
-        if (e.length() < 100000) return null;
+        File p = Lib.part(this, reciter, n);
+        File src = null;
+        if (e.length() > Lib.MIN_BYTES) src = e;
+        else if (p.length() > 400000) src = p;
+        if (src == null) return null;
         try {
-            FileInputStream fis = new FileInputStream(e);
+            FileInputStream fis = new FileInputStream(src);
             byte[] head = new byte[4];
             if (fis.read(head) != 4 || head[0] != 'Q' || head[1] != 'R' || head[2] != 'N' || head[3] != '1') {
                 fis.close();
@@ -457,11 +417,15 @@ public class MainActivity extends Activity {
             FileOutputStream fos = new FileOutputStream(out);
             byte[] buf = new byte[65536];
             int r;
-            while ((r = cis.read(buf)) > 0) fos.write(buf, 0, r);
+            try {
+                while ((r = cis.read(buf)) > 0) fos.write(buf, 0, r);
+            } catch (Exception truncated) {
+                // a partial container ends mid-block; what was written is still playable
+            }
             fos.close();
             cis.close();
             fis.close();
-            return out;
+            return out.length() > 0 ? out : null;
         } catch (Exception ex) {
             return null;
         }
@@ -519,6 +483,7 @@ public class MainActivity extends Activity {
     void pause() {
         playing = false;
         try { if (player != null) player.pause(); } catch (Exception ignored) { }
+        KeepAliveService.stop(this);
         publish("PAUSED");
     }
 
@@ -550,6 +515,7 @@ public class MainActivity extends Activity {
             player.start();
             playing = true;
             player.setOnCompletionListener(mp -> { if (current < Surahs.COUNT) play(current + 1); });
+            KeepAliveService.start(this);
             publish("PLAYING");
             ui.removeCallbacks(tick);
             ui.post(tick);
@@ -659,21 +625,18 @@ public class MainActivity extends Activity {
     }
 
     boolean headerOk(File f) {
-        try {
-            FileInputStream in = new FileInputStream(f);
-            byte[] h = new byte[4];
-            boolean ok = in.read(h) == 4 && h[0] == 'Q' && h[1] == 'R' && h[2] == 'N' && h[3] == '1';
-            in.close();
-            return ok;
-        } catch (Exception e) {
-            return false;
-        }
+        return Lib.ok(f);
     }
 
     void diagDialog() {
         SharedPreferences sc = getSharedPreferences("selfcheck", MODE_PRIVATE);
         String report = sc.getString("selfCheckReport", "الفحص الذاتي: كل شيء سليم");
+        SharedPreferences rp = getSharedPreferences("repair", MODE_PRIVATE);
+        String repair = rp.getString("lastReport", "إصلاح تلقائي: لم يعمل بعد");
+        boolean armed = rp.getBoolean("armed", false);
         String body = report
+                + "\n" + repair
+                + "\n" + (armed ? "الإصلاح التلقائي: مجدول" : "الإصلاح التلقائي: غير مجدول")
                 + "\nالمحفوظ: " + countStored(reciter) + " من " + Surahs.COUNT
                 + "\nالمجلد: " + dir(reciter).getAbsolutePath()
                 + "\nالإصدار: 8.0"
