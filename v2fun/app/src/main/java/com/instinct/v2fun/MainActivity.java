@@ -1,6 +1,7 @@
 package com.instinct.v2fun;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.content.Intent;
 import android.graphics.Color;
@@ -8,11 +9,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Message;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
 import android.webkit.ValueCallback;
@@ -29,17 +30,22 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.browser.customtabs.CustomTabsIntent;
+
 import java.util.Locale;
 
 public class MainActivity extends Activity {
     private static final String HOME_URL = "https://v2fun.ai";
     private static final String STATE_WEBVIEW = "v2fun.webview";
+    private static final int FILE_CHOOSER_REQUEST = 4217;
+
     private FrameLayout root;
+    private FrameLayout webContent;
     private WebView webView;
+    private WebView popupWebView;
     private ProgressBar progress;
     private View offlinePanel;
     private ValueCallback<Uri[]> fileCallback;
-    private static final int FILE_CHOOSER_REQUEST = 4217;
     private boolean pageWasLoaded;
 
     @Override
@@ -47,7 +53,12 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         configureSystemBars();
         buildInterface();
-        createWebView();
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.WHITE);
+        webContent.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        configureWebView(webView);
+
         if (savedInstanceState != null) {
             Bundle webState = savedInstanceState.getBundle(STATE_WEBVIEW);
             if (webState != null && webView.restoreState(webState) != null) {
@@ -107,6 +118,14 @@ public class MainActivity extends Activity {
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         bar.addView(brand, new LinearLayout.LayoutParams(0, dp(56), 1f));
 
+        Button browser = new Button(this);
+        browser.setText("Browser");
+        browser.setTextSize(12);
+        browser.setContentDescription("Open V2FUN in browser");
+        browser.setMinWidth(dp(72));
+        browser.setOnClickListener(v -> openInBrowser(Uri.parse(HOME_URL)));
+        bar.addView(browser, new LinearLayout.LayoutParams(dp(80), dp(48)));
+
         Button reload = new Button(this);
         reload.setText("↻");
         reload.setTextSize(24);
@@ -127,14 +146,9 @@ public class MainActivity extends Activity {
         column.addView(progress, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
 
-        FrameLayout content = new FrameLayout(this);
-        column.addView(content, new LinearLayout.LayoutParams(
+        webContent = new FrameLayout(this);
+        column.addView(webContent, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        webView = new WebView(this);
-        webView.setBackgroundColor(Color.WHITE);
-        content.addView(webView, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         LinearLayout offline = new LinearLayout(this);
         offline.setOrientation(LinearLayout.VERTICAL);
@@ -166,75 +180,86 @@ public class MainActivity extends Activity {
         offline.addView(retry, retryParams);
         offlinePanel = offline;
         offline.setVisibility(View.GONE);
-        content.addView(offline, new FrameLayout.LayoutParams(
+        webContent.addView(offline, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
     }
 
-    private void createWebView() {
+    private void configureWebView(WebView view) {
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
-        cookies.setAcceptThirdPartyCookies(webView, true);
+        cookies.setAcceptThirdPartyCookies(view, true);
 
-        WebSettings settings = webView.getSettings();
+        WebSettings settings = view.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setLoadsImagesAutomatically(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
-        settings.setSupportMultipleWindows(false);
-        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        webView.setWebViewClient(new WebViewClient() {
+        view.setWebViewClient(new WebViewClient() {
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                if (request.isForMainFrame()) return routeNavigation(request.getUrl(), request.hasGesture());
+            public boolean shouldOverrideUrlLoading(WebView current, WebResourceRequest request) {
+                if (request.isForMainFrame()) {
+                    return routeNavigation(current, request.getUrl(), request.hasGesture());
+                }
                 return false;
             }
 
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return routeNavigation(Uri.parse(url), true);
+            public boolean shouldOverrideUrlLoading(WebView current, String url) {
+                return routeNavigation(current, Uri.parse(url), true);
             }
 
             @Override
-            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
-                progress.setProgress(0);
-                progress.setVisibility(View.VISIBLE);
-                offlinePanel.setVisibility(View.GONE);
+            public void onPageStarted(WebView current, String url, android.graphics.Bitmap favicon) {
+                if (current == popupWebView && !"about:blank".equalsIgnoreCase(url)) {
+                    current.setVisibility(View.VISIBLE);
+                }
+                if (current == webView) {
+                    progress.setProgress(0);
+                    progress.setVisibility(View.VISIBLE);
+                    offlinePanel.setVisibility(View.GONE);
+                }
             }
 
             @Override
-            public void onPageFinished(WebView view, String url) {
-                pageWasLoaded = true;
-                progress.setProgress(100);
-                progress.setVisibility(View.GONE);
+            public void onPageFinished(WebView current, String url) {
+                if (current == webView) {
+                    pageWasLoaded = true;
+                    progress.setProgress(100);
+                    progress.setVisibility(View.GONE);
+                }
                 CookieManager.getInstance().flush();
             }
 
             @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) {
+            public void onReceivedError(WebView current, WebResourceRequest request, WebResourceError error) {
+                if (current == webView && request.isForMainFrame()) {
                     android.util.Log.e("V2FUNWebView", "main-frame load error code=" + error.getErrorCode());
                     showOfflineMessage();
                 }
             }
         });
 
-        webView.setWebChromeClient(new WebChromeClient() {
+        view.setWebChromeClient(new WebChromeClient() {
             @Override
-            public void onProgressChanged(WebView view, int newProgress) {
-                progress.setProgress(newProgress);
-                if (newProgress < 100) progress.setVisibility(View.VISIBLE);
-                else progress.setVisibility(View.GONE);
+            public void onProgressChanged(WebView current, int newProgress) {
+                if (current == webView) {
+                    progress.setProgress(newProgress);
+                    if (newProgress < 100) progress.setVisibility(View.VISIBLE);
+                    else progress.setVisibility(View.GONE);
+                }
             }
 
             @Override
-            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+            public boolean onShowFileChooser(WebView current, ValueCallback<Uri[]> callback,
                                              FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
@@ -242,44 +267,75 @@ public class MainActivity extends Activity {
                 try {
                     chooser = params.createIntent();
                     chooser.addCategory(Intent.CATEGORY_OPENABLE);
-                    chooser.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+                    chooser.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,
+                            params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                     if (chooser.getType() == null || chooser.getType().isEmpty()) chooser.setType("*/*");
                     startActivityForResult(chooser, FILE_CHOOSER_REQUEST);
                     return true;
-            } catch (RuntimeException e) {
+                } catch (RuntimeException e) {
                     fileCallback = null;
                     callback.onReceiveValue(null);
                     Toast.makeText(MainActivity.this, "No file picker is available.", Toast.LENGTH_SHORT).show();
                     return false;
                 }
             }
-        });
 
-        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
-            try {
-                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
-                request.setTitle(downloadName(contentDisposition, url));
-                request.setDescription("Downloading from V2FUN");
-                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                request.setAllowedOverMetered(true);
-                request.setAllowedOverRoaming(false);
-                request.addRequestHeader("User-Agent", userAgent);
-                String cookie = CookieManager.getInstance().getCookie(url);
-                if (cookie != null) request.addRequestHeader("Cookie", cookie);
-                if (mimeType != null && !mimeType.isEmpty()) request.setMimeType(mimeType);
-                String name = sanitizeFileName(downloadName(contentDisposition, url));
-                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "V2FUN/" + name);
-                DownloadManager manager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-                manager.enqueue(request);
-                Toast.makeText(this, "Download started", Toast.LENGTH_SHORT).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Could not start download", Toast.LENGTH_LONG).show();
+            @Override
+            public boolean onCreateWindow(WebView current, boolean isDialog, boolean isUserGesture,
+                                          Message resultMsg) {
+                closePopupWindow();
+                WebView popup = new WebView(MainActivity.this);
+                popup.setBackgroundColor(Color.WHITE);
+                popup.setVisibility(View.INVISIBLE);
+                popupWebView = popup;
+                webContent.addView(popup, new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                configureWebView(popup);
+
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(popup);
+                resultMsg.sendToTarget();
+                return true;
+            }
+
+            @Override
+            public void onCloseWindow(WebView window) {
+                if (window == popupWebView) closePopupWindow();
             }
         });
+
+        view.setDownloadListener(downloadListener);
     }
 
-    private boolean routeNavigation(Uri uri, boolean userGesture) {
+    private final DownloadListener downloadListener = (url, userAgent, contentDisposition, mimeType, contentLength) -> {
+        try {
+            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+            request.setTitle(downloadName(contentDisposition, url));
+            request.setDescription("Downloading from V2FUN");
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            request.setAllowedOverMetered(true);
+            request.setAllowedOverRoaming(false);
+            request.addRequestHeader("User-Agent", userAgent);
+            String cookie = CookieManager.getInstance().getCookie(url);
+            if (cookie != null) request.addRequestHeader("Cookie", cookie);
+            if (mimeType != null && !mimeType.isEmpty()) request.setMimeType(mimeType);
+            String name = sanitizeFileName(downloadName(contentDisposition, url));
+            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "V2FUN/" + name);
+            DownloadManager manager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            manager.enqueue(request);
+            Toast.makeText(this, "Download started", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not start download", Toast.LENGTH_SHORT).show();
+        }
+    };
+
+    private boolean routeNavigation(WebView source, Uri uri, boolean userGesture) {
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+        if (isGoogleAuthUri(uri)) {
+            if (source == popupWebView) source.setVisibility(View.GONE);
+            showGoogleSignInMessage();
+            return true;
+        }
         if ((scheme.equals("https") || scheme.equals("http")) && isV2FunHost(uri.getHost())) return false;
         if (scheme.equals("about") || scheme.equals("javascript") || scheme.equals("blob") || scheme.equals("data")) return false;
         if ((scheme.equals("http") || scheme.equals("https")) && !userGesture) return false;
@@ -300,8 +356,55 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    private boolean isGoogleAuthUri(Uri uri) {
+        String host = uri.getHost();
+        String path = uri.getPath() == null ? "" : uri.getPath().toLowerCase(Locale.ROOT);
+        return host != null && (host.equalsIgnoreCase("accounts.google.com")
+                || (host.equalsIgnoreCase("google.com") && (path.contains("oauth") || path.contains("signin")))
+                || host.equalsIgnoreCase("oauth2.googleapis.com"));
+    }
+
+    private void showGoogleSignInMessage() {
+        if (isFinishing()) return;
+        new AlertDialog.Builder(this)
+                .setTitle("Google sign-in")
+                .setMessage("Google sign-in must be completed in your phone's browser. The browser and app do not share sign-in sessions. To stay signed in inside the app, use email and password.")
+                .setPositiveButton("Open V2FUN in browser", (dialog, which) -> openInBrowser(Uri.parse(HOME_URL)))
+                .setNegativeButton("Continue with email/password", (dialog, which) -> {
+                    if (popupWebView != null) closePopupWindow();
+                    if (webView != null) webView.setVisibility(View.VISIBLE);
+                })
+                .setOnCancelListener(dialog -> {
+                    if (popupWebView != null) closePopupWindow();
+                    if (webView != null) webView.setVisibility(View.VISIBLE);
+                })
+                .show();
+    }
+
+    private void openInBrowser(Uri uri) {
+        try {
+            new CustomTabsIntent.Builder().build().launchUrl(this, uri);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            } catch (Exception ignored) {
+                Toast.makeText(this, "No browser is available.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
     private boolean isV2FunHost(String host) {
         return host != null && (host.equalsIgnoreCase("v2fun.ai") || host.toLowerCase(Locale.ROOT).endsWith(".v2fun.ai"));
+    }
+
+    private void closePopupWindow() {
+        if (popupWebView == null) return;
+        WebView oldPopup = popupWebView;
+        popupWebView = null;
+        oldPopup.stopLoading();
+        webContent.removeView(oldPopup);
+        oldPopup.destroy();
+        if (webView != null) webView.setVisibility(View.VISIBLE);
     }
 
     private void reloadPage() {
@@ -318,7 +421,7 @@ public class MainActivity extends Activity {
     }
 
     private String downloadName(String contentDisposition, String url) {
-                String guessed = "download";
+        String guessed = "download";
         try {
             String fromHeader = android.webkit.URLUtil.guessFileName(url, contentDisposition, null);
             if (fromHeader != null && !fromHeader.trim().isEmpty()) guessed = fromHeader;
@@ -334,8 +437,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != FILE_CHOOSER_REQUEST) return;
-        if (fileCallback == null) return;
+        if (requestCode != FILE_CHOOSER_REQUEST || fileCallback == null) return;
         Uri[] results = null;
         if (resultCode == Activity.RESULT_OK && data != null) {
             if (data.getClipData() != null) {
@@ -352,9 +454,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-        Bundle webState = new Bundle();
-        webView.saveState(webState);
-        outState.putBundle(STATE_WEBVIEW, webState);
+        if (webView != null) {
+            Bundle webState = new Bundle();
+            webView.saveState(webState);
+            outState.putBundle(STATE_WEBVIEW, webState);
+        }
         super.onSaveInstanceState(outState);
     }
 
@@ -366,8 +470,14 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (popupWebView != null && popupWebView.getVisibility() == View.VISIBLE) {
+            if (popupWebView.canGoBack()) popupWebView.goBack();
+            else closePopupWindow();
+        } else if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
     }
 
     @Override
@@ -376,6 +486,7 @@ public class MainActivity extends Activity {
             fileCallback.onReceiveValue(null);
             fileCallback = null;
         }
+        if (popupWebView != null) closePopupWindow();
         if (webView != null) {
             webView.stopLoading();
             webView.destroy();
