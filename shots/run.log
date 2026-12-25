@@ -28293,3 +28293,34 @@ DONE-REPAIR
 START 2026-12-25T23:20:27Z
 job c268267de3ba9506b9045bbcc793099b mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-25T23:24:13Z
+job c268267de3ba9506b9045bbcc793099b mode=repair
+=== fetch apk
+using the apk committed in the repo
+148e248530f3123cf105137ca9cd0850  app.apk
+-rw-r--r-- 1 runner runner 30089 Dec 25 23:24 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 40s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+prep 1 stored=4
+prep 2 stored=6
+prep 3 stored=10
+prep 4 stored=16
+prep stopped with 20 stored
