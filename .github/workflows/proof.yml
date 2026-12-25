@@ -80,26 +80,75 @@ jobs:
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
           set +e
+          cat > /tmp/tap.py <<'PY'
+          import sys, re
+          needle = sys.argv[1]
+          xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+          exact = []
+          part = []
+          for m in re.finditer(r'<node[^>]*>', xml):
+              s = m.group(0)
+              t = re.search(r'text="([^"]*)"', s)
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+              if not (t and b):
+                  continue
+              txt = t.group(1)
+              x1, y1, x2, y2 = map(int, b.groups())
+              c = ((x1 + x2) // 2, (y1 + y2) // 2)
+              if txt.strip() == needle:
+                  exact.append(c)
+              elif needle in txt:
+                  part.append(c)
+          r = exact or part
+          if r:
+              print(r[0][0], r[0][1])
+          PY
+          dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
+          coord() { dump; python3 /tmp/tap.py "$1"; }
+          tap_text() { c=$(coord "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 0; fi; set -- $c; adb shell input tap $1 $2; sleep 1; }
+          shot() { adb exec-out screencap -p > "shots/$1.png"; echo "SHOT $1"; }
+
+          adb root
+          sleep 5
           adb devices
           adb shell getprop ro.build.version.sdk
-          adb shell getprop ro.product.model
           adb shell wm size
+          echo "EGRESS-IP"; adb shell ping -c 2 -W 3 8.8.8.8
+          echo "EGRESS-HOST"; adb shell ping -c 2 -W 3 cdn.mp3quran.net
           adb install -r app.apk
-          adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
-          adb logcat -c || true
+          adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+          adb logcat -c
           adb shell am start -W -n $PKG/.MainActivity
-          sleep 10
-          adb shell dumpsys window | grep -i mCurrentFocus
-          adb exec-out screencap -p > shots/probe.png
-          adb shell dumpsys activity activities > shots/activity.txt 2>&1
+          sleep 14
+          shot 01-open
+          adb shell dumpsys window | grep -i mCurrentFocus > shots/01-focus.txt
+          dump; cp /tmp/ui.xml shots/02-ui.xml
+
+          echo "STEP long press surah 2"
+          C2=$(coord "2. البقرة"); echo "C2=$C2"
+          set -- $C2
+          adb shell input swipe $1 $2 $1 $2 900
+          sleep 2
+          dump; cp /tmp/ui.xml shots/02b-dialog-ui.xml
+          shot 02b-download-dialog
+          echo "STEP tap exact تنزيل"
+          tap_text "تنزيل"
+          sleep 3
+          dump; cp /tmp/ui.xml shots/02c-after-tap-ui.xml
+          shot 02c-after-tap
+          sleep 25
+          adb shell dumpsys download > shots/dl.txt 2>&1
+          adb shell ls -lR /data/data/$PKG/files/quran > shots/files.txt 2>&1
           adb logcat -d > shots/logcat.txt 2>&1
-          adb logcat -d -b crash > shots/crash.txt 2>&1
-          adb shell dumpsys package $PKG > shots/package.txt 2>&1
-          grep -a -i -E "FATAL|AndroidRuntime|quran2" shots/crash.txt | head -40
+          echo "DLSUMMARY"
+          head -40 shots/dl.txt
+          echo "FILESTREE"
+          head -20 shots/files.txt
+          echo "LOGGREP"
+          grep -a -i -E "download|quran|transcod|codec|exception" shots/logcat.txt | tail -50
+          shot 03-after-download-start
           ls -l shots
           } 2>&1 | tee shots/run.log
-          test -s shots/probe.png
-          test -s shots/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -123,6 +172,7 @@ jobs:
           done
   demo:
     needs: probe
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -193,14 +243,24 @@ jobs:
           import sys, re
           needle = sys.argv[1]
           xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+          exact = []
+          part = []
           for m in re.finditer(r'<node[^>]*>', xml):
               s = m.group(0)
               t = re.search(r'text="([^"]*)"', s)
               b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
-              if t and b and needle in t.group(1):
-                  x1, y1, x2, y2 = map(int, b.groups())
-                  print((x1 + x2) // 2, (y1 + y2) // 2)
-                  break
+              if not (t and b):
+                  continue
+              txt = t.group(1)
+              x1, y1, x2, y2 = map(int, b.groups())
+              c = ((x1 + x2) // 2, (y1 + y2) // 2)
+              if txt.strip() == needle:
+                  exact.append(c)
+              elif needle in txt:
+                  part.append(c)
+          r = exact or part
+          if r:
+              print(r[0][0], r[0][1])
           PY
           dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
           coord() { dump; python3 /tmp/tap.py "$1"; }
@@ -413,14 +473,24 @@ jobs:
           import sys, re
           needle = sys.argv[1]
           xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+          exact = []
+          part = []
           for m in re.finditer(r'<node[^>]*>', xml):
               s = m.group(0)
               t = re.search(r'text="([^"]*)"', s)
               b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
-              if t and b and needle in t.group(1):
-                  x1, y1, x2, y2 = map(int, b.groups())
-                  print((x1 + x2) // 2, (y1 + y2) // 2)
-                  break
+              if not (t and b):
+                  continue
+              txt = t.group(1)
+              x1, y1, x2, y2 = map(int, b.groups())
+              c = ((x1 + x2) // 2, (y1 + y2) // 2)
+              if txt.strip() == needle:
+                  exact.append(c)
+              elif needle in txt:
+                  part.append(c)
+          r = exact or part
+          if r:
+              print(r[0][0], r[0][1])
           PY
           dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
           tap_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; adb shell input tap $c; sleep 1; }
