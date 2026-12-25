@@ -527,6 +527,11 @@ if [ "$MODE" = "repair" ]; then
   tap_text "إيقاف التنزيل" >/dev/null 2>&1
   sleep 3
   echo "prep stopped with $(lib_count $REC) stored"
+  # the schedule result is persisted by the app so it can be read even when logcat has rolled over
+  adb shell "cat /data/data/$PKG/shared_prefs/repair.xml" > shots/08-schedule.txt 2>&1
+  echo "--- repair prefs:"; cat shots/08-schedule.txt
+  adb shell "dumpsys jobscheduler | grep -i $PKG" > shots/08-jobs-grep.txt 2>&1
+  echo "--- jobscheduler grep:"; cat shots/08-jobs-grep.txt
   push_shots "repair-library-ready"
 
   echo "=== PROOF 8: scheduled 12h repair"

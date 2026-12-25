@@ -29,9 +29,17 @@ public class RepairJob extends JobService {
                     .setPersisted(false);
             int r = js.schedule(b.build());
             android.util.Log.i("quran", "repair schedule result=" + r + " job=" + JOB_ID);
-            c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit().putBoolean("armed", r == JobScheduler.RESULT_SUCCESS).apply();
-        } catch (Exception e) {
+            c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit()
+                    .putBoolean("armed", r == JobScheduler.RESULT_SUCCESS)
+                    .putString("scheduleResult", String.valueOf(r))
+                    .putString("scheduleError", "none")
+                    .apply();
+        } catch (Throwable e) {
             android.util.Log.e("quran", "repair schedule failed: " + e);
+            c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit()
+                    .putString("scheduleResult", "threw")
+                    .putString("scheduleError", String.valueOf(e))
+                    .apply();
         }
     }
 
