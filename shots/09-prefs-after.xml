@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="selfCheckReport">الفحص الذاتي: أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين · حُذف fares/005 · حُذف fares/009</string>
+    <int name="attempts" value="0" />
+</map>

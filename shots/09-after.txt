@@ -1,0 +1,2 @@
+ls: /data/data/com.instinct.quran2/files/quran/fares/005.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or directory

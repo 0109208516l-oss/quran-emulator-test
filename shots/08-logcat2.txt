@@ -1,0 +1,1257 @@
+--------- beginning of system
+12-25 22:41:45.194   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.195   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.195   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.195   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.195   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.196   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.196   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.196   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.196   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.196   551   654 I RescueParty: Starting to observe: [android, com.android.phone], updated namespace: telephony
+12-25 22:41:45.197   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.197   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.197   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.197   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.phone]
+12-25 22:41:45.197   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.197   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.197   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.198   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.198   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.198   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.201   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.201   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.202   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.202   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.202   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.202   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.202   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.202   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.202   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.203   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.203   551  1950 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.203   551  1950 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.203   551  1950 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.203   551  1950 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.204   551  1950 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.204   551  1950 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.219   551   654 I RescueParty: Starting to observe: [android, com.google.android.healthconnect.controller], updated namespace: health_fitness
+12-25 22:41:45.219   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.219   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.healthconnect.controller]
+12-25 22:41:45.219   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.219   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.219   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.222   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.222   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.223   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.224   551   654 I RescueParty: Starting to observe: [android], updated namespace: app_standby
+12-25 22:41:45.224   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.224   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.224   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.224   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.224   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.226   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.226   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.227   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.227   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.227   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.227   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.227   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.227   551  1950 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.227   551  1950 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.227   551  1950 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.228   551  1950 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.228   551  1950 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.228   551  1950 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.239   551   654 I RescueParty: Starting to observe: [com.google.android.apps.nexuslauncher, com.android.settings], updated namespace: launcher
+12-25 22:41:45.239   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.239   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.apps.nexuslauncher, com.android.settings]
+12-25 22:41:45.239   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.239   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.239   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.240   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.240   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.241   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.241   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.241   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.241   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.242   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.242   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.242   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.242   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.242   551  1950 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.243   551  1950 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.243   551  1950 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.243   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.243   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.243   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+--------- beginning of main
+12-25 22:41:45.244  1144  1144 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-25 22:41:45.245  1144  1144 D CannedAnimCoordinator: Wrong controller access from h2.i@d0f3b39, actual provider null
+12-25 22:41:45.248  1144  1144 D b/254119092: unregistering activity lifecycle callbacks from onActivityDestroyed.
+12-25 22:41:45.248  1144  1144 D b/254119092: clearActivity
+12-25 22:41:45.248  1144  1144 D b/254119092: mActivity and mContext device profiles have different values, add more logs.
+12-25 22:41:45.248  1144  1144 D b/254119092: 	mActivity logs:
+12-25 22:41:45.248  1144  1144 D b/254119092: 		mActivity=null
+12-25 22:41:45.248  1144  1144 D b/254119092: 	mContext logs:
+12-25 22:41:45.248  1144  1144 D b/254119092: 		mContext=android.window.WindowContext@c9f639e
+12-25 22:41:45.248  1144  1144 D b/254119092: 		mContext.getResources().getConfiguration()={1.0 310mcc260mnc [en_US] ldltr sw1080dp w1080dp h2400dp 160dpi xlrg long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.25 fontWeightAdjustment=0}
+12-25 22:41:45.248  1144  1144 D b/254119092: 		LauncherAppState.getIDP().getDeviceProfile(mContext).isTaskbarPresent=true
+12-25 22:41:45.250   551  1944 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-25 22:41:45.252   551  1953 D ActivityTaskManager: Remove task fragment: deleteTaskFragment
+12-25 22:41:45.252  1144  1144 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$2@b956691
+12-25 22:41:45.252   551  2004 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:b0201f6a-85e9-4dd0-9460-35dedf75b02c,0 and callback=android.os.BinderProxy@ee642f7
+12-25 22:41:45.253   551  2004 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:b0201f6a-85e9-4dd0-9460-35dedf75b02c,0 and 0 callbacks.
+12-25 22:41:45.257  1144  1144 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+12-25 22:41:45.258   551  1953 W InputManager-JNI: Input channel object 'f82e60b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-25 22:41:45.259   892   937 V WindowManagerShell: Transition requested (#23): android.os.BinderProxy@fe035ed TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5335c22, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 23 }
+12-25 22:41:45.259   892   937 V WindowManagerShell: RemoteTransition directly requested for (#23) android.os.BinderProxy@fe035ed: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5335c22, appThread = null, debugName = null }
+12-25 22:41:45.261   551  2004 W WindowManager: Failed looking up window session=Session{23e31c9 1144:u0a10179} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6311 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:1020 android.view.IWindowSession$Stub.onTransact:1199 
+12-25 22:41:45.261   551  2004 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.google.android.apps.nexuslauncher
+12-25 22:41:45.268   551   654 I RescueParty: Starting to observe: [android], updated namespace: configuration
+12-25 22:41:45.269   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.269   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.269   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.269   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.270   429   429 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 22:41:45.293   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.293   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.318   551   654 I RescueParty: Starting to observe: [android], updated namespace: companion
+12-25 22:41:45.318   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.318   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.318   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.318   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.318   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.320   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.329   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.330   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.330   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.330   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.330   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.330   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.330   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.331   551  2004 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.331   551  2004 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.331   551  2004 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.332   551   654 I RescueParty: Starting to observe: [android], updated namespace: package_manager_service
+12-25 22:41:45.333   551  1953 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.333   551  1953 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.334   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.334   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.334   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.334   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.334   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.335   551  1953 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.340   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.340   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.340   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.353   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.353   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.353   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.353   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.356   551  1953 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.356   551  1953 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.356   551  1953 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.357   551  1953 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.357   551  1953 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.357   551  1953 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.363   551   654 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.google.android.gms, com.android.settings, com.android.systemui], updated namespace: privacy
+12-25 22:41:45.363   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.363   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.363   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.364   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.366   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.google.android.gms, com.android.settings, com.android.systemui]
+12-25 22:41:45.366   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.366   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.366   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.366   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.366   551  2004 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.366   551  2004 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.366   551  2004 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.367   551  2004 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.367   551  2004 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.367   551  2004 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.367   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.367   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.374   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.374   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.375   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.379   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.380   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.380   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.380   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.381   551  1953 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.381   551  1953 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.381   551  1953 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.382   551  1953 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.383   551  1953 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.383   551  1953 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.387   551   654 I RescueParty: Starting to observe: [android, com.google.android.as, com.google.android.apps.nexuslauncher, com.android.systemui], updated namespace: systemui
+12-25 22:41:45.388   551   654 I RescueParty: Starting to observe: [android], updated namespace: media
+12-25 22:41:45.391   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.391   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.as, com.google.android.apps.nexuslauncher, com.android.systemui]
+12-25 22:41:45.391   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.391   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.391   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.391   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.391   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.391   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.391   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.391   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.394  1144  1144 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 22:41:45.395   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.395   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.395   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.396   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.396   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.396   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.396   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.397   551  2004 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.397   551  2004 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.397   551  2004 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.398   551  2004 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.398   551  2004 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.398   551  2004 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.398  1144  1144 D DeviceSearchAlg: search timeout = %d200
+12-25 22:41:45.399  1247  4842 I PlatformConfigurator: updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-25 22:41:45.400  1144  1144 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:41:45.400  1144  1144 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-25 22:41:45.401  1144  1144 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-25 22:41:45.402  1144  1144 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-25 22:41:45.406   551  2004 I AppWidgetServiceImpl: startListening() 0
+12-25 22:41:45.406   551   656 I SafetyCenterService: Safety Center is already enabled, ignoring change
+12-25 22:41:45.407  1144  1144 D ModelCallbacks: startBinding: hotseat layout was vertical: false and is setting to false
+12-25 22:41:45.409  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 0 and y = 0
+12-25 22:41:45.410   551  2004 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-25 22:41:45.411  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 1 and y = 0
+12-25 22:41:45.411  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 2 and y = 0
+12-25 22:41:45.411  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 3 and y = 0
+12-25 22:41:45.411   551  1950 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-25 22:41:45.412   551  2004 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-25 22:41:45.412  1431  1490 I AiAiEcho: Settings changed for uri: content://settings/secure/show_qr_code_scanner_setting
+12-25 22:41:45.413  1144  1144 I LauncherAppWidgetHostView: App widget created with id: 2
+12-25 22:41:45.413  1144  1144 I LauncherAppWidgetHostView: App widget with id: 2 loaded
+12-25 22:41:45.413   551  1953 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-25 22:41:45.414  1144  1144 I LauncherAppWidgetHostView: App widget created with id: 3
+12-25 22:41:45.414  1144  1144 I LauncherAppWidgetHostView: App widget with id: 3 loaded
+12-25 22:41:45.415  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:41:45.415  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:41:45.415  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:41:45.415  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:41:45.415  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:41:45.415  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:41:45.415  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:41:45.416  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:41:45.416  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:41:45.416  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:41:45.416  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:41:45.416  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:41:45.416  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-25 22:41:45.416  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 22:41:45.416  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 4 and y = 0
+12-25 22:41:45.417  1144  1144 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 5 and y = 0
+12-25 22:41:45.422   892   892 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:41:45.424   551  1953 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:45d6f60c-51c4-4ade-8c06-b2e4816738d9,0
+12-25 22:41:45.424   551  1953 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:45d6f60c-51c4-4ade-8c06-b2e4816738d9,0 and callback=android.os.BinderProxy@4011fad
+12-25 22:41:45.424  1431  1431 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[{launcher.maxInlineIcons=3, dynamic_ranking_m3_enabled=true, qs_tiles_asi_enabled=true, allowlist_enabled=false, one_search_enabled=true, system_clock=true, version_code=12, gms_play_query_lower_bound=2, gms_play_query_upper_bound=20, recent_search_block_enabled=true, gms_play_feature_supported=true, launcher.gridSize=6, showhiddentargets_enabled=false, ose_info=1}]] sessionId=[com.google.android.apps.nexuslauncher:45d6f60c-51c4-4ade-8c06-b2e4816738d9,0]
+12-25 22:41:45.425   551   654 I RescueParty: Starting to observe: [android], updated namespace: alarm_manager
+12-25 22:41:45.426  1144  1180 D SearchTargetUtil: query= size=1
+12-25 22:41:45.426  1144  1180 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{aiai_settings_enabled=true,icon_container_enabled=true,zero_state_query_ready=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,toast_settings_toggle_values=16777476,key_ipc_start=374136,hide_subtitle=true,enable_launch_animations=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-25 22:41:45.427   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.428   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.428   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.429   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.432   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.432   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.432   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.433   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.433   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.433   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.433   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.434   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.435  1144  1180 D b/267448330: provider: ComponentInfo{com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider}, paddedSizes: [292.0x537.0, 292.0x537.0, 432.0x334.0, 432.0x334.0], getMinMaxSizes: Rect(292, 334 - 432, 537)
+12-25 22:41:45.436  1144  1144 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-25 22:41:45.437   551  1953 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-25 22:41:45.437  1144  1180 D b/267448330: provider: ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}, paddedSizes: [292.0x537.0, 292.0x537.0, 432.0x334.0, 432.0x334.0], getMinMaxSizes: Rect(292, 334 - 432, 537)
+12-25 22:41:45.437   551  1953 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-25 22:41:45.438   551   987 V WindowManager: Queueing transition: TransitionRecord{dc9185c id=-1 type=CHANGE flags=0x0}
+12-25 22:41:45.439  1144  1180 D InputMonitorCompat: Input monitor (minus-one-disp0) created
+12-25 22:41:45.440   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.440   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.440   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.440   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.440   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.440   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.440   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.441   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.443  1144  1144 W SplitSelectStateCtor: Missing session instanceIds
+12-25 22:41:45.443  1144  1144 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-25 22:41:45.444  1144  1144 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-25 22:41:45.444  1144  1144 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-25 22:41:45.444  1144  1144 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-25 22:41:45.444  1144  1144 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:34)
+12-25 22:41:45.445   551  2004 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-25 22:41:45.446  1144  1144 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-25 22:41:45.447  1144  1144 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) disposed
+12-25 22:41:45.447  1144  1144 D InputMonitorCompat: Input monitor (minus-one-disp0) disposed
+12-25 22:41:45.447   551  1944 W InputManager-JNI: Input channel object '[Gesture Monitor] minus-one (client)' was disposed without first being removed with the input manager!
+12-25 22:41:45.448   551  1944 D CoreBackPreview: Window{901f0eb u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8d64e1d, mPriority=-1, mIsAnimationCallback=false}
+12-25 22:41:45.448   551  1944 D CoreBackPreview: Window{901f0eb u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@67a4892, mPriority=0, mIsAnimationCallback=true}
+12-25 22:41:45.452  1144  1144 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-25 22:41:45.458  1144  1144 D TISBindHelper: TIS service connected
+12-25 22:41:45.459  1144  1144 D b/254119092: Set mActivity=com.google.android.apps.nexuslauncher.NexusLauncherActivity@a890802
+12-25 22:41:45.459  1144  1144 D b/254119092: mActivity and mContext agree taskbarIsPresent=true
+12-25 22:41:45.459  1144  1144 D b/254119092: registering activity lifecycle callbacks from setActivity().
+12-25 22:41:45.462  1144  1180 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) created
+12-25 22:41:45.468   892  1327 V WindowManagerShell: onTransitionReady(transaction=2366526980921)
+12-25 22:41:45.468   892   937 V WindowManagerShell: onTransitionReady (#23) android.os.BinderProxy@fe035ed: {id=23 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-25 22:41:45.468   892   937 V WindowManagerShell: No transition roots in (#23) android.os.BinderProxy@fe035ed@0 so abort
+12-25 22:41:45.468   551   573 V WindowManager: Sent Transition (#23) createdAt=12-25 22:41:45.251 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@7199263, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 23 }
+12-25 22:41:45.468   551   573 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 22:41:45.469   551   573 V WindowManager:     info={id=23 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-25 22:41:45.469   892   937 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#23) android.os.BinderProxy@fe035ed@0
+12-25 22:41:45.475  1144  1180 D b/267448330: provider: ComponentInfo{com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider}, paddedSizes: [292.0x537.0, 292.0x537.0, 432.0x334.0, 432.0x334.0], getMinMaxSizes: Rect(292, 334 - 432, 537)
+12-25 22:41:45.476   892   937 V WindowManagerShell: Track 0 became idle
+12-25 22:41:45.476   892   937 V WindowManagerShell: All active transition animations finished
+12-25 22:41:45.477   892   937 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=180
+12-25 22:41:45.477   551  1950 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-25 22:41:45.477   892   937 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=180
+12-25 22:41:45.478  1144  1180 D b/267448330: provider: ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}, paddedSizes: [292.0x537.0, 292.0x537.0, 432.0x334.0, 432.0x334.0], getMinMaxSizes: Rect(292, 334 - 432, 537)
+12-25 22:41:45.478   551  1953 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-25 22:41:45.479   551  2004 W UserManagerService: Requested status bar icon for non-badged user 0
+12-25 22:41:45.479   892   937 V WindowManagerShell: Transition requested (#24): android.os.BinderProxy@78f4a63 TransitionRequestInfo { type = CHANGE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c3f0660, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 24 }
+12-25 22:41:45.479   892   937 V WindowManagerShell: RemoteTransition directly requested for (#24) android.os.BinderProxy@78f4a63: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c3f0660, appThread = null, debugName = null }
+12-25 22:41:45.480   551   573 V WindowManager: Finish Transition (#23): created at 12-25 22:41:45.251 collect-started=0.027ms request-sent=6.243ms started=9.803ms ready=207.271ms sent=216.039ms finished=224.244ms
+12-25 22:41:45.483   551   987 I AppWidgetServiceImpl: bindRemoteViewsService() 0
+12-25 22:41:45.484   551  2004 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{6c1fb41 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-25 22:41:45.486   429   429 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 22:41:45.495   551   987 D ActivityManager: sync unfroze 2202 com.google.android.calendar for 6
+12-25 22:41:45.501   551  1950 V WindowManager: Queueing transition: TransitionRecord{c2257ea id=-1 type=CLOSE flags=0x0}
+12-25 22:41:45.517   356   398 I netd    : tetherGetStats() -> {[]} <0.60ms>
+12-25 22:41:45.523   551   573 V WindowManager: Sent Transition (#24) createdAt=12-25 22:41:45.438 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a64eadb, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 24 }
+12-25 22:41:45.523   551   573 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 22:41:45.523   551   573 V WindowManager:     info={id=24 t=CHANGE f=0x0 trk=1 r=[] c=[]}
+12-25 22:41:45.524   892  1524 V WindowManagerShell: onTransitionReady(transaction=2366526980935)
+12-25 22:41:45.525   892   937 V WindowManagerShell: onTransitionReady (#24) android.os.BinderProxy@78f4a63: {id=24 t=CHANGE f=0x0 trk=1 r=[] c=[]}
+12-25 22:41:45.525   892   937 V WindowManagerShell: No transition roots in (#24) android.os.BinderProxy@78f4a63@1 so abort
+12-25 22:41:45.529   892   937 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#24) android.os.BinderProxy@78f4a63@1
+12-25 22:41:45.530   551   573 V WindowManager: Finish Transition (#24): created at 12-25 22:41:45.438 collect-started=30.258ms request-sent=35.509ms started=41.421ms ready=81.878ms sent=85.4ms finished=91.465ms
+12-25 22:41:45.531   892   937 V WindowManagerShell: Track 1 became idle
+12-25 22:41:45.531   892   937 V WindowManagerShell: All active transition animations finished
+12-25 22:41:45.531   892   937 V WindowManagerShell: Transition requested (#25): android.os.BinderProxy@9072719 TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c4b73de, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 25 }
+12-25 22:41:45.541   892   937 V WindowManagerShell: RemoteTransition directly requested for (#25) android.os.BinderProxy@9072719: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c4b73de, appThread = null, debugName = null }
+12-25 22:41:45.542   551   987 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-25 22:41:45.543   892   905 V WindowManagerShell: onTransitionReady(transaction=2366526980944)
+12-25 22:41:45.543   892   937 V WindowManagerShell: onTransitionReady (#25) android.os.BinderProxy@9072719: {id=25 t=CLOSE f=0x0 trk=2 r=[] c=[]}
+12-25 22:41:45.543   892   937 V WindowManagerShell: No transition roots in (#25) android.os.BinderProxy@9072719@2 so abort
+12-25 22:41:45.543   892   937 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#25) android.os.BinderProxy@9072719@2
+12-25 22:41:45.543   892   937 V WindowManagerShell: Track 2 became idle
+12-25 22:41:45.543   551   573 V WindowManager: Sent Transition (#25) createdAt=12-25 22:41:45.501 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ce8e978, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 25 }
+12-25 22:41:45.543   551   573 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 22:41:45.543   551   573 V WindowManager:     info={id=25 t=CLOSE f=0x0 trk=2 r=[] c=[]}
+12-25 22:41:45.543   892   937 V WindowManagerShell: All active transition animations finished
+12-25 22:41:45.543   551   573 V WindowManager: Finish Transition (#25): created at 12-25 22:41:45.501 collect-started=22.591ms request-sent=23.469ms started=40.931ms ready=40.917ms sent=41.43ms finished=42.369ms
+12-25 22:41:45.576   551  1944 W UserManagerService: Requested status bar icon for non-badged user 0
+12-25 22:41:45.577  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-25 22:41:45.578  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+12-25 22:41:45.578  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+12-25 22:41:45.578  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+12-25 22:41:45.578  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+12-25 22:41:45.579  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.579  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+12-25 22:41:45.579  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-25 22:41:45.579  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+12-25 22:41:45.580  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+12-25 22:41:45.580  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+12-25 22:41:45.580  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+12-25 22:41:45.581  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+12-25 22:41:45.581  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+12-25 22:41:45.581   551  1944 W UserManagerService: Requested status bar icon for non-badged user 0
+12-25 22:41:45.581  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+12-25 22:41:45.581  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+12-25 22:41:45.582  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.583  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+12-25 22:41:45.584  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+12-25 22:41:45.585  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+12-25 22:41:45.585  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-25 22:41:45.585  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-25 22:41:45.586  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+12-25 22:41:45.587  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-25 22:41:45.587  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-25 22:41:45.588  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+12-25 22:41:45.588  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+12-25 22:41:45.588  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-25 22:41:45.588  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+12-25 22:41:45.589  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+12-25 22:41:45.589  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+12-25 22:41:45.589  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-25 22:41:45.589  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.590  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+12-25 22:41:45.591  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~GPEMva17ORjD7cpuTIsShg==/com.android.chrome-l2vUpVSX0-uqk3Omkp_vJA==/Chrome.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~E7GXPjCz3Igm3zbmGPIniw==/com.google.android.trichromelibrary_636771938-AwQQ0wz9VSm---L8ajLwKw==/TrichromeLibrary.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+12-25 22:41:45.592  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+12-25 22:41:45.593  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-25 22:41:45.595  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+12-25 22:41:45.595  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+12-25 22:41:45.595  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-25 22:41:45.595  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+12-25 22:41:45.596  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-25 22:41:45.597  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+12-25 22:41:45.599  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+12-25 22:41:45.600   551   654 I RescueParty: Starting to observe: [android, com.android.settings], updated namespace: app_hibernation
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+12-25 22:41:45.600   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-25 22:41:45.600   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.settings]
+12-25 22:41:45.600   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.600   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.600   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.600  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-25 22:41:45.602  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-25 22:41:45.603  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-25 22:41:45.604  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-25 22:41:45.606  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-25 22:41:45.606  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-25 22:41:45.606  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-25 22:41:45.607  1375  1385 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-25 22:41:45.610   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.610   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.611   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.612   551   551 D AppHibernationService: App hibernation changed to enabled=true
+12-25 22:41:45.613   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.613   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.613   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.613   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.614   551  2004 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.614   551  2004 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.614   551  2004 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.614   551  2004 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.614   551  2004 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.615   551  2004 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.627   551   654 I RescueParty: Starting to observe: [android, com.android.settings, com.android.systemui], updated namespace: window_manager
+12-25 22:41:45.627   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.629   892   900 I ndroid.systemui: JIT allocated 54KB for compiled code of java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get2()
+12-25 22:41:45.629   892   900 I ndroid.systemui: Compiler allocated 6155KB to compile java.lang.Object com.google.android.systemui.dagger.DaggerSysUIGoogleGlobalRootComponent$WMComponentImpl$SwitchingProvider.get2()
+12-25 22:41:45.629   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.settings, com.android.systemui]
+12-25 22:41:45.629   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.629   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.629   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.631   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.631   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.631   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.632   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.632   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.632   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.633   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.633   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.633   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.633   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.633   551  2004 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.633   551  2004 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.634   551  2004 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.658   551   654 I RescueParty: Starting to observe: [android, com.google.android.bluetooth], updated namespace: bluetooth
+12-25 22:41:45.658   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.658   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.bluetooth]
+12-25 22:41:45.658   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.658   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.658   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.663   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.663   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.664   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.666   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.666   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.666   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.666   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.666   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.667   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.667   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.667   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.667   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.667   551   654 I RescueParty: Starting to observe: [android, com.android.systemui], updated namespace: latency_tracker
+12-25 22:41:45.667   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.667   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.systemui]
+12-25 22:41:45.667   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.667   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.667   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.667   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.670   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.670   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.671   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.671   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.671   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.671   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.671   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.671   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.671   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.672   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.672   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.672   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.672   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.673   551   654 I RescueParty: Starting to observe: [android], updated namespace: battery_saver
+12-25 22:41:45.674   551   551 E DeviceConfig: Parsing int failed for location_mode
+12-25 22:41:45.674   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.674   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.674   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.674   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.674   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.676   551   654 I RescueParty: Starting to observe: [android], updated namespace: constrain_display_apis
+12-25 22:41:45.678   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.678   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.678   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.678   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.678   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.680   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.680   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.680   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.680   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.680   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.680   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.681   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.681   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.681   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.681   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.681   551   987 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.681   551   987 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.681   551   987 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.682   551  2004 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.682   551  2004 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.682   551  2004 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.687   551   654 I RescueParty: Starting to observe: [android], updated namespace: backup_and_restore
+12-25 22:41:45.687   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.688   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.688   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.688   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.688   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.691   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.691   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.692   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.692   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.692   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.692   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.692   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.692   551  2004 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.693   551  2004 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.693   551  2004 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.693   551   987 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.693   551   987 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.694   551   987 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.697   551   654 I RescueParty: Starting to observe: [android], updated namespace: nnapi_native
+12-25 22:41:45.698   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.698   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.698   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.698   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.698   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.699   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.699   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.699   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.700   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.700   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.700   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.700   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.700   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.700   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.700   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.700   551   987 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.700   551   987 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.701   551   987 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.702   551   654 I RescueParty: Starting to observe: [android, com.google.android.networkstack], updated namespace: tethering
+12-25 22:41:45.703   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.703   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.703   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.704   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.704   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.networkstack]
+12-25 22:41:45.704   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.704   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.706   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.706   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.706   551   551 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-25 22:41:45.706   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.706   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.706   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.706   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.707   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.707   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.707   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.707   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.707   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.708   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.711   551   654 I RescueParty: Starting to observe: [android], updated namespace: location
+12-25 22:41:45.711   551   582 I PackageWatchdog: Syncing state, reason: observing new packages
+12-25 22:41:45.711   551   582 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-25 22:41:45.711   551   582 I PackageWatchdog: Syncing state, reason: updated observers
+12-25 22:41:45.711   551   582 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-25 22:41:45.711   551   582 I PackageWatchdog: Saving observer state to file
+12-25 22:41:45.714   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.714   551   551 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-25 22:41:45.714   551   551 I ExplicitHealthCheckController: Explicit health check service is bound
+12-25 22:41:45.715   551   551 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-25 22:41:45.715   551   551 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-25 22:41:45.715   551   551 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 22:41:45.715   551   551 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 22:41:45.715   551  1944 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.715   551  1944 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-25 22:41:45.715   551  1944 D ExplicitHealthCheckController: Getting health check requested packages
+12-25 22:41:45.716   551  1944 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-25 22:41:45.716   551  1944 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-25 22:41:45.717   551  1944 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-25 22:41:45.727  1247  4851 W CCTFlatFileLogStore: Excessive logging: 512 events, 1038647 bytes from log source PHENOTYPE last 212s
+12-25 22:41:46.469   551   987 D ConnectivityService: requestNetwork for uid/pid:10144/1528 activeRequest: null callbackRequest: 145 [NetworkRequest [ REQUEST id=145, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Forbidden: LOCAL_NETWORK Uid: 10144 RequestorUid: 10144 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-25 22:41:46.471   356   398 I netd    : networkSetPermissionForNetwork(101, 0) <1.08ms>
+12-25 22:41:46.473   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:46.476   551   818 D ConnectivityService: NetReassign [145 : null → 101] [c 0] [a 4] [i 2]
+12-25 22:41:46.476   551   818 D ConnectivityService: reportNetworkConnectivity(100, false) by 10144
+12-25 22:41:46.477   993  2210 D NetworkMonitor/100: Forcing reevaluation for UID 10144. Dns signal count: 0
+12-25 22:41:46.478   993  4884 D TrafficStats: tagSocket(92) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.478   993  4885 D TrafficStats: tagSocket(131) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.479   993  4884 D TrafficStats: tagSocket(92) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.479   993  4885 D TrafficStats: tagSocket(131) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.482   356  4886 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-25 22:41:46.482   356  4887 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-25 22:41:46.484   356  4888 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-25 22:41:46.484   356  4889 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-25 22:41:46.486   356  4887 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-25 22:41:46.490   356  4889 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-25 22:41:46.497   356  4888 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-25 22:41:46.498   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.498   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.499   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.499   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.499   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.500   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.500   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.500   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.501   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.501   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.502   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.502   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.503   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.503   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.504   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.504   993   993 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.504   993  4884 D NetworkMonitor/100: PROBE_DNS www.google.com 26ms OK 142.251.150.119,142.251.151.119,142.251.155.119,142.251.153.119,142.251.157.119,142.251.156.119,142.251.154.119,142.251.152.119,2001:4860:482c:7700::,2001:4860:4828:7700::,2001:4860:482b:7700::,2001:4860:4826:7700::,2001:4860:4827:7700::,2001:4860:482d:7700::,2001:4860:4829:7700::,2001:4860:482a:7700::
+12-25 22:41:46.506   356  4890 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-25 22:41:46.506   356  4886 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-25 22:41:46.506   356  4891 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 22:41:46.506   356  4892 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 22:41:46.506   356  4892 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770b0e978910
+12-25 22:41:46.506   356  4892 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-25 22:41:46.506   356  4891 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770a1e97dd50
+12-25 22:41:46.506   356  4891 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-25 22:41:46.507   993  4884 D TrafficStats: tagSocket(92) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.507   993   993 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.509   993   993 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-25 22:41:46.509   993  4885 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 30ms OK 142.251.150.120,2001:4860:4826:7800::
+12-25 22:41:46.510   356  4893 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-25 22:41:46.510   356  4894 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 22:41:46.510   356  4894 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770b5e97e7b0
+12-25 22:41:46.510   356  4894 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-25 22:41:46.510   356  4895 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 22:41:46.510   356  4895 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770b5e97e430
+12-25 22:41:46.510   356  4895 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-25 22:41:46.511   993  4885 D TrafficStats: tagSocket(130) with statsTag=0xffffff81, statsUid=-1
+12-25 22:41:46.520   993  4885 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=10ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 25 Dec 2026 22:41:47 GMT], X-Android-Received-Millis=[1798238506520], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798238506515]}
+12-25 22:41:46.523   993  4884 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=18ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 25 Dec 2026 22:41:47 GMT], X-Android-Received-Millis=[1798238506523], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798238506519]}
+12-25 22:41:46.524   993  4883 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=46ms
+12-25 22:41:46.525   551   818 D ConnectivityService: [100 WIFI] validation passed
+12-25 22:41:47.278   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:47.278   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:47.278   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:47.280  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:41:47.281  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:41:47.283  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:41:47.283  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:41:47.284  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:41:48.038  1528  2620 W A       : (REDACTED) [%s] response code: %d
+12-25 22:41:49.398  1528  1573 I IPCThreadState: oneway function results for code 2 on binder at 0x70ae7c6a5310 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-25 22:41:49.400   551  1944 D OomAdjuster: Not killing cached processes
+12-25 22:41:49.638   892  1032 D EGL_emulation: app_time_stats: avg=29999.96ms min=29999.96ms max=29999.96ms count=1
+12-25 22:41:50.283   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:50.283   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:50.283   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:50.284  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:41:50.284  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:41:50.286  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:41:50.286  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:41:50.286  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:41:50.562   356   398 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-25 22:41:54.502   551   653 D ActivityManager: freezing 1528 com.google.android.googlequicksearchbox:search
+12-25 22:41:55.102   551   582 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:55.414   551   582 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:41:55.504   551   653 D ActivityManager: freezing 1626 android.process.acore
+12-25 22:41:55.504   551   653 D ActivityManager: freezing 1375 com.google.android.apps.wellbeing
+12-25 22:41:55.504   551   653 D ActivityManager: freezing 3101 com.google.android.configupdater
+12-25 22:41:55.506   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:41:55.506   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:41:55.506   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 2ms
+12-25 22:41:55.524   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:41:55.524   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:41:55.524   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={10142} in 0ms
+12-25 22:41:55.554   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:41:55.555   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:41:55.555   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={10163} in 1ms
+12-25 22:41:55.555   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:41:55.555   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:41:55.555   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={20163} in 1ms
+12-25 22:41:55.566   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:41:55.566   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:41:55.566   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={10135} in 1ms
+12-25 22:41:56.291   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:41:59.635   551   653 D ActivityManager: freezing 2140 com.google.android.gms.unstable
+12-25 22:42:00.003  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:42:00.003  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:42:00.003  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:42:00.003  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:42:00.003  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:42:00.003  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:42:00.003  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:42:00.004  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:42:00.004  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:42:00.004  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:42:00.004  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:42:00.004  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:42:00.004  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 22:42:00.005  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-25 22:42:00.021   892   892 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:42:00.026   892  1032 D EGL_emulation: app_time_stats: avg=10388.75ms min=10388.75ms max=10388.75ms count=1
+12-25 22:42:00.552   551   653 D ActivityManager: freezing 2202 com.google.android.calendar
+12-25 22:42:00.553   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 22:42:00.553   551   818 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 22:42:00.553   551   818 D InetDiagMessage: Destroyed live tcp sockets for uids={10163} in 1ms
+12-25 22:42:02.300   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.300   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.302  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:42:02.303  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:42:02.303   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.303   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.303   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:02.304  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:42:02.304  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:42:02.306   551   987 D OomAdjuster: Not killing cached processes
+12-25 22:42:02.311  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:42:05.299   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.301  1247  1800 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:42:05.301  1247  1800 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:42:05.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.301   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.302   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.302   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.302   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:05.302  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:42:05.302  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:42:05.304  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:42:08.318   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:42:12.537  1434  1839 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-25 22:42:20.322   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.322   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.322   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.323   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.323   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.323   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.324   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.324   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.324  1247  1800 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:42:20.324  1247  1800 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:42:20.324   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:20.325  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:42:20.325  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:42:20.326   551  2004 D OomAdjuster: Not killing cached processes
+12-25 22:42:20.327  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:42:26.353   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:42:35.345   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.345   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.345   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.345   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.345   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.346   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.347   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.347   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.347   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:35.349  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:42:35.349  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:42:35.350  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:42:35.350  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:42:35.351   551  2004 D OomAdjuster: Not killing cached processes
+12-25 22:42:35.353  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:42:38.103   356  4952 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-25 22:42:38.104   356  4953 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 22:42:38.104   356  4953 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770a1e97bc10
+12-25 22:42:38.104   356  4953 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-25 22:42:38.104   356  4954 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 22:42:38.104   356  4954 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x770b7e980270
+12-25 22:42:38.104   356  4954 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-25 22:42:38.350   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.350   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.350   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.350   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.351   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.351   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.352  1247  2103 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:42:38.352   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.352   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.352   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:42:38.353  1247  2103 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:42:38.353  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:42:38.353  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:42:38.355  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:42:41.368   551   582 D OomAdjuster: Not killing cached processes
+--------- beginning of kernel
+12-25 22:42:41.682     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-25 22:43:00.004  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:43:00.004  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:43:00.004  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:43:00.004  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:43:00.004  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:43:00.005  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:43:00.005  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:43:00.005  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:43:00.005  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:43:00.005  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:43:00.005  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:43:00.005  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:43:00.005  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 22:43:00.005  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-25 22:43:00.021   892   892 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:43:00.025   892  1032 D EGL_emulation: app_time_stats: avg=59998.87ms min=59998.87ms max=59998.87ms count=1
+12-25 22:43:11.398   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399  1247  2103 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:11.399  1247  2103 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.399   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:11.400  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:11.401  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:11.401   551  1950 D OomAdjuster: Not killing cached processes
+12-25 22:43:11.403  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:12.538  1434  1839 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-25 22:43:14.403   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.404   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.404   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.404   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.404   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.404   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.405   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.405  1247  2077 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:14.405  1247  2077 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:14.405   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.405   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:14.406  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:14.406  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:14.410  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:17.406   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.406   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.407   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.407   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.407   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.407   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.408   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.408   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.408   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:17.408  1247  2077 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:17.408  1247  2077 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:17.409  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:17.410  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:17.412  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:22.441   551   583 D OomAdjuster: Not killing cached processes
+12-25 22:43:25.900   551  2004 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798238316663
+12-25 22:43:25.903   551  2004 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798238233028
+12-25 22:43:25.904   551   583 D ActivityManager: sync unfroze 2140 com.google.android.gms.unstable for 10
+12-25 22:43:25.904   551   583 D ActivityManager: sync unfroze 1433 com.google.android.gms for 10
+12-25 22:43:25.905   551   583 D ActivityManager: sync unfroze 3396 com.google.android.gms.ui for 10
+12-25 22:43:25.908   551   987 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798238233028
+12-25 22:43:25.913  1247  2083 I ActivityScheduler: nextTriggerTime: 709923, in 235300ms, detectorType: 39, FULL_TYPE alarmWindowMillis: 30000
+12-25 22:43:25.921   356  5017 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-25 22:43:25.921   356  5019 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 22:43:25.921   356  5018 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 22:43:25.927   356  5018 I resolv  : res_nsend: used send_dg 274 terrno: 0
+12-25 22:43:25.927   356  5018 I resolv  : doQuery: rcode=0, ancount=8, return value=274
+12-25 22:43:25.930   356  5019 I resolv  : res_nsend: used send_dg 178 terrno: 0
+12-25 22:43:25.930   356  5019 I resolv  : doQuery: rcode=0, ancount=8, return value=178
+12-25 22:43:25.931  1433  4698 I ChimeraPrvdrProxy: Shutting down chimera ContentProvider com.google.android.gms.reminders.provider.RemindersChimeraProvider
+12-25 22:43:26.420   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:26.420   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:26.421   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:26.421   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:26.422  1247  2077 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:26.422  1247  2077 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:26.424  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:26.424  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:26.427  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:29.638   892  1032 D EGL_emulation: app_time_stats: avg=29612.34ms min=29612.34ms max=29612.34ms count=1
+12-25 22:43:32.445   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:43:40.990   551   987 D OomAdjuster: Not killing cached processes
+12-25 22:43:41.682     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-25 22:43:47.451   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:47.452   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:47.452   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:47.452   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:47.452  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:47.452  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:47.454  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:47.454  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:47.455   551  1950 D OomAdjuster: Not killing cached processes
+12-25 22:43:47.458  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:50.453   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:50.453   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:50.453   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:50.453   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:50.456  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:50.456  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:50.457  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:50.457  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:50.458  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:53.484   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:43:55.961   551   653 D ActivityManager: freezing 2140 com.google.android.gms.unstable
+12-25 22:43:55.962   551   653 D ActivityManager: freezing 1433 com.google.android.gms
+12-25 22:43:55.962   551   653 D ActivityManager: freezing 3396 com.google.android.gms.ui
+12-25 22:43:56.957  1247  4494 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1065668]
+12-25 22:43:56.958  1247  4494 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1065668]
+12-25 22:43:59.463   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.464   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.464   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.464   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.464   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.464   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.465   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.465   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.465   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:43:59.466  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:43:59.466  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:43:59.467   551  2004 D OomAdjuster: Not killing cached processes
+12-25 22:43:59.468  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:43:59.468  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:43:59.468  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:43:59.638   892  1032 D EGL_emulation: app_time_stats: avg=30000.11ms min=30000.11ms max=30000.11ms count=1
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:44:00.027  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:44:00.027  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:44:00.027  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:44:00.028  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 22:44:00.028  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-25 22:44:00.036   892   892 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:44:02.451   993  2222 D ApfFilter: (wlan0): Adding RA fe80::2 -> ff02::1 1800s fec0::/64 86400s/14400s 
+12-25 22:44:05.485   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:44:10.721   551  2004 D WifiNl80211Manager: Scan result ready event
+12-25 22:44:10.722   551  2004 D WifiNative: Scan result ready event
+12-25 22:44:10.724   551   811 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-25 22:44:11.479   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.480   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.480   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:44:11.481  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.481   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:11.482  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:44:11.482  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:44:11.483   551  1950 D OomAdjuster: Not killing cached processes
+12-25 22:44:11.484  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:44:12.537  1434  1761 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-25 22:44:17.503   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:44:41.682     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.523   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.524   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.524   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.524   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:44:41.525  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:44:41.526  1247  2786 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:44:41.526  1247  2786 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:44:41.526  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:44:41.527   551  1944 D OomAdjuster: Not killing cached processes
+12-25 22:44:41.528  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:44:47.554   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:44:50.753     0     0 I logd    : logdr: UID=0 GID=0 PID=5125 n tail=1500 logMask=99 pid=0 start=0ns deadline=0ns
+12-25 22:44:59.628   551   565 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 22:44:59.628   551   565 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 22:44:59.632   551   566 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+12-25 22:45:00.002  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:45:00.002  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:45:00.002  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:45:00.002  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:45:00.002  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:45:00.002  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:45:00.002  1431  1633 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-25 22:45:00.002  1431  1633 I AiAiEcho: EchoTargets: 
+12-25 22:45:00.002  1431  1633 I AiAiEcho: Filtered by AiAi flag check: 
+12-25 22:45:00.002  1431  1633 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:45:00.003  1431  1633 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-25 22:45:00.003  1431  1633 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-25 22:45:00.003  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 22:45:00.003  1431  1633 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-25 22:45:00.005   892   892 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 22:45:00.011   892  1032 D EGL_emulation: app_time_stats: avg=30186.38ms min=388.22ms max=59984.53ms count=2
+12-25 22:45:12.537  1434  1761 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-25 22:45:14.570   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.570   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.571   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.571   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.571   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.571   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.572   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.572   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.572   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:14.573  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:45:14.573  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:45:14.574   551  1944 D OomAdjuster: Not killing cached processes
+12-25 22:45:14.577  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:45:14.579  1247  2077 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:45:14.579  1247  2077 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:45:20.602   551   582 D OomAdjuster: Not killing cached processes
+12-25 22:45:21.882  3378  3378 W TimedProcessReaper: Memory state is: 400
+12-25 22:45:21.882  3378  3378 W TimedProcessReaper: Killing process to refresh configuration
+12-25 22:45:21.882  3378  3378 I Process : Sending signal. PID: 3378 SIG: 9
+12-25 22:45:21.894   357   357 I Zygote  : Process 3378 exited due to signal 9 (Killed)
+12-25 22:45:21.895   551  1192 I ActivityManager: Process com.google.android.apps.messaging (pid 3378) has died: prev LAST
+12-25 22:45:21.897   551   585 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10136/pid_3378
+12-25 22:45:21.903  1667  1667 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-25 22:45:22.266  3632  3632 W TimedProcessReaper: Memory state is: 125
+12-25 22:45:22.266  3632  3632 D TimedProcessReaper: Attempted to reap process, but was too important
+12-25 22:45:29.588   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.590   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.590   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.590   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.590   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.591   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.591   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.591   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.591   551   818 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 22:45:29.593  3632  3756 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[2ed6a04c-ba9e]>Handler" thread_id=63 ]
+12-25 22:45:29.593  3632  3719 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+12-25 22:45:29.594  1247  2077 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 22:45:29.594  1247  2077 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 22:45:29.595   551  1192 D CompatChangeReporter: Compat change id reported: 151861875; UID 10136; state: ENABLED
+12-25 22:45:29.607   357   357 D Zygote  : Forked child process 5132
+12-25 22:45:29.611   551   584 I ActivityManager: Start proc 5132:com.google.android.apps.messaging/u0a136 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.provider.sharedstorage.SharedStorageProvider}
+12-25 22:45:29.636  5132  5132 I .apps.messaging: Using CollectorTypeCMC GC.
+12-25 22:45:29.636  5132  5132 W .apps.messaging: Unexpected CPU variant for x86: x86_64.
+12-25 22:45:29.636  5132  5132 W .apps.messaging: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-25 22:45:29.639  5132  5132 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-25 22:45:29.648  1667  1677 I adbd    : jdwp connection from 5132
+12-25 22:45:29.650   551  1192 D OomAdjuster: Not killing cached processes
+12-25 22:45:29.654  5132  5132 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-25 22:45:29.658  5132  5132 D nativeloader: Configuring clns-7 for other apk /system_ext/framework/SatelliteClient.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltBugle/lib/x86_64:/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.apps.messaging
+12-25 22:45:29.658  5132  5132 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-25 22:45:29.658  5132  5132 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-25 22:45:29.672  5132  5132 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+12-25 22:45:29.672  5132  5132 D nativeloader: Configuring product-clns-8 for unbundled product apk /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk. target_sdk_version=35, uses_libraries=, library_path=/product/priv-app/PrebuiltBugle/lib/x86_64:/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.apps.messaging:/product/lib64:/system/product/lib64
+12-25 22:45:29.673  5132  5132 D nativeloader: InitVndkspLibrariesProduct: VNDK is deprecated with product
+12-25 22:45:29.674  5132  5132 D CompatChangeReporter: Compat change id reported: 202956589; UID 10136; state: ENABLED
+12-25 22:45:29.679  5132  5132 V GraphicsEnvironment: Currently set values for:
+12-25 22:45:29.679  5132  5132 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-25 22:45:29.679  5132  5132 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-25 22:45:29.679  5132  5132 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-25 22:45:29.679  5132  5132 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-25 22:45:29.682  5132  5132 I MultiDex: Installing application
+12-25 22:45:29.683  5132  5132 I MultiDex: VM with version 2.1.0 has multidex support
+12-25 22:45:29.683  5132  5132 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-25 22:45:29.694   892   901 I ndroid.systemui: Background concurrent mark compact GC freed 17MB AllocSpace bytes, 78(1944KB) LOS objects, 49% free, 17MB/35MB, paused 288us,1.271ms total 104.900ms
+12-25 22:45:29.698  5132  5132 D PrimesLoggerHolder: Primes instant initialization
+12-25 22:45:29.716  5132  5132 I dfmd    : SslGuard completed installation.
+12-25 22:45:29.723  5132  5132 I Bugle   : BugleApplicationBase: Bugle version: messages.android_20240528_00_rc01_alldpi.x86_64.phone , Bugle version code: 235003880
+12-25 22:45:29.731  5132  5132 I Bugle   : DarkModeManager: setDarkMode: -1
+12-25 22:45:29.733  5132  5151 D nativeloader: Load /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64/libnative_crash_handler_jni.so using ns product-clns-8 from class loader (caller=/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!classes5.dex): ok
+12-25 22:45:29.743   551  1798 D FileUtils: Rounded bytes from 2593193984 to 4000000000
+12-25 22:45:29.747  3632  3756 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+12-25 22:45:29.764  5132  5155 D CompatChangeReporter: Compat change id reported: 279646685; UID 10136; state: ENABLED
+12-25 22:45:29.766  5132  5155 I Bugle   : Initializing EmojiCompat
+12-25 22:45:29.768  1247  2077 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 22:45:29.769  1247  2077 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 22:45:29.769  1247  2103 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 22:45:29.769  1247  2103 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 22:45:29.772  1247  2077 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-25 22:45:29.772  1247  2103 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-25 22:45:29.773  1247  2077 I FontLog : Pulling font file for id = 11, cache size = 6 [CONTEXT service_id=132 ]
+12-25 22:45:29.775  1247  2077 I FontLog : Pulling font file for id = 10, cache size = 6 [CONTEXT service_id=132 ]
+12-25 22:45:29.777  5132  5155 I CarrierServices: Initializing Carrier Services Library. [CONTEXT thread_id=53 ]
+12-25 22:45:29.778  1247  2077 I FontLog : Pulling font file for id = 11, cache size = 6 [CONTEXT service_id=132 ]
+12-25 22:45:29.789  1247  2077 I FontLog : Pulling font file for id = 10, cache size = 6 [CONTEXT service_id=132 ]
+12-25 22:45:29.795  5132  5157 I Bugle   : DatabaseHelperBasic: sqlite version is 3.44.3
+12-25 22:45:29.799  5132  5159 I Bugle   : DatabaseHelperBasic: sqlite version is 3.44.3
+12-25 22:45:29.811  5132  5155 I CarrierServices: Initializing Carrier Services Logging. [CONTEXT thread_id=53 ]
+12-25 22:45:29.813  5132  5159 I BugleDataModel: HeavyWorkQueueEmptyObserver: Starting observation of WorkQueueWorkManagerTable
+12-25 22:45:29.836  5132  5155 I LogSaver: LogSaver new instance with filename: carrier_services
+12-25 22:45:29.838  5132  5155 I BugleBackup: Registering preference change listener for "bugle".
+12-25 22:45:29.842  5132  5159 I BugleRcs: couldn't get package info for carrier services package with name com.google.android.ims
+12-25 22:45:29.842  5132  5159 I BugleRcs: android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:273)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:233)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:227)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at bvlg.<init>(PG:48)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at bvlg.a(PG:10)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at bhqn.d(PG:27)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at aguf.run(PG:18)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at dkqk.run(PG:21)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at dqsy.a(PG:3)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at dqrv.run(PG:21)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at dqsz.run(PG:5)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at crzm.run(PG:3)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at cryq.run(PG:6)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at java.lang.Thread.run(Thread.java:1012)
+12-25 22:45:29.842  5132  5159 I BugleRcs: 	at csaw.run(PG:64)
+12-25 22:45:29.866  5132  5159 I Bugle   : TelephonyManagerFactory: Returning per-subscription TelephonyManager (>= N) subscription{id:1}
+12-25 22:45:29.867  5132  5159 D CompatChangeReporter: Compat change id reported: 330583731; UID 10136; state: ENABLED
+12-25 22:45:29.883  5132  5149 D CompatChangeReporter: Compat change id reported: 303742236; UID 10136; state: ENABLED
+12-25 22:45:29.889  5132  5148 I Bugle   : PwqForwardSyncEngineStarter: PwqForwardSyncEngine started without an explicit request.
+12-25 22:45:29.890  1247  1802 W BpBinder: Large outgoing transaction of 371792 bytes, interface descriptor , code 4
+12-25 22:45:29.895  5132  5149 I Bugle   : MergingForwardSyncWorkOrganizer: New sync request received. syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1, syncReason: REDESIGN_FLAG_FLIP
+12-25 22:45:29.899  5132  5166 D CompatChangeReporter: Compat change id reported: 312399441; UID 10136; state: ENABLED
+12-25 22:45:29.911  5132  5148 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-25 22:45:29.911  5132  5148 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-25 22:45:29.914  5132  5152 I Bugle   : MergingForwardSyncWorkOrganizer: New sync request added. syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1
+12-25 22:45:29.916  5132  5152 I Bugle   : PwqForwardSyncEngineStarter: Starting PwqForwardSyncEngine for request: 
+12-25 22:45:29.916  5132  5152 I Bugle   : SyncType: [FULL_SYNC]
+12-25 22:45:29.916  5132  5152 I Bugle   : SyncReason: [REDESIGN_FLAG_FLIP]
+12-25 22:45:29.916  5132  5152 I Bugle   : SyncId: [67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1]
+12-25 22:45:29.917  5132  5149 I BugleTelephony: Starting processBatches
+12-25 22:45:29.932  5132  5157 D CompatChangeReporter: Compat change id reported: 311402873; UID 10136; state: ENABLED
+12-25 22:45:29.932  5132  5157 D CompatChangeReporter: Compat change id reported: 323349338; UID 10136; state: ENABLED
+12-25 22:45:29.932   551  1192 D CompatChangeReporter: Compat change id reported: 311402873; UID 10136; state: ENABLED
+12-25 22:45:29.932   551  1192 D CompatChangeReporter: Compat change id reported: 323349338; UID 10136; state: ENABLED
+12-25 22:45:29.942  5132  5159 I BugleRcsProvisioning: BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-25 22:45:29.947  5132  5149 I BugleRcsEngine: SystemBinding enabled: true [CONTEXT log_prefix="SystemBindingManager" thread_id=48 ]
+12-25 22:45:29.947  5132  5148 I BugleRcsEngine: System Binding updated [CONTEXT thread_id=47 ]
+12-25 22:45:29.949  5132  5158 W BugleRcsEngine: Unable to send diagnostic log [CONTEXT thread_id=56 ]
+12-25 22:45:29.952  5132  5156 W BugleRcsEngine: Unable to send diagnostic log [CONTEXT thread_id=54 ]
+12-25 22:45:29.958  5132  5159 I BugleTransport: Not kicking off update transport registration because RCS provisioning change has not been received.
+12-25 22:45:29.961   551  1192 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-25 22:45:29.961   551  1192 D PackageManager: Clear ephemeral installer activity
+12-25 22:45:29.971  1066  2206 V MmsProvider: accessRestricted=false
+12-25 22:45:29.974  5132  5159 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-25 22:45:29.979  5132  5158 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-25 22:45:29.981  5132  5166 I Bugle   : MergingForwardSyncWorkOrganizer: Started sync, syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1, syncParams: # bqtu@8bc88
+12-25 22:45:29.985  5132  5166 I BugleSuperSort: beforeSyncStarts: Disabling MessageChangeListener
+12-25 22:45:29.986  5132  5166 I Bugle   : MessageChangeListener is now disabled.
+12-25 22:45:29.986  5132  5169 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=b2370817-5846-4b56-a741-d9bd24ae578b, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,data_upgrade- } ]
+12-25 22:45:29.996  1066  2206 V MmsProvider: accessRestricted=false
+12-25 22:45:29.999  5132  5149 I Bugle   : ForwardSyncEngineImpl: Scan complete. duration ms: PT0.008S, smsToAdd: 0, mmsToAdd: 0, messagesToDelete: 0, lastTimestampMillis: 1969-12-31T23:59:59.999Z, batchId: 74cdd32f-891e-407b-b2c9-44ecd629f2c8, syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1, messagesToMerge: 0
+12-25 22:45:30.001  5132  5149 I Bugle   : ForwardSyncEngineImpl: No local database updates to make. batchId: 74cdd32f-891e-407b-b2c9-44ecd629f2c8, syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1
+12-25 22:45:30.001  5132  5149 I Bugle   : MergingForwardSyncWorkOrganizer: Sync batch complete with status [SUCCESS], syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1, batchId: 74cdd32f-891e-407b-b2c9-44ecd629f2c8, batchStats: BatchStats(status=SUCCESS, isFinalBatch=true, lastScannedMessageTime=1969-12-31T23:59:59.999Z, messagesSyncedCount=0, messagesUpdatedCount=0, transactionTime=PT0S, totalBatchTime=PT0.014S)
+12-25 22:45:30.006  1066  1731 V MmsProvider: accessRestricted=false
+12-25 22:45:30.015  5132  5166 I Bugle   : MergingForwardSyncWorkOrganizer: Sync complete with status [SUCCESS], syncId: 67c2e1d5-7d41-47b1-99e3-4f03dbf76ff1
+12-25 22:45:30.016  5132  5152 I BugleSearch: Queues icing index rebuild work item. [CONTEXT class_name="IcingSyncManagerListener" ]
+12-25 22:45:30.024  1066  2206 V MmsProvider: accessRestricted=false
+12-25 22:45:30.029  1066  2206 V MmsProvider: accessRestricted=false
+12-25 22:45:30.031  5132  5149 I BugleSuperSort: allSyncsComplete: Enabling MessageChangeListener
+12-25 22:45:30.031  5132  5149 I Bugle   : MessageChangeListener is now enabled.
+12-25 22:45:30.032  5132  5149 I Bugle   : MergingForwardSyncWorkOrganizer: All queued syncs complete.
+12-25 22:45:30.032  5132  5149 I BugleTelephony: processBatches Ended
+12-25 22:45:30.038  5132  5166 I BugleTelephony: Starting processBatches
+12-25 22:45:30.040  5132  5149 I BugleSuperSort: allSyncsComplete: Enabling MessageChangeListener
+12-25 22:45:30.040  5132  5149 I Bugle   : MessageChangeListener is now enabled.
+12-25 22:45:30.040  5132  5149 I Bugle   : MergingForwardSyncWorkOrganizer: All queued syncs complete.
+12-25 22:45:30.040  5132  5149 I BugleTelephony: processBatches Ended
+12-25 22:45:30.043  5132  5155 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e5c00ec0-9e96-43ee-8d4e-3d5566b918c5, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,forward_sync_engine- } ]
