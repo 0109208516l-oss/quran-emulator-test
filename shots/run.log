@@ -27377,3 +27377,190 @@ poll 95 stored=2
 + '[' 3 = 0 ']'
 + '[' 2 -ge 114 ']'
 + sleep 20
+START 2026-12-25T21:20:53Z
+job a497dab8745df964408cc504fa9be586 mode=probe
+=== fetch apk
+apk md5=d547b17b35c370679abba06074dc8244 want=d547b17b35c370679abba06074dc8244
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 30s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== PROBE app state
+--- version
+    versionCode=76 minSdk=24 targetSdk=35
+    versionName=7.6
+      firstInstallTime=2026-12-25 21:22:21
+--- data dir
+total 44
+drwx------   4 u0_a209 u0_a209        4096 2026-12-25 21:22 .
+drwxrwx--x 244 system  system        16384 2026-12-25 21:22 ..
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-25 21:22 cache
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-25 21:22 code_cache
+--- files
+ls: /data/data/com.instinct.quran2/files: No such file or directory
+--- files/quran
+ls: /data/data/com.instinct.quran2/files/quran: No such file or directory
+--- shared_prefs
+ls: /data/data/com.instinct.quran2/shared_prefs: No such file or directory
+--- jobscheduler
+--- staging
+ls: /sdcard/Android/data/com.instinct.quran2/files/Music/staging: No such file or directory
+=== PROBE screens
+UIDUMP p1-home
+SHOT p1-home
+--- HOME TEXTS
+القرآن الكريم
+اختر سورة من القائمة
+﷽
+—
+فارس عباد
+0:00
+◀
+▶
+▶
+القرآن
+القارئ
+إصلاح: متوقف
+الأحاديث
+=== tap القرآن
+UIDUMP p2-list
+SHOT p2-list
+--- LIST TEXTS
+القرآن الكريم
+فارس عباد
+جاري التحميل…
+تنزيل الكل
+إيقاف التنزيل
+إصلاح
+تشغيل
+مؤقت النوم
+تفعيل الأحاديث
+المشغل
+تشخيص
+=== tap القارئ
+NOTFOUND القارئ
+UIDUMP p3-reciter
+SHOT p3-reciter
+--- RECITER TEXTS
+القرآن الكريم
+فارس عباد
+جاري التحميل…
+تنزيل الكل
+إيقاف التنزيل
+إصلاح
+تشغيل
+مؤقت النوم
+تفعيل الأحاديث
+المشغل
+تشخيص
+=== tap الأحاديث
+NOTFOUND الأحاديث
+UIDUMP p4-hadith
+SHOT p4-hadith
+--- HADITH TEXTS
+Fri, Dec 25
+Friday, Dec 25, 9:23 PM
+Google
+Calendar
+Sign in to view your schedule
+Sign in
+Gmail
+Chrome
+YouTube
+Photos
+Messages
+القرآن الكريم
+=== tap إصلاح
+NOTFOUND إصلاح
+UIDUMP p5-repair
+SHOT p5-repair
+--- REPAIR TEXTS
+Fri, Dec 25
+Friday, Dec 25, 9:23 PM
+Google
+Calendar
+Sign in to view your schedule
+Sign in
+Gmail
+Chrome
+YouTube
+Photos
+Messages
+القرآن الكريم
+=== tap تشخيص
+NOTFOUND تشخيص
+UIDUMP p6-diag
+SHOT p6-diag
+--- DIAG TEXTS
+Fri, Dec 25
+Friday, Dec 25, 9:23 PM
+Google
+Calendar
+Sign in to view your schedule
+Sign in
+Gmail
+Chrome
+YouTube
+Photos
+Messages
+القرآن الكريم
+=== tap المشغل
+NOTFOUND المشغل
+UIDUMP p7-player
+SHOT p7-player
+--- PLAYER TEXTS
+Fri, Dec 25
+Friday, Dec 25, 9:23 PM
+Google
+Calendar
+Sign in to view your schedule
+Sign in
+Gmail
+Chrome
+YouTube
+Photos
+Messages
+القرآن الكريم
+=== PROBE one-surah download
+NOTFOUND القرآن
+LIST NOT REACHED
+SHOT err-list
+list unreachable
+NOTFOUND تنزيل
+stored now: 0
+dl poll 1 stored=0
+dl poll 2 stored=0
+dl poll 3 stored=0
+dl poll 4 stored=0
+dl poll 5 stored=0
+dl poll 6 stored=0
+dl poll 7 stored=0
+dl poll 8 stored=0
+dl poll 9 stored=0
+dl poll 10 stored=0
+dl poll 11 stored=0
+dl poll 12 stored=0
+dl poll 13 stored=0
+dl poll 14 stored=0
+dl poll 15 stored=0
+total 0
+=== PROBE playback of surah 1
+t1 state= pos= meta=[]
+t2 state= pos= meta=[]
+t3 state= pos= meta=[]
+t4 state= pos= meta=[]
+t5 state= pos= meta=[]
+t6 state= pos= meta=[]
+t7 state= pos= meta=[]
+t8 state= pos= meta=[]
+SHOT probe-player
+UIDUMP probe-player
+2

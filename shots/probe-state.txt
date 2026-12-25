@@ -1,0 +1,19 @@
+--- version
+    versionCode=76 minSdk=24 targetSdk=35
+    versionName=7.6
+      firstInstallTime=2026-12-25 21:22:21
+--- data dir
+total 44
+drwx------   4 u0_a209 u0_a209        4096 2026-12-25 21:22 .
+drwxrwx--x 244 system  system        16384 2026-12-25 21:22 ..
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-25 21:22 cache
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-25 21:22 code_cache
+--- files
+ls: /data/data/com.instinct.quran2/files: No such file or directory
+--- files/quran
+ls: /data/data/com.instinct.quran2/files/quran: No such file or directory
+--- shared_prefs
+ls: /data/data/com.instinct.quran2/shared_prefs: No such file or directory
+--- jobscheduler
+--- staging
+ls: /sdcard/Android/data/com.instinct.quran2/files/Music/staging: No such file or directory
