@@ -1,4 +1,3 @@
-+ set +e
 + adb devices
 List of devices attached
 emulator-5554	device
@@ -19,13 +18,13 @@ Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.instinct.quran2/.MainActivity
-TotalTime: 2488
-WaitTime: 2503
+TotalTime: 1032
+WaitTime: 1033
 Complete
 + sleep 10
 + adb shell dumpsys window
 + grep -i mCurrentFocus
-  mCurrentFocus=Window{fb5cef0 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+  mCurrentFocus=Window{a00b741 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
 + adb exec-out screencap -p
 + adb shell dumpsys activity activities
 + adb logcat -d
@@ -34,21 +33,16 @@ Complete
 + grep -a -i -E 'FATAL|AndroidRuntime|quran2' shots/crash.txt
 + head -40
 + ls -l shots
-total 2032
--rw-r--r-- 1 runner runner      88 Dec 25 08:33 01-focus.txt
--rw-r--r-- 1 runner runner  117495 Dec 25 08:33 01-open.png
--rw-r--r-- 1 runner runner  117317 Dec 25 08:33 02-list-top.png
--rw-r--r-- 1 runner runner   21087 Dec 25 08:33 02-ui.xml
--rw-r--r-- 1 runner runner   30243 Dec 25 08:35 activity.txt
--rw-r--r-- 1 runner runner      75 Dec 25 08:33 apk.txt
--rw-r--r-- 1 runner runner     475 Dec 25 08:34 avd.log
--rw-r--r-- 1 runner runner     422 Dec 25 08:35 boot.log
--rw-r--r-- 1 runner runner       0 Dec 25 08:35 crash.txt
--rw-r--r-- 1 runner runner    1375 Dec 25 08:33 demo.log
--rw-r--r-- 1 runner runner   13456 Dec 25 08:35 emu.log
--rw-r--r-- 1 runner runner  123877 Dec 25 08:34 licenses.log
--rw-r--r-- 1 runner runner 1472595 Dec 25 08:35 logcat.txt
--rw-r--r-- 1 runner runner    5470 Dec 25 08:35 package.txt
--rw-r--r-- 1 runner runner  116832 Dec 25 08:35 probe.png
--rw-r--r-- 1 runner runner     999 Dec 25 08:35 run.log
--rw-r--r-- 1 runner runner   15797 Dec 25 08:34 sdk.log
+total 1544
+-rw-r--r-- 1 runner runner   30187 Dec 25 07:57 activity.txt
+-rw-r--r-- 1 runner runner      75 Dec 25 07:56 apk.txt
+-rw-r--r-- 1 runner runner     475 Dec 25 07:57 avd.log
+-rw-r--r-- 1 runner runner     422 Dec 25 07:57 boot.log
+-rw-r--r-- 1 runner runner       0 Dec 25 07:57 crash.txt
+-rw-r--r-- 1 runner runner   13456 Dec 25 07:57 emu.log
+-rw-r--r-- 1 runner runner  123877 Dec 25 07:56 licenses.log
+-rw-r--r-- 1 runner runner 1241397 Dec 25 07:57 logcat.txt
+-rw-r--r-- 1 runner runner    5416 Dec 25 07:57 package.txt
+-rw-r--r-- 1 runner runner  117067 Dec 25 07:57 probe.png
+-rw-r--r-- 1 runner runner     990 Dec 25 07:57 run.log
+-rw-r--r-- 1 runner runner   15797 Dec 25 07:57 sdk.log

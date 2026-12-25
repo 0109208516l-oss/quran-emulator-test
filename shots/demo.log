@@ -1,54 +1,794 @@
++ set +e
 + trap 'echo "SCRIPT EXIT rc=$?"' EXIT
 + cat
++ echo 'PROOF 1 install and first launch'
+PROOF 1 install and first launch
 + adb install -r app.apk
 Performing Streamed Install
 Success
 + adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
 + adb shell am start -n com.instinct.quran2/.MainActivity
 Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
-+ sleep 10
++ sleep 14
 + shot 01-open
 + adb exec-out screencap -p
++ echo 'SHOT 01-open'
+SHOT 01-open
 + adb shell dumpsys window
 + grep -i mCurrentFocus
-+ shot 02-list-top
-+ adb exec-out screencap -p
 + dump
 + adb shell uiautomator dump /sdcard/ui.xml
 + adb shell cat /sdcard/ui.xml
 + cp /tmp/ui.xml shots/02-ui.xml
-+ hold_text '2. البقرة'
-+ dump
-+ adb shell uiautomator dump /sdcard/ui.xml
-+ adb shell cat /sdcard/ui.xml
-+ local c
++ shot 02-list-top
++ adb exec-out screencap -p
++ echo 'SHOT 02-list-top'
+SHOT 02-list-top
++ echo 'PROOF 3 play surah 2 while it is still downloading'
+PROOF 3 play surah 2 while it is still downloading
+++ coord '2. البقرة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
 ++ python3 /tmp/tap.py '2. البقرة'
-+ c='540 395'
-+ '[' -z '540 395' ']'
++ C2='540 395'
++ echo 'C2=540 395'
+C2=540 395
 + set -- 540 395
 + adb shell input swipe 540 395 540 395 900
-+ sleep 1
++ sleep 2
++ shot 02b-download-dialog
++ adb exec-out screencap -p
++ echo 'SHOT 02b-download-dialog'
+SHOT 02b-download-dialog
 + tap_text تنزيل
-+ dump
-+ adb shell uiautomator dump /sdcard/ui.xml
-+ adb shell cat /sdcard/ui.xml
-+ local c
+++ coord تنزيل
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
 ++ python3 /tmp/tap.py تنزيل
 + c='539 1184'
 + '[' -z '539 1184' ']'
++ set -- 539 1184
 + adb shell input tap 539 1184
 + sleep 1
-+ sleep 5
-+ tap_text '2. البقرة'
++ sleep 6
++ adb shell input tap 540 395
++ sleep 10
++ shot 03-play-while-downloading
++ adb exec-out screencap -p
++ echo 'SHOT 03-play-while-downloading'
+SHOT 03-play-while-downloading
++ adb shell dumpsys media_session
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ echo 'STATE_PLAYING_WHILE_DOWNLOAD=state= POS=0'
+STATE_PLAYING_WHILE_DOWNLOAD=state= POS=0
++ echo 'PROOF 4 downloaded surah plays with the network off'
+PROOF 4 downloaded surah plays with the network off
+++ coord '1. الفاتحة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py '1. الفاتحة'
++ C1='540 341'
++ echo 'C1=540 341'
+C1=540 341
++ set -- 540 341
++ adb shell input swipe 540 341 540 341 900
++ sleep 2
++ tap_text تنزيل
+++ coord تنزيل
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py تنزيل
++ c='539 1184'
++ '[' -z '539 1184' ']'
++ set -- 539 1184
++ adb shell input tap 539 1184
++ sleep 1
++ stored=0
+++ seq 1 90
++ for i in $(seq 1 90)
 + dump
 + adb shell uiautomator dump /sdcard/ui.xml
 + adb shell cat /sdcard/ui.xml
-+ local c
-++ python3 /tmp/tap.py '2. البقرة'
-+ c=
-+ '[' -z '' ']'
-+ echo 'NOTFOUND 2. البقرة'
-NOTFOUND 2. البقرة
-+ return 1
-++ echo 'SCRIPT EXIT rc=1'
-SCRIPT EXIT rc=1
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ for i in $(seq 1 90)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'الفاتحة — محفوظة' /tmp/ui.xml
++ sleep 5
++ shot 03b-surah1-stored
++ adb exec-out screencap -p
++ echo 'SHOT 03b-surah1-stored'
+SHOT 03b-surah1-stored
++ echo STORED=0
+STORED=0
++ adb shell cmd connectivity airplane-mode enable
++ adb shell settings put global airplane_mode_on 1
++ adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
++ adb shell svc wifi disable
++ sleep 4
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 1
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity (has extras) }
++ sleep 14
++ shot 04-offline-playback
++ adb exec-out screencap -p
++ echo 'SHOT 04-offline-playback'
+SHOT 04-offline-playback
++ adb shell dumpsys media_session
++ adb shell settings get global airplane_mode_on
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ echo 'STATE_OFFLINE=state= POS='
+STATE_OFFLINE=state= POS=
++ echo 'PROOF 5 the stored file is not playable outside the app'
+PROOF 5 the stored file is not playable outside the app
++ adb root
+restarting adbd as root
++ sleep 5
++ adb shell ls -l /data/data/com.instinct.quran2/files/quran/
++ adb shell ls -l /data/data/com.instinct.quran2/files/quran/fares/
++ adb shell 'head -c 4 /data/data/com.instinct.quran2/files/quran/fares/001.enc | od -c | head -2'
++ adb shell 'head -c 4096 /data/data/com.instinct.quran2/files/quran/fares/001.enc'
++ file shots/05-head.bin
++ adb shell am start -a android.intent.action.VIEW -d file:///data/data/com.instinct.quran2/files/quran/fares/001.enc -t audio/mpeg
++ sleep 5
++ shot 05-encrypted-cannot-open
++ adb exec-out screencap -p
++ echo 'SHOT 05-encrypted-cannot-open'
+SHOT 05-encrypted-cannot-open
++ echo 'PROOF 6 sleep timer stops playback'
+PROOF 6 sleep timer stops playback
++ adb shell cmd connectivity airplane-mode disable
++ adb shell settings put global airplane_mode_on 0
++ adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false
++ adb shell svc wifi enable
++ sleep 8
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 1
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity (has extras) }
++ sleep 12
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ echo STATE_BEFORE_TIMER=state=
+STATE_BEFORE_TIMER=state=
++ tap_text 'مؤقت النوم'
+++ coord 'مؤقت النوم'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'مؤقت النوم'
++ c='540 242'
++ '[' -z '540 242' ']'
++ set -- 540 242
++ adb shell input tap 540 242
++ sleep 1
++ shot 06-timer-dialog
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-dialog'
+SHOT 06-timer-dialog
++ tap_text 'دقيقة واحدة'
+++ coord 'دقيقة واحدة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'دقيقة واحدة'
++ c='539 1078'
++ '[' -z '539 1078' ']'
++ set -- 539 1078
++ adb shell input tap 539 1078
++ sleep 1
++ sleep 100
++ shot 06-timer-stopped
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-stopped'
+SHOT 06-timer-stopped
++ adb shell dumpsys media_session
+++ st
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
++ echo STATE_AFTER_TIMER=state=
+STATE_AFTER_TIMER=state=
++ echo 'PROOF 7 hadith notification names its collection'
+PROOF 7 hadith notification names its collection
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
++ sleep 8
++ tap_text الحديث
+++ coord الحديث
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py الحديث
++ c='191 242'
++ '[' -z '191 242' ']'
++ set -- 191 242
++ adb shell input tap 191 242
++ sleep 1
++ sleep 2
++ shot 07-hadith-settings
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-settings'
+SHOT 07-hadith-settings
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/07-hadith-ui.xml
++ tap_text 'كل دقيقة'
+++ coord 'كل دقيقة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'كل دقيقة'
++ c='539 1099'
++ '[' -z '539 1099' ']'
++ set -- 539 1099
++ adb shell input tap 539 1099
++ sleep 1
++ sleep 95
++ adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 07-hadith-notification
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-notification'
+SHOT 07-hadith-notification
++ adb shell dumpsys notification --noredact
++ adb shell cmd statusbar collapse
++ grep -c صحيح shots/07-notification.txt
+2
++ echo DONE
+DONE
+++ echo 'SCRIPT EXIT rc=0'
+SCRIPT EXIT rc=0
