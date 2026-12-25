@@ -1,0 +1,202 @@
+--------- beginning of main
+12-25 17:56:46.459  3494  4067 D dasx    : Starting download: https://c.tenor.com/ghGc-CYNSAIAAAAk/tenor.gif
+12-25 17:56:46.459  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ghGc-CYNSAIAAAAk/tenor.gif)
+12-25 17:56:46.464  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382149
+12-25 17:56:46.465  3494  3637 D dasx    : Starting download: https://c.tenor.com/BHVA6djJ-9UAAAAk/tenor.gif
+12-25 17:56:46.465  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/BHVA6djJ-9UAAAAk/tenor.gif)
+12-25 17:56:46.491  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382151
+12-25 17:56:46.492  3494  3635 D dasx    : Starting download: https://c.tenor.com/o6WBP4HyX3sAAAAk/tenor.gif
+12-25 17:56:46.492  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/o6WBP4HyX3sAAAAk/tenor.gif)
+12-25 17:56:46.519  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382152
+12-25 17:56:46.522  3494  4067 D dasx    : Starting download: https://c.tenor.com/Hlhf22g5kVQAAAAk/tenor.gif
+12-25 17:56:46.522  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Hlhf22g5kVQAAAAk/tenor.gif)
+12-25 17:56:46.527  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382153
+12-25 17:56:46.528  3494  3637 D dasx    : Starting download: https://c.tenor.com/VrQkhmORX8wAAAAk/tenor.gif
+12-25 17:56:46.528  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/VrQkhmORX8wAAAAk/tenor.gif)
+12-25 17:56:46.532   567   600 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:56:46.552  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382154
+12-25 17:56:46.553  3494  3635 D dasx    : Starting download: https://c.tenor.com/2IhazvhZwNoAAAAk/tenor.gif
+12-25 17:56:46.553  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2IhazvhZwNoAAAAk/tenor.gif)
+12-25 17:56:46.563  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382155
+12-25 17:56:46.570  3494  4067 D dasx    : Starting download: https://c.tenor.com/HZX6g7HdSpAAAAAk/tenor.gif
+12-25 17:56:46.570  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/HZX6g7HdSpAAAAAk/tenor.gif)
+12-25 17:56:46.573  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382156
+12-25 17:56:46.575  3494  3637 D dasx    : Starting download: https://c.tenor.com/agVwCzVTPfoAAAAk/tenor.gif
+12-25 17:56:46.575  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/agVwCzVTPfoAAAAk/tenor.gif)
+12-25 17:56:46.581  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382157
+12-25 17:56:46.590  3494  3635 D dasx    : Starting download: https://c.tenor.com/x6hzgNgYk9kAAAAk/%E6%81%90%E9%BE%99-%E5%9C%A3%E8%AF%9E%E8%80%81%E4%BA%BA.gif
+12-25 17:56:46.590  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/x6hzgNgYk9kAAAAk/%E6%81%90%E9%BE%99-%E5%9C%A3%E8%AF%9E%E8%80%81%E4%BA%BA.gif)
+12-25 17:56:46.595  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382158
+12-25 17:56:46.596  3494  4067 D dasx    : Starting download: https://c.tenor.com/O5Xaksg5W8QAAAAk/sun-sunshine.gif
+12-25 17:56:46.596  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/O5Xaksg5W8QAAAAk/sun-sunshine.gif)
+12-25 17:56:46.601  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382159
+12-25 17:56:46.604  3494  3637 D dasx    : Starting download: https://c.tenor.com/9rSVIzift0UAAAAk/koala-food.gif
+12-25 17:56:46.604  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/9rSVIzift0UAAAAk/koala-food.gif)
+12-25 17:56:46.612  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382160
+12-25 17:56:46.615  3494  3635 D dasx    : Starting download: https://c.tenor.com/k73nvVeKsysAAAAk/smooch-kiss.gif
+12-25 17:56:46.615  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/k73nvVeKsysAAAAk/smooch-kiss.gif)
+12-25 17:56:46.623  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382161
+12-25 17:56:46.624  3494  4067 D dasx    : Starting download: https://c.tenor.com/CJ3KdbbsPSoAAAAk/spinning-heart-love.gif
+12-25 17:56:46.624  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/CJ3KdbbsPSoAAAAk/spinning-heart-love.gif)
+12-25 17:56:46.635  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382162
+12-25 17:56:46.636  3494  3637 D dasx    : Starting download: https://c.tenor.com/r-w47JuhZuQAAAAk/cute-hi.gif
+12-25 17:56:46.636  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/r-w47JuhZuQAAAAk/cute-hi.gif)
+12-25 17:56:46.646  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382163
+12-25 17:56:46.649  3494  3635 D dasx    : Starting download: https://c.tenor.com/xHv3NBAOV1IAAAAk/cute-hey.gif
+12-25 17:56:46.649  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xHv3NBAOV1IAAAAk/cute-hey.gif)
+12-25 17:56:46.657  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382164
+12-25 17:56:46.659  3494  4067 D dasx    : Starting download: https://c.tenor.com/kVWoYlv1kPYAAAAk/lethargic-bliss-tired.gif
+12-25 17:56:46.659  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/kVWoYlv1kPYAAAAk/lethargic-bliss-tired.gif)
+12-25 17:56:46.668  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382165
+12-25 17:56:46.669  3494  3637 D dasx    : Starting download: https://c.tenor.com/7tI0p2Uo11cAAAAk/funder-the-sea-octopus.gif
+12-25 17:56:46.669  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/7tI0p2Uo11cAAAAk/funder-the-sea-octopus.gif)
+12-25 17:56:46.678  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382166
+12-25 17:56:46.678  3494  3635 D dasx    : Starting download: https://c.tenor.com/ZeC0V4k9eucAAAAk/funder-the-sea-octopus.gif
+12-25 17:56:46.678  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ZeC0V4k9eucAAAAk/funder-the-sea-octopus.gif)
+12-25 17:56:46.690  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382167
+12-25 17:56:46.694  3494  4067 D dasx    : Starting download: https://c.tenor.com/aP7j56oroaQAAAAk/long-livethe-blob-upset.gif
+12-25 17:56:46.694  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/aP7j56oroaQAAAAk/long-livethe-blob-upset.gif)
+12-25 17:56:46.703  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382168
+12-25 17:56:46.707  3494  3637 D dasx    : Starting download: https://c.tenor.com/IGc3S86eosAAAAAk/long-livethe-blob-hearts.gif
+12-25 17:56:46.707  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/IGc3S86eosAAAAAk/long-livethe-blob-hearts.gif)
+12-25 17:56:46.709  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382169
+12-25 17:56:46.711  3494  3635 D dasx    : Starting download: https://c.tenor.com/t5avTE3f1r8AAAAk/toofiothe-cat-yawning.gif
+12-25 17:56:46.711  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/t5avTE3f1r8AAAAk/toofiothe-cat-yawning.gif)
+12-25 17:56:46.720  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382170
+12-25 17:56:46.722  3494  4067 D dasx    : Starting download: https://c.tenor.com/Ve3I2L0RNVAAAAAk/caffeine-rush-tea.gif
+12-25 17:56:46.722  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Ve3I2L0RNVAAAAAk/caffeine-rush-tea.gif)
+12-25 17:56:46.723  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382171
+12-25 17:56:46.724  3494  3637 D dasx    : Starting download: https://c.tenor.com/3NOpdxGv84YAAAAk/caffeine-rush-going-to-work.gif
+12-25 17:56:46.725  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3NOpdxGv84YAAAAk/caffeine-rush-going-to-work.gif)
+12-25 17:56:46.735  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382172
+12-25 17:56:46.739  3494  3635 D dasx    : Starting download: https://c.tenor.com/YBFUWZWkyDcAAAAk/caffeine-rush-cup.gif
+12-25 17:56:46.739  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/YBFUWZWkyDcAAAAk/caffeine-rush-cup.gif)
+12-25 17:56:46.745  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382173
+12-25 17:56:46.748  3494  4067 D dasx    : Starting download: https://c.tenor.com/K4wSmZcDw5gAAAAk/caffeine-rush-blowing-kisses.gif
+12-25 17:56:46.748  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/K4wSmZcDw5gAAAAk/caffeine-rush-blowing-kisses.gif)
+12-25 17:56:46.752  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382174
+12-25 17:56:46.759  3494  3637 D dasx    : Starting download: https://c.tenor.com/CkABLmkTTRUAAAAk/caffeine-rush-coffee.gif
+12-25 17:56:46.759  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/CkABLmkTTRUAAAAk/caffeine-rush-coffee.gif)
+12-25 17:56:46.761  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382175
+12-25 17:56:46.765  3494  3635 D dasx    : Starting download: https://c.tenor.com/07i0UR0NHLsAAAAk/because-baby-animals-cute.gif
+12-25 17:56:46.765  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/07i0UR0NHLsAAAAk/because-baby-animals-cute.gif)
+12-25 17:56:46.770  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382176
+12-25 17:56:46.778  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382177
+12-25 17:56:46.778  3494  4067 D dasx    : Starting download: https://c.tenor.com/8c-uPnUtmrYAAAAk/buniboo-and-bearuloo-hearts.gif
+12-25 17:56:46.778  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/8c-uPnUtmrYAAAAk/buniboo-and-bearuloo-hearts.gif)
+12-25 17:56:46.782  3494  3637 D dasx    : Starting download: https://c.tenor.com/iHinE-JIzQgAAAAk/imy-i-miss-you.gif
+12-25 17:56:46.782  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/iHinE-JIzQgAAAAk/imy-i-miss-you.gif)
+12-25 17:56:46.791  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382178
+12-25 17:56:46.799  3494  3635 D dasx    : Starting download: https://c.tenor.com/2SJy0kWsL4wAAAAk/heart-love.gif
+12-25 17:56:46.799  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2SJy0kWsL4wAAAAk/heart-love.gif)
+12-25 17:56:46.802  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382179
+12-25 17:56:46.805  3494  4067 D dasx    : Starting download: https://c.tenor.com/R5e-lMOrczcAAAAk/kstr-kochstrasse.gif
+12-25 17:56:46.805  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/R5e-lMOrczcAAAAk/kstr-kochstrasse.gif)
+12-25 17:56:46.820  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382180
+12-25 17:56:46.822  3494  3637 D dasx    : Starting download: https://c.tenor.com/KsZWbm9FPFAAAAAk/cat-meowed.gif
+12-25 17:56:46.822  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/KsZWbm9FPFAAAAAk/cat-meowed.gif)
+12-25 17:56:46.829  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382181
+12-25 17:56:46.831  3494  3635 D dasx    : Starting download: https://c.tenor.com/m-bLuGd1pwwAAAAk/tonton-friends-tonton.gif
+12-25 17:56:46.831  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/m-bLuGd1pwwAAAAk/tonton-friends-tonton.gif)
+12-25 17:56:46.840  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382182
+12-25 17:56:46.842  3494  4067 D dasx    : Starting download: https://c.tenor.com/Ez5hrhPD7dwAAAAk/happy-love.gif
+12-25 17:56:46.842  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Ez5hrhPD7dwAAAAk/happy-love.gif)
+12-25 17:56:46.851  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382183
+12-25 17:56:46.854  3494  3637 D dasx    : Starting download: https://c.tenor.com/0ycIhWK7ZxYAAAAk/love-love-you.gif
+12-25 17:56:46.854  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/0ycIhWK7ZxYAAAAk/love-love-you.gif)
+12-25 17:56:46.861  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382184
+12-25 17:56:46.863  3494  3635 D dasx    : Starting download: https://c.tenor.com/2woIrmsWTMcAAAAk/heart-hearts.gif
+12-25 17:56:46.863  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/2woIrmsWTMcAAAAk/heart-hearts.gif)
+12-25 17:56:46.866  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382185
+12-25 17:56:46.871  3494  4067 D dasx    : Starting download: https://c.tenor.com/O3M7eh2ZLX0AAAAk/lobster-studio-winter.gif
+12-25 17:56:46.871  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/O3M7eh2ZLX0AAAAk/lobster-studio-winter.gif)
+12-25 17:56:46.875  3494  3494 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-25 17:56:46.878  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382186
+12-25 17:56:46.879  1217  1776 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 17:56:46.879  1217  1776 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-25 17:56:46.880  3742  3807 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+12-25 17:56:46.880  3742  3988 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[59abb346-89ff]>Handler" thread_id=81 ]
+12-25 17:56:46.882  3494  3637 D dasx    : Starting download: https://c.tenor.com/xw-0keKZc8sAAAAk/heart-in-love.gif
+12-25 17:56:46.882  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xw-0keKZc8sAAAAk/heart-in-love.gif)
+12-25 17:56:46.886  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382187
+12-25 17:56:46.888  3494  3635 D dasx    : Starting download: https://c.tenor.com/ja6y9r51cHAAAAAk/tegan-teganiversen.gif
+12-25 17:56:46.888  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ja6y9r51cHAAAAAk/tegan-teganiversen.gif)
+12-25 17:56:46.889  3742  3988 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=81 ]
+12-25 17:56:46.895  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382188
+12-25 17:56:46.898  3494  4067 D dasx    : Starting download: https://c.tenor.com/3h6aJe0ZgcEAAAAk/full-big-stomach.gif
+12-25 17:56:46.898  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/3h6aJe0ZgcEAAAAk/full-big-stomach.gif)
+12-25 17:56:46.907  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382189
+12-25 17:56:46.908  3494  3637 D dasx    : Starting download: https://c.tenor.com/7Vzmnv2UZWcAAAAk/love-lovely.gif
+12-25 17:56:46.908  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/7Vzmnv2UZWcAAAAk/love-lovely.gif)
+12-25 17:56:46.918  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382190
+12-25 17:56:46.918  3494  3635 D dasx    : Starting download: https://c.tenor.com/JcOoy6xtsxwAAAAk/puglie-puglie-pug.gif
+12-25 17:56:46.918  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/JcOoy6xtsxwAAAAk/puglie-puglie-pug.gif)
+12-25 17:56:46.928  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382191
+12-25 17:56:46.933  3494  4067 D dasx    : Starting download: https://c.tenor.com/bQbtTfHAbkoAAAAk/kstr-kochstrasse.gif
+12-25 17:56:46.933  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bQbtTfHAbkoAAAAk/kstr-kochstrasse.gif)
+12-25 17:56:46.939  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382192
+12-25 17:56:46.942  3494  3637 D dasx    : Starting download: https://c.tenor.com/AFf0sKHqXmoAAAAk/tasty-yummy.gif
+12-25 17:56:46.942  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/AFf0sKHqXmoAAAAk/tasty-yummy.gif)
+12-25 17:56:46.944  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382193
+12-25 17:56:46.945  3494  3635 D dasx    : Starting download: https://c.tenor.com/ognz8SNu__QAAAAk/piffle-pumpkin-pie.gif
+12-25 17:56:46.945  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/ognz8SNu__QAAAAk/piffle-pumpkin-pie.gif)
+--------- beginning of system
+12-25 17:56:46.946   567   651 D OomAdjuster: Not killing cached processes
+12-25 17:56:46.954  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382194
+12-25 17:56:46.956  3494  4067 D dasx    : Starting download: https://c.tenor.com/Muy5iqWr9lYAAAAk/santa-claus-santa.gif
+12-25 17:56:46.956  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Muy5iqWr9lYAAAAk/santa-claus-santa.gif)
+12-25 17:56:46.966  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382195
+12-25 17:56:46.968  3494  3637 D dasx    : Starting download: https://c.tenor.com/a1VADuLpJLQAAAAk/%E3%81%8A%E3%82%81%E3%81%A7%E3%81%A8%E3%81%86-%E3%81%8A%E7%A5%9D%E3%81%84.gif
+12-25 17:56:46.968  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/a1VADuLpJLQAAAAk/%E3%81%8A%E3%82%81%E3%81%A7%E3%81%A8%E3%81%86-%E3%81%8A%E7%A5%9D%E3%81%84.gif)
+12-25 17:56:46.978  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382196
+12-25 17:56:46.981  3494  3635 D dasx    : Starting download: https://c.tenor.com/bSS9RT1taOoAAAAk/pies-pie-time.gif
+12-25 17:56:46.981  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bSS9RT1taOoAAAAk/pies-pie-time.gif)
+12-25 17:56:46.990  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382197
+12-25 17:56:46.994  3494  4067 D dasx    : Starting download: https://c.tenor.com/01dmrbKZwnoAAAAk/angkukuehgirl-angkukueh-girl-and-friends.gif
+12-25 17:56:46.994  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/01dmrbKZwnoAAAAk/angkukuehgirl-angkukueh-girl-and-friends.gif)
+12-25 17:56:47.001  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382198
+12-25 17:56:47.004  3494  3637 D dasx    : Starting download: https://c.tenor.com/6CuZBvb9jV8AAAAk/happy-cocoa-day-hot-cocoa.gif
+12-25 17:56:47.004  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/6CuZBvb9jV8AAAAk/happy-cocoa-day-hot-cocoa.gif)
+12-25 17:56:47.005  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382199
+12-25 17:56:47.008  3494  3635 D dasx    : Starting download: https://c.tenor.com/WNp649LKQOcAAAAk/xmas-christmas.gif
+12-25 17:56:47.008  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/WNp649LKQOcAAAAk/xmas-christmas.gif)
+12-25 17:56:47.018  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382200
+12-25 17:56:47.020  3494  4067 D dasx    : Starting download: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif
+12-25 17:56:47.020  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/MuTg3bOCAk8AAAAk/rafsdesign-rafs84.gif)
+12-25 17:56:47.020  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382201
+12-25 17:56:47.027  3494  3637 D dasx    : Starting download: https://c.tenor.com/Qg7wcK_PJqIAAAAk/puglie-puglie-pug.gif
+12-25 17:56:47.027  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/Qg7wcK_PJqIAAAAk/puglie-puglie-pug.gif)
+12-25 17:56:47.033  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382202
+12-25 17:56:47.034  3494  3635 D dasx    : Starting download: https://c.tenor.com/bj5T0D2ctVwAAAAk/animation-cat.gif
+12-25 17:56:47.034  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/bj5T0D2ctVwAAAAk/animation-cat.gif)
+12-25 17:56:47.039  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382203
+12-25 17:56:47.040  3494  4067 D dasx    : Starting download: https://c.tenor.com/xJeX4JTwKc0AAAAk/christmas-snow.gif
+12-25 17:56:47.041  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/xJeX4JTwKc0AAAAk/christmas-snow.gif)
+12-25 17:56:47.050  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382204
+12-25 17:56:47.055  3494  3637 D dasx    : Starting download: https://c.tenor.com/dLjU23NeMnkAAAAk/coffee-dancing-mug.gif
+12-25 17:56:47.055  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/dLjU23NeMnkAAAAk/coffee-dancing-mug.gif)
+12-25 17:56:47.061  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382205
+12-25 17:56:47.070  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382206
+12-25 17:56:47.073  3494  3635 D dasx    : Starting download: https://c.tenor.com/pzciJVwhnJkAAAAk/funny-happy.gif
+12-25 17:56:47.073  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/pzciJVwhnJkAAAAk/funny-happy.gif)
+12-25 17:56:47.075  3494  4067 D dasx    : Starting download: https://c.tenor.com/_UiJbxHvSikAAAAk/love-amor.gif
+12-25 17:56:47.075  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/_UiJbxHvSikAAAAk/love-amor.gif)
+12-25 17:56:47.087  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382207
+12-25 17:56:47.091  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382208
+12-25 17:56:47.093  3494  3637 D dasx    : Starting download: https://c.tenor.com/-Jw-bc85bggAAAAk/world-sleep-day-sleeping.gif
+12-25 17:56:47.093  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/-Jw-bc85bggAAAAk/world-sleep-day-sleeping.gif)
+12-25 17:56:47.094  3494  4067 D dasx    : Starting download: https://c.tenor.com/DUrT6vaLHuYAAAAk/sad-crying.gif
+12-25 17:56:47.094  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/DUrT6vaLHuYAAAAk/sad-crying.gif)
+12-25 17:56:47.222  1217  1217 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-25 17:56:47.311  3494  3637 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382209
+12-25 17:56:47.313  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382210
+12-25 17:56:47.314  3494  3635 D dasx    : Starting download: https://c.tenor.com/j51eWQxcvYgAAAAk/kiss-muah.gif
+12-25 17:56:47.314  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/j51eWQxcvYgAAAAk/kiss-muah.gif)
+12-25 17:56:47.315  3494  4067 D dasx    : Starting download: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif
+12-25 17:56:47.316  3494  4067 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/wmCNSigPu0oAAAAk/crying-sobbing.gif)
+12-25 17:56:47.328  3494  3635 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382211
+12-25 17:56:47.329  3494  4067 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798221382212
+12-25 17:56:47.330  3494  3637 D dasx    : Starting download: https://c.tenor.com/aV6WH87Q80AAAAAk/grim-sad.gif
+12-25 17:56:47.330  3494  3637 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/aV6WH87Q80AAAAAk/grim-sad.gif)
+12-25 17:56:47.330  3494  3635 D dasx    : Starting download: https://c.tenor.com/9bXcn-vZ28UAAAAk/happy-party.gif
+12-25 17:56:47.330  3494  3635 V dasx    : Is http uri, downloading (uri: https://c.tenor.com/9bXcn-vZ28UAAAAk/happy-party.gif)
