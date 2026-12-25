@@ -447,6 +447,53 @@ if [ "$MODE" = "probe" ]; then
   exit 0
 fi
 
+# ================= screens: the five acceptance shots =================
+if [ "$MODE" = "screens" ]; then
+  echo "=== SCREENS: list top, list bottom, player playing, mid-download, reciter, hadith, repair"
+  launch_home
+  shot s1-home
+  if open_list; then
+    shot s2-list-top
+    dump
+    echo "rows visible at top: $(grep -o 'text=\"[0-9]*\. ' /tmp/ui.xml | wc -l)"
+    for i in $(seq 1 14); do adb shell input swipe 540 1900 540 400 250 >/dev/null 2>&1; sleep 1; done
+    sleep 2
+    dump; cp /tmp/ui.xml shots/s3-list-bottom.xml; shot s3-list-bottom
+    echo "rows visible at bottom: $(grep -o 'text=\"[0-9]*\. ' /tmp/ui.xml | wc -l)"
+    echo "last rows on screen:"; grep -o 'text="[0-9]*\. [^"]*"' /tmp/ui.xml | tail -4
+  else
+    echo "SCREENS: the list screen did not open"
+  fi
+  open_player
+  tap_text "القارئ" && { sleep 4; shot s4-reciter; uitxt s4-reciter; echo "--- RECITER:"; alltext; adb shell input keyevent 4; sleep 2; }
+  open_player
+  tap_text "الأحاديث" && { sleep 4; shot s5-hadith; uitxt s5-hadith; echo "--- HADITH:"; alltext; adb shell input keyevent 4; sleep 2; }
+  open_player
+  tap_text "إصلاح" && { sleep 6; shot s6-repair; uitxt s6-repair; echo "--- REPAIR:"; alltext; adb shell input keyevent 4; sleep 2; }
+  echo "=== SCREENS: download-all, then catch it mid-download"
+  if download_all fares; then
+    sleep 18
+    shot s7-mid-download
+    dump; echo "--- MID DOWNLOAD:"; grep -o 'text="[^"]*"' /tmp/ui.xml | grep -v 'text=""' | head -8
+    for w in $(seq 1 40); do
+      n=$(lib_count fares); echo "dl $w stored=$n"
+      [ "${n:-0}" -ge 1 ] && break
+      sleep 15
+    done
+  fi
+  echo "=== SCREENS: play a stored surah and show the clock moving"
+  launch_surah 1
+  for w in $(seq 1 15); do sleep 2; s1=$(st); [ "$s1" = "3" ] && break; done
+  p1=$(pos); sleep 8; p2=$(pos)
+  shot s8-playing
+  dump; echo "--- PLAYER:"; alltext
+  echo "SCREENS playback: state=$(st) pos1=$p1 pos2=$p2 surah=[$(meta_name)] reciter=[$(meta_artist)]"
+  adb shell dumpsys media_session > shots/s8-media.txt 2>&1
+  push_shots "screens"
+  echo "DONE-SCREENS"
+  exit 0
+fi
+
 # ================= repair: PROOF8 then PROOF9 =================
 if [ "$MODE" = "repair" ]; then
   REC=fares
