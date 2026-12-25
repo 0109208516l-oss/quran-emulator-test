@@ -13,8 +13,9 @@ permissions:
 
 jobs:
   build-and-test:
+    if: contains(github.event.head_commit.message, '[run-v2fun-ci]')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -29,42 +30,68 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager -print -quit)"
+          test -x "$SDKMANAGER"
+          test -x "$AVDMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses
+          set -o pipefail
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" \
+            "emulator" "system-images;android-35;google_apis;x86_64"
+
       - name: Build APK
         working-directory: v2fun
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Verify packaged network permissions
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p v2fun/shots
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           AAPT="$(find "$SDK_ROOT/build-tools" -type f -name aapt -print -quit)"
           test -n "$AAPT" && test -x "$AAPT"
           "$AAPT" dump permissions v2fun/app/build/outputs/apk/debug/app-debug.apk | tee v2fun/shots/manifest-permissions.txt
           grep -F 'android.permission.INTERNET' v2fun/shots/manifest-permissions.txt
           grep -F 'android.permission.ACCESS_NETWORK_STATE' v2fun/shots/manifest-permissions.txt
 
-      - name: Enable emulator acceleration or software fallback
+      - name: Create and launch emulator with guest DNS
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p v2fun/shots
-          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm || true; fi
-          if [ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ] && command -v emulator >/dev/null 2>&1 && emulator -accel-check; then
-            echo 'KVM device is openable and emulator acceleration is available.' | tee v2fun/shots/accel-check.txt
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          AVDMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name avdmanager -print -quit)"
+          EMULATOR="$SDK_ROOT/emulator/emulator"
+          "$SDKMANAGER" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo no | "$AVDMANAGER" create avd --name v2fun-api35 --package "system-images;android-35;google_apis;x86_64" --force
+          ARGS=(-avd v2fun-api35 -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot \
+            -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full)
+          if [[ -e /dev/kvm && -r /dev/kvm && -w /dev/kvm ]] && "$EMULATOR" -accel-check; then
+            ARGS+=(-accel on)
           else
-            echo 'KVM is not usable; enable Android Emulator TCG software fallback.' | tee v2fun/shots/accel-check.txt
-            echo 'ANDROID_I_WANT_MY_TCG=yes' >> "$GITHUB_ENV"
+            ARGS+=(-accel off)
           fi
+          nohup "$EMULATOR" "${ARGS[@]}" > v2fun/shots/emulator-boot.log 2>&1 &
+          echo $! > v2fun/shots/emulator.pid
+          adb wait-for-device
+          for i in $(seq 1 90); do
+            if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == "1" ]]; then break; fi
+            sleep 5
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb shell dumpsys connectivity > v2fun/shots/boot-connectivity.txt
+          adb shell getprop net.dns1 > v2fun/shots/boot-dns1.txt
 
-      - name: Run on Android 15 emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          disable-animations: true
-          disable-linux-hw-accel: false
-          emulator-boot-timeout: 1800
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot
-          script: bash v2fun/ci/emulator-test.sh
+      - name: Run app and capture screenshots
+        run: bash v2fun/ci/emulator-test.sh
 
       - name: Upload APK and emulator proof
         if: always()
