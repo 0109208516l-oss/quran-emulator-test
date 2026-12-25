@@ -20,36 +20,41 @@ jobs:
           java-version: '17'
       - name: build apk
         run: |
-          set -e
+          : > build.log
+          exec >> build.log 2>&1
+          set -x
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-          export PATH=$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1 || true
+          echo "sdk root: $ANDROID_SDK_ROOT"
+          ls "$ANDROID_SDK_ROOT" || true
+          export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          (yes | sdkmanager --licenses > /dev/null 2>&1) || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" || true
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
-          unzip -q /tmp/gradle.zip -d /opt
-          export PATH=/opt/gradle-8.7/bin:$PATH
-          gradle --no-daemon --stacktrace assembleDebug 2>&1 | tail -40
-          ls -l build/outputs/apk/debug/
-      - name: publish apk to the repo so the emulator job can fetch it
+          ls -l /tmp/gradle.zip
+          mkdir -p "$HOME/g"
+          unzip -q /tmp/gradle.zip -d "$HOME/g"
+          export PATH="$HOME/g/gradle-8.7/bin:$PATH"
+          gradle --version || true
+          gradle --no-daemon --stacktrace assembleDebug
+          ls -l build/outputs/apk/debug/ || true
+      - name: publish apk and log
+        if: always()
         run: |
-          set -e
-          mkdir -p apk
-          cp build/outputs/apk/debug/*.apk apk/quran-debug.apk
-          md5sum apk/quran-debug.apk | cut -d' ' -f1 > apk/md5.txt
-          ls -l apk/
-          cat apk/md5.txt
+          set -x
           git config user.email bot@users.noreply.github.com
           git config user.name bot
-          git add -f apk/quran-debug.apk apk/md5.txt
-          git commit -m "apk [skip ci]" || true
+          mkdir -p apk
+          if ls build/outputs/apk/debug/*.apk > /dev/null 2>&1; then
+            cp build/outputs/apk/debug/*.apk apk/quran-debug.apk
+            md5sum apk/quran-debug.apk | cut -d' ' -f1 > apk/md5.txt
+          fi
+          git add -f build.log || true
+          git add -f apk || true
+          git commit -m "build log [skip ci]" || true
           for i in 1 2 3 4 5; do
             git fetch origin main || true
             git rebase origin/main || true
             if git push origin HEAD:main; then echo PUSHED; break; fi
             sleep $((i * 5))
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: quran-debug-apk
-          path: build/outputs/apk/debug/*.apk
