@@ -1,0 +1,113 @@
+name: v2fun Android WebView
+
+on:
+  push:
+    branches: [v2fun-webview]
+    paths:
+      - 'v2fun/**'
+      - '.github/workflows/v2fun.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: v2fun
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Run on Android 15 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -euo pipefail
+            mkdir -p v2fun/shots
+            APK=v2fun/app/build/outputs/apk/debug/app-debug.apk
+            test -s "$APK"
+            adb install -r "$APK"
+            adb shell am start -n com.instinct.v2fun/.MainActivity
+            sleep 35
+            adb shell uiautomator dump /sdcard/v2fun-home.xml >/dev/null 2>&1
+            adb shell cat /sdcard/v2fun-home.xml > v2fun/shots/home-ui.xml
+            adb exec-out screencap -p > v2fun/shots/01-home.png
+            grep -qi 'AI 3D Model Generator' v2fun/shots/home-ui.xml
+
+            python3 - <<'PY'
+            import re, subprocess, sys
+            xml = open('v2fun/shots/home-ui.xml', encoding='utf-8', errors='ignore').read()
+            candidates = []
+            for node in re.findall(r'<node[^>]*>', xml):
+                text = re.search(r'text="([^"]*)"', node)
+                desc = re.search(r'content-desc="([^"]*)"', node)
+                bounds = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+                label = ((text.group(1) if text else '') + ' ' + (desc.group(1) if desc else '')).lower()
+                if bounds and any(k in label for k in ('login', 'register', 'sign in', 'account')):
+                    x1, y1, x2, y2 = map(int, bounds.groups())
+                    if x2 > x1 and y2 > y1:
+                        candidates.append(((x1+x2)//2, (y1+y2)//2, label.strip()))
+            if not candidates:
+                print('Login/Register control not found in page accessibility tree')
+                sys.exit(2)
+            x, y, label = candidates[0]
+            print(f'Tapping login control at {x},{y}: {label}')
+            subprocess.run(['adb','shell','input','tap',str(x),str(y)], check=True)
+            PY
+            sleep 12
+            adb shell uiautomator dump /sdcard/v2fun-login.xml >/dev/null 2>&1
+            adb shell cat /sdcard/v2fun-login.xml > v2fun/shots/login-ui.xml
+            adb exec-out screencap -p > v2fun/shots/02-login.png
+            grep -qi 'login\|register\|sign in\|email\|password\|account' v2fun/shots/login-ui.xml
+
+            adb shell input keyevent 4
+            sleep 5
+            adb shell uiautomator dump /sdcard/v2fun-back.xml >/dev/null 2>&1
+            adb shell cat /sdcard/v2fun-back.xml > v2fun/shots/back-ui.xml
+            grep -qi 'AI 3D Model Generator' v2fun/shots/back-ui.xml
+            adb exec-out screencap -p > v2fun/shots/03-back.png
+
+            adb shell settings put system accelerometer_rotation 0
+            adb shell settings put system user_rotation 1
+            sleep 8
+            adb shell pidof com.instinct.v2fun > v2fun/shots/process-after-rotation.txt
+            test -s v2fun/shots/process-after-rotation.txt
+            adb shell uiautomator dump /sdcard/v2fun-rotate.xml >/dev/null 2>&1
+            adb shell cat /sdcard/v2fun-rotate.xml > v2fun/shots/rotation-ui.xml
+            grep -qi 'V2FUN\|V2Fun\|AI 3D Model Generator' v2fun/shots/rotation-ui.xml
+            adb exec-out screencap -p > v2fun/shots/04-rotation.png
+            adb shell settings put system user_rotation 0
+            adb shell settings put system accelerometer_rotation 1
+            adb shell dumpsys activity activities | grep -F 'com.instinct.v2fun/.MainActivity' > v2fun/shots/activity.txt
+            stat -c 'APK bytes: %s' "$APK" | tee v2fun/shots/apk-size.txt
+            sha256sum "$APK" | tee v2fun/shots/apk-sha256.txt
+
+      - name: Upload APK and emulator proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2fun-apk-and-emulator-proof
+          path: |
+            v2fun/app/build/outputs/apk/debug/app-debug.apk
+            v2fun/shots/
