@@ -30,10 +30,15 @@ AVDMAN="$(command -v avdmanager || echo $ANDROID_SDK_ROOT/cmdline-tools/latest/b
 EMU="$ANDROID_SDK_ROOT/emulator/emulator"
 
 echo "=== fetch apk"
-curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
-GOT=$(md5sum app.apk | cut -d' ' -f1)
-echo "apk md5=$GOT want=$APK_MD5" | tee shots/apk.txt
-if [ "$GOT" != "$APK_MD5" ]; then echo "APK MISMATCH - stopping"; exit 1; fi
+if [ -f apk/quran-debug.apk ]; then
+  cp apk/quran-debug.apk app.apk
+  { echo "using the apk committed in the repo"; md5sum app.apk; ls -l app.apk; } | tee shots/apk.txt
+else
+  curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
+  GOT=$(md5sum app.apk | cut -d' ' -f1)
+  echo "apk md5=$GOT want=$APK_MD5" | tee shots/apk.txt
+  if [ "$GOT" != "$APK_MD5" ]; then echo "APK MISMATCH - stopping"; exit 1; fi
+fi
 
 echo "=== sdk + avd"
 yes | "$SDKMAN" --licenses > shots/licenses.log 2>&1
