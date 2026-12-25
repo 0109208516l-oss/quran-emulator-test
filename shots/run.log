@@ -830,3 +830,231 @@ INFO         |      Ok: System requirements to run avd: `t` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
 + exit 1
+++ date -u +%H:%M:%S
++ echo 'START 10:17:03'
+START 10:17:03
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=8af6243ba3eb7ce38bb33fed2b0abd2d
++ '[' -f shots/ran-8af6243ba3eb7ce38bb33fed2b0abd2d ']'
++ APK_URL='https://drive.usercontent.google.com/download?id=1k-3bheXNGRyLQXRI0FwHxg7OUR2OQJ8E&export=download&confirm=t'
++ APK_MD5=358f4bc6c37cb194015da53fd2c39716
++ PKG=com.instinct.quran2
++ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ command -v sdkmanager
++ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+++ command -v avdmanager
++ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
++ EMU=/usr/local/lib/android/sdk/emulator/emulator
++ echo 'job 8af6243ba3eb7ce38bb33fed2b0abd2d'
+job 8af6243ba3eb7ce38bb33fed2b0abd2d
++ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1k-3bheXNGRyLQXRI0FwHxg7OUR2OQJ8E&export=download&confirm=t'
++ tee shots/apk.txt
+++ md5sum app.apk
+++ cut '-d ' -f1
++ echo 'got 358f4bc6c37cb194015da53fd2c39716 want 358f4bc6c37cb194015da53fd2c39716'
+got 358f4bc6c37cb194015da53fd2c39716 want 358f4bc6c37cb194015da53fd2c39716
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
++ echo no
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm4all.rules
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ sudo chmod 666 /dev/kvm
++ ls -l /dev/kvm
++ '[' -r /dev/kvm ']'
++ '[' -w /dev/kvm ']'
++ ACCEL='-accel on'
++ tee shots/boot.log
++ echo 'ACCEL=-accel on'
+ACCEL=-accel on
++ adb start-server
++ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel on -camera-back none -camera-front none
++ ok=0
+++ seq 1 120
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ ok=1
++ tee -a shots/boot.log
++ echo 'BOOTED at 45s'
+BOOTED at 45s
++ break
++ '[' 1 '!=' 1 ']'
++ adb root
++ sleep 5
++ adb shell wm size
++ adb install -r app.apk
+Performing Streamed Install
+Success
++ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
++ echo NET
+NET
++ adb shell ping -c 1 -W 3 cdn.mp3quran.net
+PING cdn.mp3quran.net (104.26.11.243) 56(84) bytes of data.
+
+--- cdn.mp3quran.net ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 2675
+WaitTime: 2708
+Complete
++ sleep 14
++ shot 01-open
++ adb exec-out screencap -p
++ echo 'SHOT 01-open'
+SHOT 01-open
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/02-ui.xml
++ shot 02-list-top
++ adb exec-out screencap -p
++ echo 'SHOT 02-list-top'
+SHOT 02-list-top
++ echo 'STEP intent download surah 2'
+STEP intent download surah 2
++ adb shell am force-stop com.instinct.quran2
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 2
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 1892
+WaitTime: 1974
+Complete
++ sleep 20
++ shot 03a-after-intent
++ adb exec-out screencap -p
++ echo 'SHOT 03a-after-intent'
+SHOT 03a-after-intent
++ sleep 25
++ trace
++ adb shell cat /data/data/com.instinct.quran2/shared_prefs/quran.xml
++ echo TRACE
+TRACE
++ tr '<' '\n'
++ grep -i 'trace\|intent\|svc \|dl \|shell\|ready'
++ head -30
+string name="trace">926 onCreate&#10;928 shell&#10;928 ready&#10;948 onCreate&#10;950 shell&#10;950 ready&#10;952 intent download 2&#10;952 dl n=1 ok=0 enq2:SecurityException:Invalid value for visibility: 2&#10;952 svc start ok
++ adb shell ls -lR /sdcard/Android/data/com.instinct.quran2/files
++ echo EXTFILES
+EXTFILES
++ head -20 shots/extfiles.txt
+/sdcard/Android/data/com.instinct.quran2/files:
+total 8
+drwxrws--- 3 u0_a209 ext_data_rw 4096 2026-12-25 10:18 Music
+
+/sdcard/Android/data/com.instinct.quran2/files/Music:
+total 8
+drwxrws--- 2 u0_a209 ext_data_rw 4096 2026-12-25 10:18 staging
+
+/sdcard/Android/data/com.instinct.quran2/files/Music/staging:
+total 0
++ adb shell ls -lR /data/data/com.instinct.quran2/files/quran
++ echo FILES
+FILES
++ head -12 shots/files.txt
+/data/data/com.instinct.quran2/files/quran:
+total 8
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 10:18 fares
+
+/data/data/com.instinct.quran2/files/quran/fares:
+total 0
++ adb shell dumpsys activity services
++ echo SERVICES
+SERVICES
++ grep -c quran2 shots/services.txt
+0
++ adb logcat -d
++ echo LOGQRN
+LOGQRN
++ grep -a -E 'quran2|DownloadManager|AndroidRuntime' shots/logcat.txt
++ grep -a -v ApkAssets
++ tail -30
+12-25 10:19:25.777  1324  1753 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_manifest_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=false, immediately=true, priority=0}
+12-25 10:19:25.780  1324  1753 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_manifest_delight__en-840
+12-25 10:19:25.954  1324  1704 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_manifest_delight__en-840 with size 467
+12-25 10:19:25.996  1324  1753 I DownloadManager: DownloadManager.downloadInternal():390 Download for __KLP_delight__en-840 scheduled with params DownloadParams{allowMetered=true, requireCharging=false, foreground=true, immediately=false, priority=500}
+12-25 10:19:26.025  1324  1324 I DownloadManager: DownloadManager.startDownload():484 start download of __KLP_delight__en-840
+12-25 10:19:26.082  1727  4076 D DownloadManager: [5] Starting
+12-25 10:19:26.268  1727  4085 D DownloadManager: [6] Starting
+12-25 10:19:26.810  1727  4076 D DownloadManager: [5] Finished with status SUCCESS
+12-25 10:19:26.821  1727  4085 D DownloadManager: [6] Finished with status SUCCESS
+12-25 10:19:26.949  1727  4092 D DownloadManager: [7] Starting
+12-25 10:19:27.038  1324  1753 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 4071491
+12-25 10:19:27.234  1727  4095 D DownloadManager: [8] Starting
+12-25 10:19:27.487  1727  4092 D DownloadManager: [7] Finished with status SUCCESS
+12-25 10:19:27.663  1727  4103 D DownloadManager: [9] Starting
+12-25 10:19:28.108  1324  1753 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 8732739
+12-25 10:19:28.308  1727  4103 D DownloadManager: [9] Finished with status SUCCESS
+12-25 10:19:28.316  1727  4106 D DownloadManager: [10] Starting
+12-25 10:19:28.483  1727  1779 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/model.smfb.metadata via provider delete
+12-25 10:19:28.513  1727  1779 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/model.smfb via provider delete
+12-25 10:19:29.108  1324  1753 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 16097347
+12-25 10:19:29.268  1727  4095 D DownloadManager: [8] Finished with status SUCCESS
+12-25 10:19:30.041  1727  4042 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.fb.metadata via provider delete
+12-25 10:19:30.108  1324  1704 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 19242878
+12-25 10:19:30.198  1727  4042 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.fb via provider delete
+12-25 10:19:30.324  1727  4106 D DownloadManager: [10] Finished with status SUCCESS
+12-25 10:19:31.109  1324  1704 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 23707382
+12-25 10:19:31.172  1324  1753 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 23880436
+12-25 10:19:31.198  1727  1784 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.model.metadata via provider delete
+12-25 10:19:31.417  1727  1784 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.model via provider delete
+12-25 10:19:31.473  3712  3718 I instinct.quran2: Background concurrent mark compact GC freed 2328KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2269KB/4538KB, paused 8.786ms,1.429ms total 39.771ms
++ shot 03-after-download-start
++ adb exec-out screencap -p
++ echo 'SHOT 03-after-download-start'
+SHOT 03-after-download-start
++ touch shots/ran-8af6243ba3eb7ce38bb33fed2b0abd2d
++ echo DONE
+DONE
