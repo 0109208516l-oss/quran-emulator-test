@@ -71,7 +71,7 @@ jobs:
           git config user.email bot@users.noreply.github.com
           git config user.name bot
           git add -A shots || true
-          git commit -m "checkpoint boot [skip ci]" || true
+          git commit -m "checkpoint ${{ github.job }} [skip ci]" || true
           git push || true
       - name: run
         run: |
@@ -103,7 +103,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ github.job }}
           path: shots
       - name: commit
         if: always()
@@ -179,11 +179,13 @@ jobs:
           git config user.email bot@users.noreply.github.com
           git config user.name bot
           git add -A shots || true
-          git commit -m "checkpoint boot [skip ci]" || true
+          git commit -m "checkpoint ${{ github.job }} [skip ci]" || true
           git push || true
       - name: run
         run: |
           {
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
           set +e
           trap 'echo "SCRIPT EXIT rc=$?"' EXIT
@@ -306,10 +308,18 @@ jobs:
           adb shell cmd statusbar collapse
           grep -c "صحيح" shots/07-notification.txt
           echo "DONE"
-          } 2>&1 | tee shots/demo.log      - uses: actions/upload-artifact@v4
+          } 2>&1 | tee shots/demo.log
+          test -s shots/01-open.png
+          test -s shots/02-list-top.png
+          test -s shots/03-play-while-downloading.png
+          test -s shots/04-offline-playback.png
+          test -s shots/05-encrypted-cannot-open.png
+          test -s shots/06-timer-stopped.png
+          test -s shots/07-hadith-notification.png
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ github.job }}
           path: shots
       - name: commit
         if: always()
@@ -389,7 +399,7 @@ jobs:
           git config user.email bot@users.noreply.github.com
           git config user.name bot
           git add -A shots || true
-          git commit -m "checkpoint boot [skip ci]" || true
+          git commit -m "checkpoint ${{ github.job }} [skip ci]" || true
           git push || true
       - name: run
         run: |
@@ -462,11 +472,12 @@ jobs:
           sleep 12
           shot "02-surah2-${{ matrix.reciter }}"
           adb shell dumpsys media_session > "shots/02-media-${{ matrix.reciter }}.txt"
-          } 2>&1 | tee shots/log-${{ matrix.reciter }}.txt
+          } 2>&1 | tee "shots/log-${{ matrix.reciter }}.txt"
+          test -s "shots/results-${{ matrix.reciter }}.csv"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ github.job }}
           path: shots
       - name: commit
         if: always()
