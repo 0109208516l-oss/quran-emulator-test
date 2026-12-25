@@ -53,7 +53,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
@@ -113,8 +113,10 @@ jobs:
           adb devices
           adb shell getprop ro.build.version.sdk
           adb shell wm size
-          echo "EGRESS-IP"; adb shell ping -c 2 -W 3 8.8.8.8
-          echo "EGRESS-HOST"; adb shell ping -c 2 -W 3 cdn.mp3quran.net
+          echo "NET-CONNECTIVITY"; adb shell dumpsys connectivity > shots/connectivity.txt 2>&1; grep -i -E "NetworkAgentInfo|VALIDATED|Active default" shots/connectivity.txt | head -12
+          echo "NET-DNS"; adb shell ping -c 1 -W 3 cdn.mp3quran.net
+          echo "NET-NC"; adb shell "toybox nc -w 5 cdn.mp3quran.net 80 < /dev/null" 2>&1 | head -5
+          adb shell getprop | grep -i -E "dns|net.dns" > shots/netprops.txt 2>&1; cat shots/netprops.txt
           adb install -r app.apk
           adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
           adb logcat -c
@@ -140,6 +142,14 @@ jobs:
           adb shell dumpsys download > shots/dl.txt 2>&1
           adb shell ls -lR /data/data/$PKG/files/quran > shots/files.txt 2>&1
           adb logcat -d > shots/logcat.txt 2>&1
+          adb shell content query --uri content://downloads/my_downloads > shots/downloads-db.txt 2>&1
+          echo "DLDB"; head -20 shots/downloads-db.txt
+          echo "DIAG screen"
+          tap_text "تشخيص"
+          sleep 3
+          shot 04-diagnostics
+          dump; cp /tmp/ui.xml shots/04-diag-ui.xml
+          adb logcat -d > shots/logcat2.txt 2>&1
           echo "DLSUMMARY"
           head -40 shots/dl.txt
           echo "FILESTREE"
@@ -211,7 +221,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
@@ -441,7 +451,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
