@@ -1068,3 +1068,261 @@ START 10:26:35
 + echo 'already ran 8af6243ba3eb7ce38bb33fed2b0abd2d'
 already ran 8af6243ba3eb7ce38bb33fed2b0abd2d
 + exit 0
+++ date -u +%H:%M:%S
++ echo 'START 10:29:33'
+START 10:29:33
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=c3179672b306d3e9536dee679e80cd11
++ '[' -f shots/ran-c3179672b306d3e9536dee679e80cd11 ']'
++ APK_URL='https://drive.usercontent.google.com/download?id=1vaVReSGqcI8O1tlXY7pZ8OayYkOY96Mn&export=download&confirm=t'
++ APK_MD5=e8c7c343d609468efa5e07a450f84218
++ PKG=com.instinct.quran2
++ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ command -v sdkmanager
++ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+++ command -v avdmanager
++ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
++ EMU=/usr/local/lib/android/sdk/emulator/emulator
++ echo 'job c3179672b306d3e9536dee679e80cd11'
+job c3179672b306d3e9536dee679e80cd11
++ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1vaVReSGqcI8O1tlXY7pZ8OayYkOY96Mn&export=download&confirm=t'
++ tee shots/apk.txt
+++ cut '-d ' -f1
+++ md5sum app.apk
++ echo 'got e8c7c343d609468efa5e07a450f84218 want e8c7c343d609468efa5e07a450f84218'
+got e8c7c343d609468efa5e07a450f84218 want e8c7c343d609468efa5e07a450f84218
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
++ echo no
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm4all.rules
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ sudo chmod 666 /dev/kvm
++ ls -l /dev/kvm
++ '[' -r /dev/kvm ']'
++ '[' -w /dev/kvm ']'
++ ACCEL='-accel on'
++ echo 'ACCEL=-accel on'
++ tee shots/boot.log
+ACCEL=-accel on
++ adb start-server
++ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel on -camera-back none -camera-front none
++ ok=0
+++ seq 1 120
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ ok=1
++ echo 'BOOTED at 35s'
++ tee -a shots/boot.log
+BOOTED at 35s
++ break
++ '[' 1 '!=' 1 ']'
++ adb root
++ sleep 5
++ adb shell wm size
++ adb install -r app.apk
+Performing Streamed Install
+Success
++ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
++ echo NET
+NET
++ adb shell ping -c 1 -W 3 cdn.mp3quran.net
+PING cdn.mp3quran.net (172.67.73.240) 56(84) bytes of data.
+
+--- cdn.mp3quran.net ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 1724
+WaitTime: 1738
+Complete
++ sleep 14
++ shot 01-open
++ adb exec-out screencap -p
++ echo 'SHOT 01-open'
+SHOT 01-open
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/02-ui.xml
++ shot 02-list-top
++ adb exec-out screencap -p
++ echo 'SHOT 02-list-top'
+SHOT 02-list-top
++ echo 'STEP intent download surah 2'
+STEP intent download surah 2
++ adb shell am force-stop com.instinct.quran2
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 2
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 1340
+WaitTime: 1345
+Complete
++ sleep 20
++ shot 03a-after-intent
++ adb exec-out screencap -p
++ echo 'SHOT 03a-after-intent'
+SHOT 03a-after-intent
++ echo STAGING-20s
+STAGING-20s
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 106428
+-rwxrwx--- 1 u0_a209 ext_data_rw    368562 2026-12-25 10:31 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 10:31 fares-002.mp3
++ sleep 40
++ echo STAGING-60s
+STAGING-60s
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 112168
+-rwxrwx--- 1 u0_a209 ext_data_rw   6030202 2026-12-25 10:32 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 10:31 fares-002.mp3
++ sleep 60
++ echo STAGING-120s
+STAGING-120s
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 127000
+-rwxrwx--- 1 u0_a209 ext_data_rw  20670078 2026-12-25 10:33 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 10:31 fares-002.mp3
++ echo LIB-120s
+LIB-120s
++ adb shell ls -lR /data/data/com.instinct.quran2/files/quran
+/data/data/com.instinct.quran2/files/quran:
+total 16
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 10:31 basit
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 10:31 fares
+
+/data/data/com.instinct.quran2/files/quran/basit:
+total 0
+
+/data/data/com.instinct.quran2/files/quran/fares:
+total 0
++ trace
++ adb shell cat /data/data/com.instinct.quran2/shared_prefs/quran.xml
++ echo TRACE
+TRACE
++ tr '<' '\n'
++ grep -i 'trace\|intent\|svc \|dl \|shell\|ready'
++ head -30
+string name="trace">667 onCreate&#10;668 shell&#10;669 ready&#10;686 onCreate&#10;687 shell&#10;688 ready&#10;689 intent download 2&#10;689 dl n=1 ok=1&#10;689 svc start ok&#10;689 svc onCreate fg ok&#10;689 svc work begin
++ adb shell ls -lR /sdcard/Android/data/com.instinct.quran2/files
++ echo EXTFILES
+EXTFILES
++ head -20 shots/extfiles.txt
+/sdcard/Android/data/com.instinct.quran2/files:
+total 8
+drwxrws--- 3 u0_a209 ext_data_rw 4096 2026-12-25 10:31 Music
+
+/sdcard/Android/data/com.instinct.quran2/files/Music:
+total 8
+drwxrws--- 2 u0_a209 ext_data_rw 4096 2026-12-25 10:31 staging
+
+/sdcard/Android/data/com.instinct.quran2/files/Music/staging:
+total 127008
+-rwxrwx--- 1 u0_a209 ext_data_rw  20676589 2026-12-25 10:33 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 10:31 fares-002.mp3
++ adb shell ls -lR /data/data/com.instinct.quran2/files/quran
++ echo FILES
+FILES
++ head -12 shots/files.txt
+/data/data/com.instinct.quran2/files/quran:
+total 16
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 10:31 basit
+drwx------ 2 u0_a209 u0_a209 4096 2026-12-25 10:31 fares
+
+/data/data/com.instinct.quran2/files/quran/basit:
+total 0
+
+/data/data/com.instinct.quran2/files/quran/fares:
+total 0
++ adb shell dumpsys activity services
++ echo SERVICES
+SERVICES
++ grep -c quran2 shots/services.txt
+10
++ adb logcat -d
++ echo LOGQRN
+LOGQRN
++ grep -a -v ApkAssets
++ grep -a -E 'quran2|DownloadManager|AndroidRuntime' shots/logcat.txt
++ tail -30
+12-25 10:31:34.896  1754  4061 D DownloadManager: [5] Finished with status SUCCESS
+12-25 10:31:34.966  1310  1570 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 16816202
+12-25 10:31:35.319  1754  4066 D DownloadManager: [6] Finished with status SUCCESS
+12-25 10:31:35.722  1754  4087 D DownloadManager: [7] Starting
+12-25 10:31:35.893  1754  4089 D DownloadManager: [8] Starting
+12-25 10:31:35.990  1310  1570 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 18421834
+12-25 10:31:36.382  1754  4087 D DownloadManager: [7] Finished with status SUCCESS
+12-25 10:31:36.734  1754  4091 D DownloadManager: [9] Starting
+12-25 10:31:36.758  1754  4089 D DownloadManager: [8] Finished with status SUCCESS
+12-25 10:31:36.987  1310  1570 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 20281418
+12-25 10:31:37.120  1754  4100 D DownloadManager: [10] Starting
+12-25 10:31:37.237  1754  4091 D DownloadManager: [9] Finished with status SUCCESS
+12-25 10:31:37.349  1754  4103 D DownloadManager: [11] Starting
+12-25 10:31:37.544  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-metadata.txt via provider delete
+12-25 10:31:37.621  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/08202014-pins.txt via provider delete
+12-25 10:31:37.842  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt via provider delete
+12-25 10:31:37.857  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt via provider delete
+12-25 10:31:37.994  1310  1570 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 23664714
+12-25 10:31:38.008  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/model.smfb.metadata via provider delete
+12-25 10:31:38.023  1310  1612 I DownloadManager: DownloadManager$3.onProgress():503 Downloading __KLP_delight__en-840 with size 23880436
+12-25 10:31:38.039  1754  1838 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/model.smfb via provider delete
+12-25 10:31:38.348  1754  4100 D DownloadManager: [10] Finished with status SUCCESS
+12-25 10:31:38.477  1754  4103 D DownloadManager: [11] Finished with status SUCCESS
+12-25 10:31:38.651  1754  1941 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.fb.metadata via provider delete
+12-25 10:31:38.686  1754  1941 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.fb via provider delete
+12-25 10:31:39.227  1754  1941 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.model.metadata via provider delete
+12-25 10:31:39.297  1754  1941 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/en.model via provider delete
+12-25 10:31:44.965  3871  3875 I instinct.quran2: Background concurrent mark compact GC freed 2173KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2235KB/4470KB, paused 32us,6.293ms total 33.470ms
+12-25 10:31:48.260  1754  3913 D DownloadManager: [1] Finished with status SUCCESS
+12-25 10:31:48.484  3871  3875 I instinct.quran2: Background concurrent mark compact GC freed 2173KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2270KB/4540KB, paused 68us,386us total 103.256ms
++ shot 03-after-download-start
++ adb exec-out screencap -p
++ echo 'SHOT 03-after-download-start'
+SHOT 03-after-download-start
++ touch shots/ran-c3179672b306d3e9536dee679e80cd11
++ echo DONE
+DONE

@@ -6,6 +6,7 @@
     <long name="len_fares_86" value="1599769" />
     <long name="len_fares_89" value="3379752" />
     <long name="len_fares_88" value="2228802" />
+    <long name="dl_fares_2" value="1" />
     <long name="len_fares_90" value="1804569" />
     <long name="len_fares_92" value="1743964" />
     <long name="len_fares_91" value="1352129" />
@@ -64,7 +65,7 @@
     <long name="len_fares_49" value="7020702" />
     <long name="len_fares_48" value="10868013" />
     <long name="len_fares_50" value="7614197" />
-    <long name="total_fares" value="1668996091" />
+    <long name="total_fares" value="1668082266" />
     <long name="len_fares_30" value="19015083" />
     <long name="len_fares_32" value="8755232" />
     <long name="len_fares_31" value="11972991" />
@@ -77,6 +78,7 @@
     <long name="len_fares_39" value="14728912" />
     <long name="len_fares_21" value="27224326" />
     <long name="len_fares_20" value="28724796" />
+    <string name="dek_wrapped">qAGiNTi3b+TqMDexohOtr9m7YPWduk7AAY8pYn1zyXS+By6qFwSx6dW1qZPp0Hx13f9BbdQRIvj/I4du</string>
     <long name="len_fares_23" value="25185209" />
     <long name="len_fares_22" value="29176715" />
     <long name="len_fares_25" value="19771068" />
@@ -92,7 +94,7 @@
     <long name="len_fares_108" value="353208" />
     <long name="len_fares_107" value="672422" />
     <long name="len_fares_109" value="738775" />
-    <string name="trace">926 onCreate&#10;928 shell&#10;928 ready&#10;948 onCreate&#10;950 shell&#10;950 ready&#10;952 intent download 2&#10;952 dl n=1 ok=0 enq2:SecurityException:Invalid value for visibility: 2&#10;952 svc start ok</string>
+    <string name="trace">667 onCreate&#10;668 shell&#10;669 ready&#10;686 onCreate&#10;687 shell&#10;688 ready&#10;689 intent download 2&#10;689 dl n=1 ok=1&#10;689 svc start ok&#10;689 svc onCreate fg ok&#10;689 svc work begin</string>
     <long name="len_fares_100" value="1080979" />
     <long name="len_fares_102" value="808784" />
     <long name="len_fares_101" value="983281" />
@@ -100,7 +102,6 @@
     <long name="len_fares_95" value="894461" />
     <long name="len_fares_10" value="45168353" />
     <long name="len_fares_98" value="1917943" />
-    <int name="fail_fares_2" value="1" />
     <long name="len_fares_97" value="722576" />
     <long name="len_fares_12" value="38881203" />
     <long name="len_fares_11" value="47312483" />

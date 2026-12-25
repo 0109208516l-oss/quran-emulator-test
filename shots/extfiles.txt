@@ -1,10 +1,12 @@
 /sdcard/Android/data/com.instinct.quran2/files:
 total 8
-drwxrws--- 3 u0_a209 ext_data_rw 4096 2026-12-25 10:18 Music
+drwxrws--- 3 u0_a209 ext_data_rw 4096 2026-12-25 10:31 Music
 
 /sdcard/Android/data/com.instinct.quran2/files/Music:
 total 8
-drwxrws--- 2 u0_a209 ext_data_rw 4096 2026-12-25 10:18 staging
+drwxrws--- 2 u0_a209 ext_data_rw 4096 2026-12-25 10:31 staging
 
 /sdcard/Android/data/com.instinct.quran2/files/Music/staging:
-total 0
+total 127008
+-rwxrwx--- 1 u0_a209 ext_data_rw  20676589 2026-12-25 10:33 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 10:31 fares-002.mp3
