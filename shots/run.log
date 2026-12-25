@@ -284,3 +284,549 @@ total 13460
 -rw-r--r-- 1 runner runner   19062 Dec 25 09:26 run.log
 -rw-r--r-- 1 runner runner   15797 Dec 25 09:23 sdk.log
 -rw-r--r-- 1 runner runner      66 Dec 25 09:25 services.txt
+++ date -u +%H:%M:%S
++ echo 'START 10:03:19'
+START 10:03:19
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=0693657c04612f46256c2e7c15077a5c
++ '[' -f shots/ran-0693657c04612f46256c2e7c15077a5c ']'
++ APK_URL='https://drive.usercontent.google.com/download?id=1k-3bheXNGRyLQXRI0FwHxg7OUR2OQJ8E&export=download&confirm=t'
++ APK_MD5=358f4bc6c37cb194015da53fd2c39716
++ PKG=com.instinct.quran2
++ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ command -v sdkmanager
++ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+++ command -v avdmanager
++ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
++ EMU=/usr/local/lib/android/sdk/emulator/emulator
++ echo 'job 0693657c04612f46256c2e7c15077a5c'
+job 0693657c04612f46256c2e7c15077a5c
++ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1k-3bheXNGRyLQXRI0FwHxg7OUR2OQJ8E&export=download&confirm=t'
++ tee shots/apk.txt
+++ md5sum app.apk
+++ cut '-d ' -f1
++ echo 'got 358f4bc6c37cb194015da53fd2c39716 want 358f4bc6c37cb194015da53fd2c39716'
+got 358f4bc6c37cb194015da53fd2c39716 want 358f4bc6c37cb194015da53fd2c39716
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
++ echo no
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
++ '[' -r /dev/kvm ']'
++ ACCEL='-accel off'
++ echo 'ACCEL=-accel off'
++ tee shots/boot.log
+ACCEL=-accel off
++ adb start-server
++ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel off -camera-back none -camera-front none
++ ok=0
+++ seq 1 120
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ for i in $(seq 1 120)
++ grep -q 1
++ adb shell getprop sys.boot_completed
++ sleep 5
++ '[' 0 '!=' 1 ']'
++ echo BOOTFAIL
+BOOTFAIL
++ tail -40 shots/emu.log
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/google_apis/x86_64/
+INFO         | Saving last run QEMU version for the AVD to 2
+INFO         | Increasing RAM size to 2560MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `t` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `t` are met
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
++ exit 1
