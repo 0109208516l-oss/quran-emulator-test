@@ -259,6 +259,15 @@ tap_wait() {
   return 1
 }
 shot() { adb exec-out screencap -p > "shots/$1.png" 2>/dev/null; echo "SHOT $1"; }
+wait_adb() {
+  for i in $(seq 1 40); do
+    if [ "$(adb get-state 2>/dev/null)" = "device" ]; then return 0; fi
+    echo "adb not ready ($i): $(adb get-state 2>&1 | head -1)"
+    sleep 3
+  done
+  echo "ADB NEVER CAME BACK"
+  return 1
+}
 uitxt() { dump; cp /tmp/ui.xml "shots/ui-$1.xml"; echo "UIDUMP $1"; }
 alltext() { grep -o 'text="[^"]*"' /tmp/ui.xml | grep -v 'text=""' | sed 's/^text="//; s/"$//' | head -60; }
 
@@ -529,6 +538,7 @@ if [ "$MODE" = "repair" ]; then
   adb shell "cp $f11 /sdcard/11.bak; printf 'XXXX' | dd of=$f11 bs=1 seek=0 conv=notrunc"
   c3=$(file_size $f3); c7=$(file_size $f7); c11=$(file_size $f11)
   echo "PROOF8 corrupted 003=$c3 007=$c7 011=$c11" | tee -a shots/08-before.txt
+  wait_adb || echo "PROOF8 continuing with an offline device"
   adb shell dumpsys jobscheduler > /tmp/jobs1.txt 2>&1
   grep "$PKG" /tmp/jobs1.txt | head -20 > shots/08-jobs-before.txt
   cat shots/08-jobs-before.txt
@@ -537,10 +547,12 @@ if [ "$MODE" = "repair" ]; then
   echo "PROOF8 jobid=[$jobid]"
   adb shell dumpsys jobscheduler > shots/08-jobs-full.txt 2>&1
   adb shell logcat -c > /dev/null 2>&1
+  wait_adb
   if [ -n "$jobid" ]; then adb shell cmd jobscheduler run -f $PKG $jobid > shots/08-run1.txt 2>&1; cat shots/08-run1.txt; else echo "NO JOB SCHEDULED" | tee shots/08-run1.txt; fi
   r3=0; r7=0; r11=0
   for w in $(seq 1 45); do
     sleep 8
+    wait_adb > /dev/null 2>&1
     r3=$(file_size $f3); r7=$(file_size $f7); r11=$(file_size $f11)
     echo "PROOF8 poll $w 003=$r3 007=$r7 011=$r11"
     if [ "${r3:-0}" -gt 100000 ] && [ "${r7:-0}" -gt 100000 ] && [ "${r11:-0}" -gt 100000 ]; then echo "PROOF8 REPAIRED at poll $w"; break; fi
