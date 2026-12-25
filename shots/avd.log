@@ -1,8 +1,2 @@
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
-Do you wish to create a custom hardware profile? [no] avdmanager_exit=0
-t
-total 16
-drwxr-xr-x 3 runner runner 4096 Dec 25 08:54 .
-drwxr-xr-x 3 runner runner 4096 Dec 25 08:54 ..
-drwxr-xr-x 2 runner runner 4096 Dec 25 08:54 t.avd
--rw-r--r-- 1 runner runner   78 Dec 25 08:54 t.ini
+Do you wish to create a custom hardware profile? [no] 

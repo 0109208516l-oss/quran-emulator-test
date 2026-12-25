@@ -1,0 +1,16 @@
+    state=null
+      state=PlaybackState {state=ERROR(7)
+ position=0
+ buffered position=0
+      state=PlaybackState {state=ERROR(7)
+ position=0
+ buffered position=0
+      state=PlaybackState {state=ERROR(7)
+ position=0
+ buffered position=0
+      state=PlaybackState {state=ERROR(7)
+ position=0
+ buffered position=0
+      state=PlaybackState {state=NONE(0)
+ position=0
+ buffered position=0

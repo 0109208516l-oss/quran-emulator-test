@@ -1,22 +1,22 @@
 Current Notification Manager state:
   Notification List:
-    NotificationRecord(0x0bc5f6e8: pkg=com.instinct.quran2 user=UserHandle{0} id=2997 tag=null importance=3 key=0|com.instinct.quran2|2997|null|10209: Notification(channel=hadith shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE))
+    NotificationRecord(0x00afa54c: pkg=com.instinct.quran2 user=UserHandle{0} id=2289 tag=null importance=3 key=0|com.instinct.quran2|2289|null|10209: Notification(channel=hadith shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE))
       uid=10209 userId=0
       opPkg=com.instinct.quran2
       icon=Icon(typ=RESOURCE pkg=com.instinct.quran2 id=0x7f020001)
       flags=AUTO_CANCEL
       originalFlags=AUTO_CANCEL
       pri=0
-      key=0|com.instinct.quran2|2997|null|10209
+      key=0|com.instinct.quran2|2289|null|10209
       seen=true
-      groupKey=0|com.instinct.quran2|2997|null|10209
+      groupKey=0|com.instinct.quran2|2289|null|10209
       notification=
             fullscreenIntent=null
-            contentIntent=PendingIntent{3f50101: PendingIntentRecord{cde228 com.instinct.quran2 startActivity (allowlist: c9c4b1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{3eeb995: PendingIntentRecord{5af1273 com.instinct.quran2 startActivity (allowlist: 4dfb9ea:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
             deleteIntent=null
             number=0
             groupAlertBehavior=0
-            when=1798195851993/1798195851993
+            when=1798197571223/1798197571223
             tickerText=null
             vis=0
             contentView=null
@@ -29,14 +29,14 @@ Current Notification Manager state:
                 android.reduced.images=Boolean (true)
                 android.template=String (android.app.Notification$BigTextStyle)
                 android.text=String (حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى، قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ، عَنْ عِكْرِمَةَ بْنِ خَالِدٍ)
-                android.appInfo=ApplicationInfo (ApplicationInfo{d65eba6 com.instinct.quran2})
+                android.appInfo=ApplicationInfo (ApplicationInfo{76e9aaa com.instinct.quran2})
                 android.bigText=String (حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى، قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ، عَنْ عِكْرِمَةَ بْنِ خَالِدٍ، عَنِ ابْنِ عُمَرَ ـ رضى الله عنهما ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏
 "‏ بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ ‏"‏‏.‏)
                 android.title.big=String (صحيح البخاري — حديث 8)
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=417795, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=500264, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=82470, currentAirtimeExpandedStartElapsedMs=500265, requestedImportance=3, naturalImportance=3, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=469873, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=552507, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=82636, currentAirtimeExpandedStartElapsedMs=552509, requestedImportance=3, naturalImportance=3, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -51,11 +51,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0000:gsmry=1:nsk:rnk=0x0000
-      mRankingTimeMs=1798195851993
-      mCreationTimeMs=1798195852015
-      mVisibleSinceMs=1798195934702
-      mUpdateTimeMs=1798195852015
-      mInterruptionTimeMs=1798195934702
+      mRankingTimeMs=1798197571223
+      mCreationTimeMs=1798197571291
+      mVisibleSinceMs=1798197654154
+      mUpdateTimeMs=1798197571291
+      mInterruptionTimeMs=1798197654154
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}, Step{amplitude=0.0, frequencyHz=0.0, duration=250}, Step{amplitude=-1.0, frequencyHz=0.0, duration=350}], repeat=-1}
@@ -70,7 +70,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x0a9619e7: pkg=com.android.providers.downloads user=UserHandle{0} id=2147483647 tag=ranker_group importance=3 key=0|com.android.providers.downloads|2147483647|ranker_group|10095|ranker_group: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PRIVATE))
+    NotificationRecord(0x06b3d69b: pkg=com.android.providers.downloads user=UserHandle{0} id=2147483647 tag=ranker_group importance=3 key=0|com.android.providers.downloads|2147483647|ranker_group|10095|ranker_group: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PRIVATE))
       uid=10095 userId=0
       opPkg=com.android.providers.downloads
       icon=Icon(typ=RESOURCE pkg=com.android.providers.downloads id=0x01080082)
@@ -86,7 +86,7 @@ Current Notification Manager state:
             deleteIntent=null
             number=0
             groupAlertBehavior=2
-            when=1798195535620/1798195535620
+            when=1798197242019/1798197242019
             tickerText=null
             vis=0
             contentView=null
@@ -96,11 +96,11 @@ Current Notification Manager state:
             timeout=PT0S
             extras={
                 android.reduced.images=Boolean (true)
-                android.appInfo=ApplicationInfo (ApplicationInfo{d779994 com.android.providers.downloads})
+                android.appInfo=ApplicationInfo (ApplicationInfo{cd7ca38 com.android.providers.downloads})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=101384, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=500264, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=140582, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=552507, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -115,11 +115,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0001:gsmry=0:nsk:rnk=0x0001
-      mRankingTimeMs=1798195535620
-      mCreationTimeMs=1798195535620
-      mVisibleSinceMs=1798195934702
-      mUpdateTimeMs=1798195535620
-      mInterruptionTimeMs=1798195535620
+      mRankingTimeMs=1798197242019
+      mCreationTimeMs=1798197242019
+      mVisibleSinceMs=1798197654155
+      mUpdateTimeMs=1798197242019
+      mInterruptionTimeMs=1798197242019
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -134,7 +134,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x092fac3d: pkg=com.android.providers.downloads user=UserHandle{0} id=0 tag=3:12 importance=3 key=0|com.android.providers.downloads|0|3:12|10095: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 vis=PRIVATE))
+    NotificationRecord(0x06ce5a11: pkg=com.android.providers.downloads user=UserHandle{0} id=0 tag=3:12 importance=3 key=0|com.android.providers.downloads|0|3:12|10095: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 vis=PRIVATE))
       uid=10095 userId=0
       opPkg=com.android.providers.downloads
       icon=Icon(typ=RESOURCE pkg=com.android.providers.downloads id=0x01080082)
@@ -146,11 +146,11 @@ Current Notification Manager state:
       groupKey=0|com.android.providers.downloads|g:ranker_group
       notification=
             fullscreenIntent=null
-            contentIntent=PendingIntent{3f51c32: PendingIntentRecord{99ab19b com.android.providers.downloads broadcastIntent (allowlist: c9c4b1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
-            deleteIntent=PendingIntent{ea06d83: PendingIntentRecord{1dd0938 com.android.providers.downloads broadcastIntent (allowlist: c9c4b1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{f73b776: PendingIntentRecord{562279e com.android.providers.downloads broadcastIntent (allowlist: 4dfb9ea:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=PendingIntent{16f4177: PendingIntentRecord{511327f com.android.providers.downloads broadcastIntent (allowlist: 4dfb9ea:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
             number=0
             groupAlertBehavior=0
-            when=1798195535408/1798195535408
+            when=1798197241723/1798197241723
             tickerText=null
             vis=0
             contentView=null
@@ -162,11 +162,11 @@ Current Notification Manager state:
                 android.title=String (الفاتحة)
                 android.reduced.images=Boolean (true)
                 android.text=String (Download complete.)
-                android.appInfo=ApplicationInfo (ApplicationInfo{1febb00 com.android.providers.downloads})
+                android.appInfo=ApplicationInfo (ApplicationInfo{b5b51e4 com.android.providers.downloads})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=101173, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=499299, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=140336, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=551278, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -181,11 +181,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0002
-      mRankingTimeMs=1798195535408
-      mCreationTimeMs=1798195535539
-      mVisibleSinceMs=1798195933737
-      mUpdateTimeMs=1798195535539
-      mInterruptionTimeMs=1798195535539
+      mRankingTimeMs=1798197241723
+      mCreationTimeMs=1798197241942
+      mVisibleSinceMs=1798197652925
+      mUpdateTimeMs=1798197241942
+      mInterruptionTimeMs=1798197241942
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -200,7 +200,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x086fcf39: pkg=com.android.providers.downloads user=UserHandle{0} id=0 tag=3:1 importance=3 key=0|com.android.providers.downloads|0|3:1|10095: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 vis=PRIVATE))
+    NotificationRecord(0x032d864d: pkg=com.android.providers.downloads user=UserHandle{0} id=0 tag=3:1 importance=3 key=0|com.android.providers.downloads|0|3:1|10095: Notification(channel=complete shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 vis=PRIVATE))
       uid=10095 userId=0
       opPkg=com.android.providers.downloads
       icon=Icon(typ=RESOURCE pkg=com.android.providers.downloads id=0x01080082)
@@ -212,11 +212,11 @@ Current Notification Manager state:
       groupKey=0|com.android.providers.downloads|g:ranker_group
       notification=
             fullscreenIntent=null
-            contentIntent=PendingIntent{7d4c97e: PendingIntentRecord{31aba35 com.android.providers.downloads broadcastIntent (allowlist: c9c4b1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
-            deleteIntent=PendingIntent{725edf: PendingIntentRecord{11b9eca com.android.providers.downloads broadcastIntent (allowlist: c9c4b1:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{5dbd502: PendingIntentRecord{b230c63 com.android.providers.downloads broadcastIntent (allowlist: 4dfb9ea:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=PendingIntent{b0c7e13: PendingIntentRecord{344a060 com.android.providers.downloads broadcastIntent (allowlist: 4dfb9ea:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
             number=0
             groupAlertBehavior=0
-            when=1798195512797/1798195512797
+            when=1798197199464/1798197199464
             tickerText=null
             vis=0
             contentView=null
@@ -228,11 +228,11 @@ Current Notification Manager state:
                 android.title=String (البقرة)
                 android.reduced.images=Boolean (true)
                 android.text=String (Download complete.)
-                android.appInfo=ApplicationInfo (ApplicationInfo{914872c com.android.providers.downloads})
+                android.appInfo=ApplicationInfo (ApplicationInfo{86da850 com.android.providers.downloads})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=78610, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=500262, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=98281, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=552507, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=3, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -247,11 +247,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0001:gsmry=1:nsk:rnk=0x0003
-      mRankingTimeMs=1798195512797
-      mCreationTimeMs=1798195512808
-      mVisibleSinceMs=1798195934700
-      mUpdateTimeMs=1798195535488
-      mInterruptionTimeMs=1798195535488
+      mRankingTimeMs=1798197199464
+      mCreationTimeMs=1798197199471
+      mVisibleSinceMs=1798197654154
+      mUpdateTimeMs=1798197241906
+      mInterruptionTimeMs=1798197241906
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -266,7 +266,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x06f525f5: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=2 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PUBLIC))
+    NotificationRecord(0x0dd93a49: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=2 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PUBLIC))
       uid=1000 userId=-1
       opPkg=android
       icon=Icon(typ=RESOURCE pkg=android id=0x0108054d)
@@ -282,7 +282,7 @@ Current Notification Manager state:
             deleteIntent=null
             number=0
             groupAlertBehavior=2
-            when=1798195462741/1798195462741
+            when=1798197140648/1798197140648
             tickerText=null
             vis=1
             contentView=null
@@ -292,11 +292,11 @@ Current Notification Manager state:
             timeout=PT0S
             extras={
                 android.reduced.images=Boolean (true)
-                android.appInfo=ApplicationInfo (ApplicationInfo{86fff8a android})
+                android.appInfo=ApplicationInfo (ApplicationInfo{2b63f4e android})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=28324, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=500264, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=39002, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=552508, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -311,11 +311,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0004:gsmry=0:nsk:rnk=0x0005
-      mRankingTimeMs=1798195462741
-      mCreationTimeMs=1798195462741
-      mVisibleSinceMs=1798195934702
-      mUpdateTimeMs=1798195462741
-      mInterruptionTimeMs=1798195462741
+      mRankingTimeMs=1798197140648
+      mCreationTimeMs=1798197140648
+      mVisibleSinceMs=1798197654155
+      mUpdateTimeMs=1798197140648
+      mInterruptionTimeMs=1798197140648
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -330,7 +330,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x064809fb: pkg=android user=UserHandle{-1} id=19 tag=null importance=2 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|CAN_COLORIZE color=0x00000000 vis=PRIVATE))
+    NotificationRecord(0x0336e86f: pkg=android user=UserHandle{-1} id=19 tag=null importance=2 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|CAN_COLORIZE color=0x00000000 vis=PRIVATE))
       uid=1000 userId=-1
       opPkg=android
       icon=Icon(typ=RESOURCE pkg=android id=0x0108058f)
@@ -342,11 +342,11 @@ Current Notification Manager state:
       groupKey=-1|android|g:ranker_group
       notification=
             fullscreenIntent=null
-            contentIntent=PendingIntent{2d8ea18: PendingIntentRecord{1d935c5 android startActivity}}
+            contentIntent=PendingIntent{e0cf97c: PendingIntentRecord{a979ee2 android startActivity}}
             deleteIntent=null
             number=0
             groupAlertBehavior=0
-            when=1798195465196/1798195465196
+            when=1798197143490/1798197143490
             tickerText=null
             vis=0
             contentView=null
@@ -358,11 +358,11 @@ Current Notification Manager state:
                 android.title=String (AT Translated Set 2 keyboard configured)
                 android.reduced.images=Boolean (true)
                 android.text=String (Keyboard layout set to English (US). Tap to change.)
-                android.appInfo=ApplicationInfo (ApplicationInfo{43f2c71 android})
+                android.appInfo=ApplicationInfo (ApplicationInfo{1723205 android})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=27040, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=499301, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=37469, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=551278, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -377,11 +377,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0004:gsmry=1:nsk:rnk=0x0004
-      mRankingTimeMs=1798195465196
-      mCreationTimeMs=1798195460124
-      mVisibleSinceMs=1798195933739
-      mUpdateTimeMs=1798195465209
-      mInterruptionTimeMs=1798195933739
+      mRankingTimeMs=1798197143490
+      mCreationTimeMs=1798197137169
+      mVisibleSinceMs=1798197652926
+      mUpdateTimeMs=1798197143490
+      mInterruptionTimeMs=1798197652926
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -396,7 +396,7 @@ Current Notification Manager state:
       mAdjustments=[]
       shortcut=null found valid? false
       mUserVisOverride=-1000
-    NotificationRecord(0x0ed68a56: pkg=android user=UserHandle{-1} id=55 tag=null importance=2 key=-1|android|55|null|1000: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=ONGOING_EVENT|CAN_COLORIZE color=0x00000000 vis=PUBLIC))
+    NotificationRecord(0x0dbb025a: pkg=android user=UserHandle{-1} id=55 tag=null importance=2 key=-1|android|55|null|1000: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=ONGOING_EVENT|CAN_COLORIZE color=0x00000000 vis=PUBLIC))
       uid=1000 userId=-1
       opPkg=android
       icon=Icon(typ=RESOURCE pkg=android id=0x0108093d)
@@ -424,11 +424,11 @@ Current Notification Manager state:
                 android.title=String (Serial console enabled)
                 android.reduced.images=Boolean (true)
                 android.text=String (Performance is impacted. To disable, check bootloader.)
-                android.appInfo=ApplicationInfo (ApplicationInfo{86fff8a android})
+                android.appInfo=ApplicationInfo (ApplicationInfo{2b63f4e android})
             }
       publicNotification=
             None
-      stats=SingleNotificationStats{posttimeElapsedMs=28212, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=500264, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
+      stats=SingleNotificationStats{posttimeElapsedMs=38991, posttimeToFirstClickMs=-1, posttimeToDismissMs=-1, airtimeCount=1, airtimeMs=0, currentAirtimeStartElapsedMs=552507, airtimeExpandedMs=0, posttimeToFirstVisibleExpansionMs=-1, currentAirtimeExpandedStartElapsedMs=-1, requestedImportance=3, naturalImportance=2, isNoisy=true}
       mContactAffinity=0.0
       mRecentlyIntrusive=false
       mPackagePriority=0
@@ -443,11 +443,11 @@ Current Notification Manager state:
       mIntercept=false
       mHidden==false
       mGlobalSortKey=crtcl=0x0002:intrsv=1:grnk=0x0004:gsmry=1:nsk:rnk=0x0006
-      mRankingTimeMs=1798195462632
-      mCreationTimeMs=1798195462632
-      mVisibleSinceMs=1798195934702
-      mUpdateTimeMs=1798195462632
-      mInterruptionTimeMs=1798195934702
+      mRankingTimeMs=1798197140636
+      mCreationTimeMs=1798197140636
+      mVisibleSinceMs=1798197654155
+      mUpdateTimeMs=1798197140636
+      mInterruptionTimeMs=1798197654155
       mSuppressedVisualEffects= 0
       mSound= content://settings/system/notification_sound
       mVibration= null
@@ -497,69 +497,69 @@ Current Notification Manager state:
     per-package config version: 4
 PackagePreferences:
       AppSettings: com.android.ons (1001) fixedImportance=true
-      AppSettings: com.google.android.safetycenter.resources (10205)
-      AppSettings: com.google.android.providers.media.module (10191) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.google.android.safetycenter.resources (10190)
+      AppSettings: com.google.android.providers.media.module (10194) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='PhotoPickerSyncChannel', mName=Media picker, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='native_transcode_alert_channel', mName=Native Transcode Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='native_transcode_progress_channel', mName=Native Transcode Progress, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.display.cutout.emulation.corner (10001)
-      AppSettings: com.android.emergency (10182)
-      AppSettings: com.android.managedprovisioning.auto_generated_rro_product__ (10021)
+      AppSettings: com.android.internal.display.cutout.emulation.corner (10013)
+      AppSettings: com.android.emergency (10183)
+      AppSettings: com.android.managedprovisioning.auto_generated_rro_product__ (10024)
       AppSettings: com.android.settings.auto_generated_rro_product__ (10059)
       AppSettings: com.android.localtransport (1000) fixedImportance=true
       AppSettings: com.android.pacprocessor (10110)
-      AppSettings: com.android.wallpaper (10179) importance=NONE userSet=false
-      AppSettings: com.android.systemui.emulation.pixel_3 (10024)
-      AppSettings: com.google.android.printservice.recommendation (10120)
-      AppSettings: com.google.android.server.deviceconfig.resources (10208)
-      AppSettings: com.android.credentialmanager (10105)
-      AppSettings: com.google.android.wifi.dialog (10204)
-      AppSettings: com.google.mainline.adservices (10156)
+      AppSettings: com.android.wallpaper (10175) importance=NONE userSet=false
+      AppSettings: com.android.systemui.emulation.pixel_3 (10027)
+      AppSettings: com.google.android.printservice.recommendation (10123)
+      AppSettings: com.google.android.server.deviceconfig.resources (10196)
+      AppSettings: com.android.credentialmanager (10104)
+      AppSettings: com.google.android.wifi.dialog (10205)
+      AppSettings: com.google.mainline.adservices (10155)
       AppSettings: com.android.htmlviewer (10115)
-      AppSettings: com.android.microdroid.empty_payload (10187)
-      AppSettings: com.google.android.apps.docs (10158) importance=NONE userSet=false
-      AppSettings: com.android.systemui.auto_generated_rro_product__ (10042)
+      AppSettings: com.android.microdroid.empty_payload (10200)
+      AppSettings: com.google.android.apps.docs (10160) importance=NONE userSet=false
+      AppSettings: com.android.systemui.auto_generated_rro_product__ (10040)
       AppSettings: com.google.android.configupdater (10136) importance=NONE userSet=false
       AppSettings: com.android.systemui.emulation.pixel_8 (10054)
       AppSettings: com.google.android.onetimeinitializer (10128)
       AppSettings: com.android.internal.emulation.pixel_7 (10015)
-      AppSettings: com.android.internal.emulation.pixel_3a_xl (10020)
-      AppSettings: com.android.storagemanager (10174) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.google.android.apps.wallpaper (10176)
-      AppSettings: com.google.android.appsearch.apk (10207)
-      AppSettings: com.android.systemui.plugin.globalactions.wallet (10175)
-      AppSettings: com.android.carrierconfig.auto_generated_rro_product__ (10018)
+      AppSettings: com.android.internal.emulation.pixel_3a_xl (10021)
+      AppSettings: com.android.storagemanager (10176) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.google.android.apps.wallpaper (10177)
+      AppSettings: com.google.android.appsearch.apk (10188)
+      AppSettings: com.android.systemui.plugin.globalactions.wallet (10174)
+      AppSettings: com.android.carrierconfig.auto_generated_rro_product__ (10005)
       AppSettings: com.android.dynsystem (1000) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='com.android.dynsystem', mName=Dynamic System Updates, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.google.android.dialer (10129) importance=DEFAULT userSet=false defaultAppLocked=true
-      AppSettings: com.android.internal.display.cutout.emulation.double (10079)
-      AppSettings: com.android.internal.emulation.pixel_8_pro (10047)
+      AppSettings: com.google.android.dialer (10130) importance=DEFAULT userSet=false defaultAppLocked=true
+      AppSettings: com.android.internal.display.cutout.emulation.double (10082)
+      AppSettings: com.android.internal.emulation.pixel_8_pro (10048)
       AppSettings: com.android.providers.partnerbookmarks (10114)
       AppSettings: com.google.android.apps.customization.pixel (10149)
-      AppSettings: com.android.systemui.emulation.pixel_6a (10078)
+      AppSettings: com.android.systemui.emulation.pixel_6a (10075)
       AppSettings: com.android.internal.display.cutout.emulation.emu01 (10067)
-      AppSettings: com.android.internal.systemui.navbar.transparent (10068)
-      AppSettings: com.google.android.captiveportallogin (10119) importance=DEFAULT userSet=false
-      AppSettings: com.google.android.overlay.largescreensettingsprovider (10066)
+      AppSettings: com.android.internal.systemui.navbar.transparent (10072)
+      AppSettings: com.google.android.captiveportallogin (10120) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.overlay.largescreensettingsprovider (10063)
       AppSettings: com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__ (10041)
-      AppSettings: com.android.certinstaller (10125)
+      AppSettings: com.android.certinstaller (10122)
       AppSettings: com.google.android.partnersetup (10131)
       AppSettings: com.android.providers.contacts (10091)
       AppSettings: com.android.proxyhandler (10092)
-      AppSettings: com.android.providers.contacts.auto_generated_rro_product__ (10008)
+      AppSettings: com.android.providers.contacts.auto_generated_rro_product__ (10007)
       AppSettings: com.android.wallpaper.livepicker (10097)
-      AppSettings: com.google.android.apps.messaging (10135) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.apps.messaging (10134) importance=DEFAULT userSet=false
         NotificationChannel{mId='bugle_misc_channel', mName=Other notifications, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=true, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='bugle_default_channel', mName=Incoming messages, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=true, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='_bugle_default_settings_group', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='bugle_broadcast_receiver_channel', mName=Background tasks, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=true, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannelGroup{mId='bugle_web_group', mName=Messages for web, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
         NotificationChannelGroup{mId='_bugle_default_settings_group', mName=Default settings, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
         NotificationChannelGroup{mId='bugle_conversations_group', mName=Conversations, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
-      AppSettings: com.google.android.googlequicksearchbox (10144) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.googlequicksearchbox (10143) importance=DEFAULT userSet=false
         NotificationChannel{mId='com.google.android.apps.gsa.plugins.podcastplayer.channel', mName=Audio Playback, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.theme.font.notoserifsource (10045)
-      AppSettings: com.android.internal.emulation.pixel_4a (10039)
-      AppSettings: com.google.android.apps.youtube.music (10153) importance=NONE userSet=false
+      AppSettings: com.android.theme.font.notoserifsource (10044)
+      AppSettings: com.android.internal.emulation.pixel_4a (10042)
+      AppSettings: com.google.android.apps.youtube.music (10154) importance=NONE userSet=false
         NotificationChannel{mId='generic_notifications', mName=General notifications, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='5', mName=New music, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='7', mName=Playback, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -567,23 +567,23 @@ PackagePreferences:
         NotificationChannel{mId='9', mName=Playlist updates, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='ExternalDeviceNotifications', mName=Connection confirmation, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
       AppSettings: com.android.bluetoothmidiservice (10116)
-      AppSettings: com.google.android.gsf (10143)
-      AppSettings: com.android.providers.telephony.auto_generated_characteristics_rro (10017)
+      AppSettings: com.google.android.gsf (10144)
+      AppSettings: com.android.providers.telephony.auto_generated_characteristics_rro (10023)
       AppSettings: com.android.providers.telephony (1001) fixedImportance=true
-      AppSettings: com.android.systemui.emulation.pixel_7_pro (10064)
+      AppSettings: com.android.systemui.emulation.pixel_7_pro (10060)
       AppSettings: com.google.android.modulemetadata (10145)
-      AppSettings: android.auto_generated_rro_vendor__ (10087)
-      AppSettings: com.google.android.packageinstaller (10100) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.internal.emulation.pixel_fold (10023)
-      AppSettings: com.android.systemui.emulation.pixel_4 (10031)
+      AppSettings: android.auto_generated_rro_vendor__ (10089)
+      AppSettings: com.google.android.packageinstaller (10101) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.internal.emulation.pixel_fold (10018)
+      AppSettings: com.android.systemui.emulation.pixel_4 (10039)
       AppSettings: com.android.bluetooth (1002) fixedImportance=true
       AppSettings: com.android.wallpapercropper (10173)
-      AppSettings: com.android.systemui.emulation.pixel_4_xl (10083)
+      AppSettings: com.android.systemui.emulation.pixel_4_xl (10065)
       AppSettings: com.android.internal.emulation.pixel_3 (10014)
       AppSettings: com.android.internal.systemui.navbar.gestural (10012)
-      AppSettings: com.android.compos.payload (10184)
+      AppSettings: com.android.compos.payload (10197)
       AppSettings: com.android.cellbroadcastreceiver (10109)
-      AppSettings: com.android.systemui.emulation.pixel_9 (10034)
+      AppSettings: com.android.systemui.emulation.pixel_9 (10035)
       AppSettings: com.android.calllogbackup (10091)
       AppSettings: android (1000) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='ABUSIVE_BACKGROUND_APPS', mName=Background Activity, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -613,32 +613,32 @@ PackagePreferences:
         NotificationChannel{mId='DEVELOPER_IMPORTANT', mName=Important developer messages, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='ALERTS', mName=Alerts, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannelGroup{mId='safety_center_channels', mName=Security & privacy, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
-      AppSettings: com.android.systemui.emulation.pixel_9_pro_xl (10027)
+      AppSettings: com.android.systemui.emulation.pixel_9_pro_xl (10028)
       AppSettings: com.google.android.overlay.googleconfig (10076)
-      AppSettings: com.android.internal.emulation.pixel_8 (10030)
-      AppSettings: com.google.android.inputmethod.latin (10155)
+      AppSettings: com.android.internal.emulation.pixel_8 (10032)
+      AppSettings: com.google.android.inputmethod.latin (10152)
         NotificationChannel{mId='com.google.android.apps.inputmethod.libs.dataservice.superpacks', mName=Downloads, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=true, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='com.google.android.inputmethod.latin', mName=Downloads, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.ranchu.commonoverlay (10051)
-      AppSettings: com.android.internal.systemui.navbar.threebutton (10061)
-      AppSettings: com.android.systemui.emulation.pixel_3_xl (10044)
-      AppSettings: com.google.android.marvin.talkback (10167) importance=NONE userSet=false
+      AppSettings: com.android.internal.ranchu.commonoverlay (10055)
+      AppSettings: com.android.internal.systemui.navbar.threebutton (10070)
+      AppSettings: com.android.systemui.emulation.pixel_3_xl (10046)
+      AppSettings: com.google.android.marvin.talkback (10166) importance=NONE userSet=false
       AppSettings: com.google.android.networkstack (1073) fixedImportance=true
         NotificationChannel{mId='connected_note', mName=Network venue information, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='connected_note_loud', mName=Captive portal authentication, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.intentresolver (10108)
+      AppSettings: com.android.intentresolver (10106)
       AppSettings: com.android.providers.userdictionary (10091)
       AppSettings: com.google.android.settings.intelligence (10140) importance=DEFAULT userSet=false
-      AppSettings: com.android.phone.auto_generated_rro_vendor__ (10090)
-      AppSettings: com.android.systemui.emulation.pixel_4a (10043)
-      AppSettings: com.google.android.sdksandbox (10195)
+      AppSettings: com.android.phone.auto_generated_rro_vendor__ (10088)
+      AppSettings: com.android.systemui.emulation.pixel_4a (10052)
+      AppSettings: com.google.android.sdksandbox (10185)
       AppSettings: com.android.mms.service (1001) fixedImportance=true
       AppSettings: com.google.android.cellbroadcastservice (1073) fixedImportance=true
       AppSettings: com.google.android.cellbroadcastreceiver (10198) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: android.auto_generated_characteristics_rro (10050)
-      AppSettings: com.android.devicediagnostics.auto_generated_rro_product__ (10063)
+      AppSettings: android.auto_generated_characteristics_rro (10061)
+      AppSettings: com.android.devicediagnostics.auto_generated_rro_product__ (10062)
       AppSettings: com.android.systemui.emulation.pixel_9_pro (10022)
-      AppSettings: com.google.android.adservices.api (10194) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.adservices.api (10184) importance=DEFAULT userSet=false
       AppSettings: com.android.server.telecom (1000) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='TelecomMissedCalls', mName=Missed calls, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=, mLights=true, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='TelecomDisconnectedCalls', mName=Disconnected calls, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=, mLights=true, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -648,24 +648,24 @@ PackagePreferences:
         NotificationChannel{mId='TelecomIncomingCalls', mName=Incoming calls, mDescription=, mImportance=5, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=, mLights=true, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=5, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='TelecomBackgroundAudioProcessing', mName=Background calls, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=false, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
       AppSettings: com.android.shell (2000) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.wallpaperbackup (10122)
-      AppSettings: com.google.android.hotspot2.osulogin (10203)
-      AppSettings: com.google.android.rkpdapp (10185)
+      AppSettings: com.android.wallpaperbackup (10124)
+      AppSettings: com.google.android.hotspot2.osulogin (10206)
+      AppSettings: com.google.android.rkpdapp (10199)
       AppSettings: com.android.emulator.multidisplay (1000) fixedImportance=true
       AppSettings: com.android.internal.emulation.pixel_7a (10073)
-      AppSettings: com.android.providers.calendar (10101)
+      AppSettings: com.android.providers.calendar (10100)
       AppSettings: com.android.emulator.radio.config (10170)
-      AppSettings: com.google.android.ext.services (10193)
-      AppSettings: com.android.companiondevicemanager (10117)
-      AppSettings: com.android.simappdialog (10121)
-      AppSettings: com.google.android.healthconnect.controller (10196)
-      AppSettings: com.android.vpndialogs (10094)
-      AppSettings: com.google.android.apps.restore (10139) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.ext.services (10202)
+      AppSettings: com.android.companiondevicemanager (10119)
+      AppSettings: com.android.simappdialog (10118)
+      AppSettings: com.google.android.healthconnect.controller (10186)
+      AppSettings: com.android.vpndialogs (10093)
+      AppSettings: com.google.android.apps.restore (10137) importance=DEFAULT userSet=false
       AppSettings: com.google.mainline.telemetry (10147)
-      AppSettings: com.google.android.marvin.talkbackoverlay (10085) importance=NONE userSet=false
-      AppSettings: com.android.systemui.emulation.pixel_5 (10070)
+      AppSettings: com.google.android.marvin.talkbackoverlay (10086) importance=NONE userSet=false
+      AppSettings: com.android.systemui.emulation.pixel_5 (10079)
       AppSettings: com.google.android.markup (10150)
-      AppSettings: com.google.android.gms (10143) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.gms (10144) importance=DEFAULT userSet=false
         NotificationChannel{mId='nearby_sharing_alert', mName=Alerts, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='NEARBY_SHARING_CHANNEL_GROUP_ID', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='eew_notification_v2', mName=Earthquake Early Warning Notification, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://com.google.android.gms/raw/be_aware_alert_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='Personal_Safety_Id', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='eew_update', mName=Earthquake Early Warning Updates, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='Personal_Safety_Id', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -701,97 +701,97 @@ PackagePreferences:
         NotificationChannelGroup{mId='NEARBY_SHARING_CHANNEL_GROUP_ID', mName=Quick Share, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
         NotificationChannelGroup{mId='dck', mName=System, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
         NotificationChannelGroup{mId='Personal_Safety_Id', mName=Personal Safety, mDescription=, mBlocked=false, mChannels=[], mUserLockedFields=0}
-      AppSettings: com.google.android.health.connect.backuprestore (10197)
-      AppSettings: com.android.systemui.accessibility.accessibilitymenu (10183)
-      AppSettings: com.android.internal.emulation.pixel_4 (10055)
+      AppSettings: com.google.android.health.connect.backuprestore (10187)
+      AppSettings: com.android.systemui.accessibility.accessibilitymenu (10182)
+      AppSettings: com.android.internal.emulation.pixel_4 (10058)
       AppSettings: com.android.DeviceAsWebcam (1000) fixedImportance=true
-      AppSettings: com.android.internal.display.cutout.emulation.tall (10005)
+      AppSettings: com.android.internal.display.cutout.emulation.tall (10003)
       AppSettings: com.google.android.bluetooth (1002) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='opp_notification_channel', mName=Bluetooth Share, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
       AppSettings: com.android.camera2 (10157) importance=NONE userSet=false
       AppSettings: com.android.internal.emulation.pixel_9 (10056)
-      AppSettings: com.android.providers.telephony.auto_generated_rro_product__ (10033)
+      AppSettings: com.android.providers.telephony.auto_generated_rro_product__ (10034)
       AppSettings: com.google.android.networkstack.tethering (1073) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='TETHERING_STATUS', mName=Hotspot & tethering status, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.google.android.uwb.resources (10192)
+      AppSettings: com.google.android.uwb.resources (10189)
       AppSettings: com.google.android.webview (10151) importance=NONE userSet=false
-      AppSettings: com.android.musicfx (10093)
-      AppSettings: com.google.android.odad (10133) importance=DEFAULT userSet=false
+      AppSettings: com.android.musicfx (10094)
+      AppSettings: com.google.android.odad (10132) importance=DEFAULT userSet=false
       AppSettings: com.google.android.feedback (10172)
-      AppSettings: com.google.android.contacts (10159) importance=NONE userSet=false
-      AppSettings: com.google.android.apps.nexuslauncher (10177) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.contacts (10164) importance=NONE userSet=false
+      AppSettings: com.google.android.apps.nexuslauncher (10178) importance=DEFAULT userSet=false
       AppSettings: com.android.internal.emulation.pixel_7_pro (10071)
       AppSettings: com.android.simappdialog.auto_generated_rro_product__ (10010)
-      AppSettings: com.android.systemui.emulation.pixel_7a (10081)
-      AppSettings: com.android.role.notes.enabled (10004)
-      AppSettings: com.android.externalstorage (10104)
+      AppSettings: com.android.systemui.emulation.pixel_7a (10084)
+      AppSettings: com.android.role.notes.enabled (10002)
+      AppSettings: com.android.externalstorage (10105)
       AppSettings: com.google.android.documentsui (10096) importance=DEFAULT userSet=false
       AppSettings: com.android.imsserviceentitlement (10138)
-      AppSettings: com.android.cts.priv.ctsshim (10200) importance=NONE userSet=false
+      AppSettings: com.android.cts.priv.ctsshim (10192) importance=NONE userSet=false
       AppSettings: com.android.providers.blockednumber (10091)
       AppSettings: com.android.soundpicker (10095) fixedImportance=true
-      AppSettings: com.google.android.permissioncontroller (10206) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.carrierconfig.auto_generated_rro_vendor__ (10088)
-      AppSettings: com.google.android.ondevicepersonalization.services (10189)
+      AppSettings: com.google.android.permissioncontroller (10191) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.carrierconfig.auto_generated_rro_vendor__ (10087)
+      AppSettings: com.google.android.ondevicepersonalization.services (10207)
       AppSettings: com.google.android.apps.wellbeing (10142) importance=DEFAULT userSet=false
         NotificationChannel{mId='app_limit_updates', mName=Updates, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.systemui.emulation.pixel_6_pro (10035)
-      AppSettings: com.google.android.tag (10099)
+      AppSettings: com.android.systemui.emulation.pixel_6_pro (10036)
+      AppSettings: com.google.android.tag (10098)
       AppSettings: com.android.keychain (1000) fixedImportance=true
       AppSettings: com.android.inputdevices (1000) fixedImportance=true
-      AppSettings: com.google.android.as (10137) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.as (10135) importance=DEFAULT userSet=false
         NotificationChannel{mId='com.google.intelligence.sense.ambientmusic.MusicNotificationChannel', mName=Recognized Music Notifications, mDescription=, mImportance=1, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=1, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
       AppSettings: com.android.se (1068)
-      AppSettings: com.android.bips.auto_generated_rro_product__ (10052)
-      AppSettings: com.android.storagemanager.auto_generated_rro_product__ (10032)
-      AppSettings: com.android.systemui.emulation.pixel_6 (10048)
-      AppSettings: com.android.internal.emulation.pixel_5 (10058)
-      AppSettings: com.google.android.overlay.permissioncontroller (10060)
-      AppSettings: com.google.android.apps.safetyhub (10130) importance=DEFAULT userSet=false defaultAppLocked=true
+      AppSettings: com.android.bips.auto_generated_rro_product__ (10045)
+      AppSettings: com.android.storagemanager.auto_generated_rro_product__ (10020)
+      AppSettings: com.android.systemui.emulation.pixel_6 (10038)
+      AppSettings: com.android.internal.emulation.pixel_5 (10064)
+      AppSettings: com.google.android.overlay.permissioncontroller (10057)
+      AppSettings: com.google.android.apps.safetyhub (10129) importance=DEFAULT userSet=false defaultAppLocked=true
       AppSettings: com.android.mtp (10095) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='device_notification_channel', mName=Uncategorized, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.display.cutout.emulation.hole (10049)
-      AppSettings: com.android.internal.emulation.pixel_9_pro (10013)
-      AppSettings: com.android.systemui.emulation.pixel_fold (10019)
+      AppSettings: com.android.internal.display.cutout.emulation.hole (10051)
+      AppSettings: com.android.internal.emulation.pixel_9_pro (10011)
+      AppSettings: com.android.systemui.emulation.pixel_fold (10025)
       AppSettings: com.android.phone.auto_generated_characteristics_rro (10016)
-      AppSettings: com.android.traceur.auto_generated_rro_product__ (10028)
-      AppSettings: com.google.android.apps.wallpaper.nexus (10163) importance=NONE userSet=false
-      AppSettings: com.google.android.overlay.pixelconfigcommon (10003)
+      AppSettings: com.android.traceur.auto_generated_rro_product__ (10047)
+      AppSettings: com.google.android.apps.wallpaper.nexus (10159) importance=NONE userSet=false
+      AppSettings: com.google.android.overlay.pixelconfigcommon (10001)
       AppSettings: com.android.chrome (10146) importance=NONE userSet=false
       AppSettings: com.android.providers.contactkeys (10091)
       AppSettings: com.android.bips (10102) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.printspooler (10127) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.printspooler (10125) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='PRINT_PROGRESS', mName=Running print jobs, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='PRINT_FAILURES', mName=Failed print jobs, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.emulation.pixel_9_pro_xl (10029)
-      AppSettings: com.google.android.wifi.resources (10202)
-      AppSettings: com.android.sharedstoragebackup (10106)
-      AppSettings: com.android.systemui.emulation.pixel_3a_xl (10082)
-      AppSettings: com.google.android.connectivity.resources.goldfish.overlay (10086)
-      AppSettings: com.android.carrierdefaultapp (10112) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.traceur (10126) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.internal.emulation.pixel_9_pro_xl (10017)
+      AppSettings: com.google.android.wifi.resources (10204)
+      AppSettings: com.android.sharedstoragebackup (10108)
+      AppSettings: com.android.systemui.emulation.pixel_3a_xl (10080)
+      AppSettings: com.google.android.connectivity.resources.goldfish.overlay (10085)
+      AppSettings: com.android.carrierdefaultapp (10111) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.traceur (10127) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='trace-is-being-recorded', mName=Trace is being recorded, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='system-tracing', mName=Saving trace, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.google.android.federatedcompute (10190)
+      AppSettings: com.google.android.federatedcompute (10208)
       AppSettings: com.google.android.deskclock (10148) importance=DEFAULT userSet=false
       AppSettings: com.android.providers.settings (1000) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.systemui.auto_generated_rro_vendor__ (10089)
-      AppSettings: com.google.android.calendar (10160) importance=DEFAULT userSet=false
-      AppSettings: com.android.internal.emulation.pixel_3a (10007)
-      AppSettings: com.google.android.networkstack.tethering.emulator (10040)
-      AppSettings: com.android.internal.emulation.pixel_4_xl (10036)
-      AppSettings: com.google.android.devicelockcontroller (10199) importance=NONE userSet=false
+      AppSettings: com.android.systemui.auto_generated_rro_vendor__ (10090)
+      AppSettings: com.google.android.calendar (10163) importance=DEFAULT userSet=false
+      AppSettings: com.android.internal.emulation.pixel_3a (10008)
+      AppSettings: com.google.android.networkstack.tethering.emulator (10030)
+      AppSettings: com.android.internal.emulation.pixel_4_xl (10043)
+      AppSettings: com.google.android.devicelockcontroller (10203) importance=NONE userSet=false
       AppSettings: com.android.systemui.emulation.pixel_8_pro (10074)
-      AppSettings: com.google.android.as.oss (10132)
+      AppSettings: com.google.android.as.oss (10133)
       AppSettings: com.android.providers.media (10095) fixedImportance=true
       AppSettings: com.android.internal.emulation.pixel_8a (10006)
       AppSettings: com.android.stk (1001) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.google.android.apps.maps (10152) importance=NONE userSet=false
+      AppSettings: com.google.android.apps.maps (10156) importance=NONE userSet=false
       AppSettings: com.android.location.fused (1000) fixedImportance=true
       AppSettings: com.google.android.tts (10165)
       AppSettings: com.google.android.telephony.satellite (10169)
-      AppSettings: com.google.android.projection.gearhead (10134) importance=DEFAULT userSet=false
-      AppSettings: com.android.internal.emulation.pixel_3_xl (10084)
+      AppSettings: com.google.android.projection.gearhead (10139) importance=DEFAULT userSet=false
+      AppSettings: com.android.internal.emulation.pixel_3_xl (10083)
       AppSettings: com.android.providers.downloads.ui (10095) fixedImportance=true
       AppSettings: com.android.systemui (10181) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='ALR', mName=Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -801,33 +801,33 @@ PackagePreferences:
         NotificationChannel{mId='INS', mName=Instant Apps, mDescription=, mImportance=1, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=1, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='STP', mName=Setup, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='SCN_HEADSUP', mName=Screenshots, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.google.android.gm (10162) importance=NONE userSet=false
+      AppSettings: com.google.android.gm (10158) importance=NONE userSet=false
       AppSettings: com.android.nfc (1027) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.google.android.youtube (10166) importance=NONE userSet=false
+      AppSettings: com.google.android.youtube (10167) importance=NONE userSet=false
       AppSettings: com.google.android.googlesdksetup (10171)
       AppSettings: com.android.devicediagnostics (10107)
       AppSettings: com.google.android.avatarpicker (10180)
-      AppSettings: com.android.systemui.emulation.pixel_7 (10053)
-      AppSettings: com.android.internal.systemui.navbar.twobutton (10000)
-      AppSettings: com.android.internal.emulation.pixel_9_pro_fold (10062)
-      AppSettings: com.android.carrierconfig (10178)
-      AppSettings: android.auto_generated_rro_product__ (10002)
+      AppSettings: com.android.systemui.emulation.pixel_7 (10033)
+      AppSettings: com.android.internal.systemui.navbar.twobutton (10004)
+      AppSettings: com.android.internal.emulation.pixel_9_pro_fold (10053)
+      AppSettings: com.android.carrierconfig (10179)
+      AppSettings: android.auto_generated_rro_product__ (10009)
       AppSettings: com.google.android.apps.photos (10168) importance=NONE userSet=false
       AppSettings: com.android.settings (1000) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.companiondevicemanager.auto_generated_characteristics_rro (10057)
-      AppSettings: com.android.internal.emulation.pixel_2_xl (10011)
-      AppSettings: com.android.internal.emulation.pixel_6 (10038)
-      AppSettings: com.android.systemui.emulation.pixel_9_pro_fold (10026)
-      AppSettings: com.android.backupconfirm (10098)
+      AppSettings: com.android.companiondevicemanager.auto_generated_characteristics_rro (10068)
+      AppSettings: com.android.internal.emulation.pixel_2_xl (10000)
+      AppSettings: com.android.internal.emulation.pixel_6 (10031)
+      AppSettings: com.android.systemui.emulation.pixel_9_pro_fold (10029)
+      AppSettings: com.android.backupconfirm (10099)
       AppSettings: com.android.server.telecom.auto_generated_rro_product__ (10037)
-      AppSettings: com.google.android.connectivity.resources (10188)
-      AppSettings: com.android.egg (10123) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.systemui.emulation.pixel_3a (10080)
-      AppSettings: com.android.cts.ctsshim (10201) importance=NONE userSet=false
-      AppSettings: com.android.phone.auto_generated_rro_product__ (10009)
-      AppSettings: com.google.android.ext.shared (10118)
-      AppSettings: com.android.dreams.basic (10113)
-      AppSettings: com.google.android.overlay.googlewebview (10046)
+      AppSettings: com.google.android.connectivity.resources (10195)
+      AppSettings: com.android.egg (10121) importance=DEFAULT userSet=false fixedImportance=true
+      AppSettings: com.android.systemui.emulation.pixel_3a (10078)
+      AppSettings: com.android.cts.ctsshim (10193) importance=NONE userSet=false
+      AppSettings: com.android.phone.auto_generated_rro_product__ (10019)
+      AppSettings: com.google.android.ext.shared (10117)
+      AppSettings: com.android.dreams.basic (10112)
+      AppSettings: com.google.android.overlay.googlewebview (10049)
       AppSettings: com.android.phone (1001) importance=DEFAULT userSet=false fixedImportance=true
         NotificationChannel{mId='voiceMail', mName=Voicemail messages, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='mobileDataAlertNew', mName=Mobile data status, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -837,18 +837,18 @@ PackagePreferences:
         NotificationChannel{mId='alert', mName=Alerts, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='simHighPriority', mName=High priority SIM status, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='callForwardNew', mName=Call forwarding, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.display.cutout.emulation.waterfall (10025)
-      AppSettings: com.google.android.overlay.largescreenconfig (10069)
-      AppSettings: com.android.bookmarkprovider (10111)
-      AppSettings: com.android.systemui.emulation.pixel_8a (10072)
+      AppSettings: com.android.internal.display.cutout.emulation.waterfall (10026)
+      AppSettings: com.google.android.overlay.largescreenconfig (10050)
+      AppSettings: com.android.bookmarkprovider (10113)
+      AppSettings: com.android.systemui.emulation.pixel_8a (10069)
       AppSettings: com.android.managedprovisioning (10103) importance=DEFAULT userSet=false fixedImportance=true
-      AppSettings: com.android.vending (10154)
+      AppSettings: com.android.vending (10153)
       AppSettings: com.google.android.gms.supervision (10141) importance=NONE userSet=false
-      AppSettings: com.android.internal.emulation.pixel_6_pro (10065)
-      AppSettings: com.android.virtualmachine.res (10186)
+      AppSettings: com.android.internal.emulation.pixel_6_pro (10066)
+      AppSettings: com.android.virtualmachine.res (10201)
       AppSettings: com.android.providers.settings.auto_generated_rro_product__ (10077)
-      AppSettings: com.google.android.soundpicker (10164)
-      AppSettings: com.android.cameraextensions (10124)
+      AppSettings: com.google.android.soundpicker (10162)
+      AppSettings: com.android.cameraextensions (10126)
       AppSettings: com.instinct.quran2 (10209) importance=DEFAULT userSet=false
         NotificationChannel{mId='hadith', mName=أحاديث, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='import', mName=تجهيز السور, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=true, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
@@ -857,7 +857,7 @@ PackagePreferences:
         NotificationChannel{mId='active', mName=In progress, mDescription=, mImportance=1, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=1, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='complete', mName=Done, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='waiting', mName=Queued, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
-      AppSettings: com.android.internal.emulation.pixel_6a (10075)
+      AppSettings: com.android.internal.emulation.pixel_6a (10081)
 Restored without uid:
 
   Notification listeners:
@@ -869,15 +869,15 @@ Restored without uid:
       ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}
       ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService}
     Live notification listeners (9):
-      ComponentInfo{android/com.android.server.biometrics.BiometricNotificationLogger} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@66a3287 SYSTEM
-      ComponentInfo{android/com.android.server.am.AppFGSTracker$NotificationListener} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@206d5b4 SYSTEM
-      ComponentInfo{com.android.server.telecom.voip/com.android.server.telecom.voip.VoipCallMonitor} (user 0): android.service.notification.NotificationListenerService$NotificationListenerWrapper@f3e05dd SYSTEM
-      ComponentInfo{com.android.systemui/com.android.systemui.statusbar.NotificationListener} (user -1): android.service.notification.INotificationListener$Stub$Proxy@3dac33a SYSTEM
-      ComponentInfo{android/com.android.server.SensitiveContentProtectionManagerService$NotificationListener} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@47cfbeb SYSTEM
-      ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener} (user 0): android.service.notification.INotificationListener$Stub$Proxy@96e28c8
-      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@716f56 GUEST
-      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@3b6948a
-      ComponentInfo{android/com.android.server.people.data.DataManager} (user 0): android.service.notification.NotificationListenerService$NotificationListenerWrapper@1d7c22a SYSTEM
+      ComponentInfo{android/com.android.server.biometrics.BiometricNotificationLogger} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@a5152f3 SYSTEM
+      ComponentInfo{android/com.android.server.am.AppFGSTracker$NotificationListener} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@6d88bb0 SYSTEM
+      ComponentInfo{com.android.server.telecom.voip/com.android.server.telecom.voip.VoipCallMonitor} (user 0): android.service.notification.NotificationListenerService$NotificationListenerWrapper@ee34a29 SYSTEM
+      ComponentInfo{com.android.systemui/com.android.systemui.statusbar.NotificationListener} (user -1): android.service.notification.INotificationListener$Stub$Proxy@b5c53a4 SYSTEM
+      ComponentInfo{android/com.android.server.SensitiveContentProtectionManagerService$NotificationListener} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@ca3c50d SYSTEM
+      ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener} (user 0): android.service.notification.INotificationListener$Stub$Proxy@1325077
+      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@75a9853 GUEST
+      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@b04f042
+      ComponentInfo{android/com.android.server.people.data.DataManager} (user 0): android.service.notification.NotificationListenerService$NotificationListenerWrapper@fb78b2e SYSTEM
     Snoozed notification listeners (0):
     mListenerHints: 0
     mListenersDisablingEffects: ()
@@ -889,7 +889,7 @@ Restored without uid:
     All notification assistants (1) enabled for current profiles:
       ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService}
     Live notification assistants (1):
-      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@716f56
+      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@75a9853
     Snoozed notification assistants (0):
 
   Zen Mode:
@@ -921,14 +921,14 @@ deletedRules={}]
   Zen Log:
     Interception Events:
     State Changes:
-    2026-12-25T10:44:19.141295 - set_zen_mode: off,init
-    2026-12-25T10:44:19.141570 - set_zen_mode: off,updated setting
-    2026-12-25T10:44:23.766527 - config: zmc.onServiceAdded:ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.azr.impl.AzrConditionProviderService} no changes
-    2026-12-25T10:44:23.766688 - set_zen_mode: off,zmc.onServiceAdded:ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.azr.impl.AzrConditionProviderService}
-    2026-12-25T10:44:23.766708 - set_zen_mode: off,updated setting
-    2026-12-25T10:44:23.795267 - subscribe: condition://android/event?userId=-10000&calendar=&reply=1,ok
-    2026-12-25T10:44:23.795335 - subscribe: condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true,ok
-    2026-12-25T10:44:24.220441 - config: conditionChanged - ComponentInfo{android/com.android.server.notification.ScheduleConditionProvider} : 1000,
+    2026-12-25T11:12:15.671443 - set_zen_mode: off,init
+    2026-12-25T11:12:15.671556 - set_zen_mode: off,updated setting
+    2026-12-25T11:12:21.791980 - config: zmc.onServiceAdded:ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.azr.impl.AzrConditionProviderService} no changes
+    2026-12-25T11:12:21.792184 - set_zen_mode: off,zmc.onServiceAdded:ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.azr.impl.AzrConditionProviderService}
+    2026-12-25T11:12:21.792211 - set_zen_mode: off,updated setting
+    2026-12-25T11:12:21.802313 - subscribe: condition://android/event?userId=-10000&calendar=&reply=1,ok
+    2026-12-25T11:12:21.802410 - subscribe: condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true,ok
+    2026-12-25T11:12:22.080587 - config: conditionChanged - ComponentInfo{android/com.android.server.notification.ScheduleConditionProvider} : 1000,
 ZenModeConfig[user=0,allowAlarms=true,allowMedia=true,allowSystem=false,allowReminders=false,allowEvents=false,allowCalls=true,allowRepeatCallers=true,allowMessages=true,allowConversations=true,allowCallsFrom=stars,allowMessagesFrom=stars,allowConvFrom=important
 suppressedVisualEffects=157
 hasPriorityChannels=false,allowPriorityChannels=true,
@@ -938,9 +938,9 @@ ZenRule[id=EVERY_NIGHT_DEFAULT_RULE,state=STATE_FALSE,enabled=FALSE,snoozing=fal
 manualRule=null,
 deletedRules={}],
 Diff[automaticRule[EVERY_NIGHT_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[state=STATE_FALSE,id=condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true,summary=...,line1=...,line2=...,icon=0,source=SOURCE_UNKNOWN,flags=2]}]
-    2026-12-25T10:44:24.228974 - set_zen_mode: off,conditionChanged
-    2026-12-25T10:44:24.229020 - set_zen_mode: off,updated setting
-    2026-12-25T10:44:26.151756 - config: conditionChanged - ComponentInfo{android/com.android.server.notification.EventConditionProvider} : 1000,
+    2026-12-25T11:12:22.106661 - set_zen_mode: off,conditionChanged
+    2026-12-25T11:12:22.106719 - set_zen_mode: off,updated setting
+    2026-12-25T11:12:23.566070 - config: conditionChanged - ComponentInfo{android/com.android.server.notification.EventConditionProvider} : 1000,
 ZenModeConfig[user=0,allowAlarms=true,allowMedia=true,allowSystem=false,allowReminders=false,allowEvents=false,allowCalls=true,allowRepeatCallers=true,allowMessages=true,allowConversations=true,allowCallsFrom=stars,allowMessagesFrom=stars,allowConvFrom=important
 suppressedVisualEffects=157
 hasPriorityChannels=false,allowPriorityChannels=true,
@@ -950,8 +950,8 @@ ZenRule[id=EVERY_NIGHT_DEFAULT_RULE,state=STATE_FALSE,enabled=FALSE,snoozing=fal
 manualRule=null,
 deletedRules={}],
 Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[state=STATE_FALSE,id=condition://android/event?userId=-10000&calendar=&reply=1,summary=...,line1=...,line2=...,icon=0,source=SOURCE_UNKNOWN,flags=2]}]
-    2026-12-25T10:44:26.164946 - set_zen_mode: off,conditionChanged
-    2026-12-25T10:44:26.164996 - set_zen_mode: off,updated setting
+    2026-12-25T11:12:23.570015 - set_zen_mode: off,conditionChanged
+    2026-12-25T11:12:23.570109 - set_zen_mode: off,updated setting
 
   Condition providers:
     Allowed condition providers:
@@ -962,9 +962,9 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
     All condition providers (1) enabled for current profiles:
       ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.azr.impl.AzrConditionProviderService}
     Live condition providers (3):
-      ComponentInfo{android/com.android.server.notification.CountdownConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@4034ad7 SYSTEM
-      ComponentInfo{android/com.android.server.notification.ScheduleConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@f7e8fc4 SYSTEM
-      ComponentInfo{android/com.android.server.notification.EventConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@e491ead SYSTEM
+      ComponentInfo{android/com.android.server.notification.CountdownConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@ef39c8b SYSTEM
+      ComponentInfo{android/com.android.server.notification.ScheduleConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@5ee3168 SYSTEM
+      ComponentInfo{android/com.android.server.notification.EventConditionProvider} (user 0): android.service.notification.ConditionProviderService$Provider@7e8e981 SYSTEM
     Snoozed condition providers (1):
       User: 0
         com.google.android.apps.wellbeing/.azr.impl.AzrConditionProviderService
@@ -979,7 +979,7 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
           condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true
             ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Thu Jan 01 00:00:00 UTC 1970 (0)}]
       snoozed due to alarm: 
-      mNextAlarmTime=Fri Dec 25 22:00:00 UTC 2026 (1798236000000), in +11h7m42s41ms, now=Fri Dec 25 10:52:17 UTC 2026 (1798195937959)
+      mNextAlarmTime=Fri Dec 25 22:00:00 UTC 2026 (1798236000000), in +10h39m2s502ms, now=Fri Dec 25 11:20:57 UTC 2026 (1798197657498)
     CountdownConditionProvider:
       mConnected=true
       mTime=0
@@ -987,12 +987,12 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
       mConnected=true
       mRegistered=true
       mBootComplete=true
-      mNextAlarmTime=Sat Dec 26 10:44:23 UTC 2026 (1798281863885), in +23h52m5s926ms, now=Fri Dec 25 10:52:17 UTC 2026 (1798195937959)
+      mNextAlarmTime=Sat Dec 26 11:12:21 UTC 2026 (1798283541802), in +23h51m24s304ms, now=Fri Dec 25 11:20:57 UTC 2026 (1798197657498)
       mSubscriptions=
         condition://android/event?userId=-10000&calendar=&reply=1
       mTrackers=
         user=0
-          mCallback=com.android.server.notification.EventConditionProvider$2@348f5e2
+          mCallback=com.android.server.notification.EventConditionProvider$2@16ea26
           mRegistered=true
           u=0
 
@@ -1003,18 +1003,18 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
   Usage Stats:
     AggregatedStats{
       key='com.android.providers.downloads',
-      numEnqueuedByApp=85,
+      numEnqueuedByApp=39,
       numPostedByApp=3,
-      numUpdatedByApp=50,
+      numUpdatedByApp=36,
       numRemovedByApp=0,
-      numPeopleCacheHit=62,
+      numPeopleCacheHit=45,
       numWithStaredPeople=0,
       numWithValidPeople=0,
       numPeopleCacheMiss=0,
       numBlocked=0,
       numSuspendedByAdmin=0,
       numWithActions=0,
-      numPrivate=53,
+      numPrivate=39,
       numSecret=0,
       numInterrupt=0,
       numWithBigText=0,
@@ -1022,51 +1022,51 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
       numForegroundService=0
       numUserInitiatedJob=0
       numOngoing=0
-      numAutoCancel=53
+      numAutoCancel=39
       numWithLargeIcon=0
       numWithInbox=0
       numWithMediaSession=0
-      numWithTitle=52
-      numWithText=52
+      numWithTitle=38
+      numWithText=38
       numWithSubText=0
       numWithInfoText=0
-      numRateViolations=33
+      numRateViolations=1
       numAlertViolations=0
       numQuotaViolations=0
       numImagesRemoved=0
       numTooOld=0
-      note_imp_noisy_: [0, 0, 0, 53, 0, 0]
+      note_imp_noisy_: [0, 0, 0, 39, 0, 0]
       note_imp_quiet_: [0, 0, 0, 0, 0, 0]
-      note_importance_: [0, 0, 0, 53, 0, 0]
+      note_importance_: [0, 0, 0, 39, 0, 0]
       numUndecorateRVs=0
     }
     AggregatedStats{
       key='android',
-      numEnqueuedByApp=12,
+      numEnqueuedByApp=10,
       numPostedByApp=4,
-      numUpdatedByApp=9,
+      numUpdatedByApp=6,
       numRemovedByApp=1,
-      numPeopleCacheHit=7,
+      numPeopleCacheHit=6,
       numWithStaredPeople=0,
       numWithValidPeople=0,
       numPeopleCacheMiss=0,
       numBlocked=0,
       numSuspendedByAdmin=0,
       numWithActions=0,
-      numPrivate=4,
+      numPrivate=2,
       numSecret=0,
       numInterrupt=0,
       numWithBigText=0,
       numWithBigPicture=0
       numForegroundService=0
       numUserInitiatedJob=0
-      numOngoing=9
-      numAutoCancel=4
+      numOngoing=8
+      numAutoCancel=2
       numWithLargeIcon=0
       numWithInbox=0
       numWithMediaSession=0
-      numWithTitle=12
-      numWithText=5
+      numWithTitle=9
+      numWithText=3
       numWithSubText=0
       numWithInfoText=0
       numRateViolations=0
@@ -1074,14 +1074,14 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
       numQuotaViolations=0
       numImagesRemoved=0
       numTooOld=0
-      note_imp_noisy_: [0, 0, 0, 13, 0, 0]
+      note_imp_noisy_: [0, 0, 0, 10, 0, 0]
       note_imp_quiet_: [0, 0, 0, 0, 0, 0]
-      note_importance_: [0, 0, 13, 0, 0, 0]
+      note_importance_: [0, 0, 10, 0, 0, 0]
       numUndecorateRVs=0
     }
     AggregatedStats{
       key='com.google.android.inputmethod.latin',
-      numEnqueuedByApp=8,
+      numEnqueuedByApp=10,
       numPostedByApp=0,
       numUpdatedByApp=0,
       numRemovedByApp=0,
@@ -1089,7 +1089,7 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
       numWithStaredPeople=0,
       numWithValidPeople=0,
       numPeopleCacheMiss=0,
-      numBlocked=8,
+      numBlocked=10,
       numSuspendedByAdmin=0,
       numWithActions=0,
       numPrivate=0,
@@ -1120,41 +1120,41 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
     }
     AggregatedStats{
       key='__global',
-      numEnqueuedByApp=122,
+      numEnqueuedByApp=76,
       numPostedByApp=13,
-      numUpdatedByApp=67,
+      numUpdatedByApp=50,
       numRemovedByApp=6,
-      numPeopleCacheHit=87,
+      numPeopleCacheHit=68,
       numWithStaredPeople=0,
       numWithValidPeople=0,
       numPeopleCacheMiss=0,
-      numBlocked=8,
+      numBlocked=10,
       numSuspendedByAdmin=0,
       numWithActions=8,
-      numPrivate=63,
+      numPrivate=47,
       numSecret=0,
       numInterrupt=0,
       numWithBigText=2,
       numWithBigPicture=0
       numForegroundService=13
       numUserInitiatedJob=0
-      numOngoing=17
-      numAutoCancel=58
+      numOngoing=16
+      numAutoCancel=42
       numWithLargeIcon=1
       numWithInbox=0
       numWithMediaSession=8
-      numWithTitle=77
-      numWithText=71
+      numWithTitle=60
+      numWithText=55
       numWithSubText=0
       numWithInfoText=0
-      numRateViolations=33
+      numRateViolations=1
       numAlertViolations=0
       numQuotaViolations=0
       numImagesRemoved=0
       numTooOld=0
-      note_imp_noisy_: [0, 0, 0, 80, 0, 0]
+      note_imp_noisy_: [0, 0, 0, 63, 0, 0]
       note_imp_quiet_: [0, 0, 0, 0, 0, 0]
-      note_importance_: [0, 0, 26, 54, 0, 0]
+      note_importance_: [0, 0, 23, 40, 0, 0]
       numUndecorateRVs=0
     }
     AggregatedStats{
@@ -1163,7 +1163,7 @@ Diff[automaticRule[EVENTS_DEFAULT_RULE]:ZenRuleDiff{condition:null->Condition[st
       numPostedByApp=5,
       numUpdatedByApp=8,
       numRemovedByApp=4,
-      numPeopleCacheHit=17,
+      numPeopleCacheHit=16,
       numWithStaredPeople=0,
       numWithValidPeople=0,
       numPeopleCacheMiss=0,

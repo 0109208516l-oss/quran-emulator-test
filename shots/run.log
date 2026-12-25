@@ -46,3 +46,477 @@ total 1544
 -rw-r--r-- 1 runner runner  117067 Dec 25 07:57 probe.png
 -rw-r--r-- 1 runner runner     990 Dec 25 07:57 run.log
 -rw-r--r-- 1 runner runner   15797 Dec 25 07:57 sdk.log
+++ date -u +%H:%M:%S
++ echo 'START 11:11:02'
+START 11:11:02
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=e06d7460a67b3a47159c7a778b0af102
++ '[' -f shots/ran-e06d7460a67b3a47159c7a778b0af102 ']'
++ APK_URL='https://drive.usercontent.google.com/download?id=1FCHuWsYZ9tNlEc3uEMfdvpLXfdgY8zRU&export=download&confirm=t'
++ APK_MD5=3501d03f27ac366c1a758091734938b5
++ PKG=com.instinct.quran2
++ STAGE=/sdcard/Android/data/com.instinct.quran2/files/Music/staging
++ LIB=/data/data/com.instinct.quran2/files/quran
++ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ command -v sdkmanager
++ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+++ command -v avdmanager
++ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
++ EMU=/usr/local/lib/android/sdk/emulator/emulator
++ echo 'job e06d7460a67b3a47159c7a778b0af102'
+job e06d7460a67b3a47159c7a778b0af102
++ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1FCHuWsYZ9tNlEc3uEMfdvpLXfdgY8zRU&export=download&confirm=t'
++ tee shots/apk.txt
+++ cut '-d ' -f1
+++ md5sum app.apk
++ echo 'got 3501d03f27ac366c1a758091734938b5 want 3501d03f27ac366c1a758091734938b5'
+got 3501d03f27ac366c1a758091734938b5 want 3501d03f27ac366c1a758091734938b5
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
++ echo no
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
++ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
++ sudo tee /etc/udev/rules.d/99-kvm4all.rules
++ sudo udevadm control --reload-rules
++ sudo udevadm trigger --name-match=kvm
++ sudo chmod 666 /dev/kvm
++ ls -l /dev/kvm
++ '[' -r /dev/kvm ']'
++ '[' -w /dev/kvm ']'
++ ACCEL='-accel on'
++ tee -a shots/boot.log
++ echo 'ACCEL=-accel on'
+ACCEL=-accel on
++ adb start-server
++ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel on -camera-back none -camera-front none
++ ok=0
+++ seq 1 120
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
++ ok=1
++ echo 'BOOTED at 50s'
++ tee -a shots/boot.log
+BOOTED at 50s
++ break
++ '[' 1 '!=' 1 ']'
++ adb root
++ sleep 5
++ adb shell wm size
++ cat
++ R=/tmp/proof.txt
++ :
++ adb install -r app.apk
+Performing Streamed Install
+Success
++ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 2911
+WaitTime: 2930
+Complete
++ sleep 14
++ shot 01-open
++ adb exec-out screencap -p
++ echo 'SHOT 01-open'
+SHOT 01-open
++ adb shell dumpsys window
++ grep -i mCurrentFocus
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/02-ui.xml
++ shot 02-list-top
++ adb exec-out screencap -p
++ echo 'SHOT 02-list-top'
+SHOT 02-list-top
+++ grep -c MainActivity shots/01-focus.txt
++ say 'PROOF1 install+launch: 1'
++ echo 'PROOF1 install+launch: 1'
++ tee -a /tmp/proof.txt
+PROOF1 install+launch: 1
++ echo '=== PROOF 3 play while downloading'
+=== PROOF 3 play while downloading
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 2
++ sleep 25
++ echo 'staging at 25s'
+staging at 25s
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 106672
+-rwxrwx--- 1 u0_a209 ext_data_rw    610483 2026-12-25 11:13 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 11:13 fares-002.mp3
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 2
++ sleep 15
+++ st
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ grep -o 'state=[0-9][0-9]*'
+++ cut -d= -f2
+++ head -1
++ S1=
+++ pos
+++ tr , '\n'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ P1=0
++ echo 'staging while playing'
+staging while playing
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 107528
+-rwxrwx--- 1 u0_a209 ext_data_rw   1451675 2026-12-25 11:13 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 11:13 fares-002.mp3
++ sleep 12
+++ st
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ grep -o 'state=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ S2=
+++ pos
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ P2=0
++ adb shell dumpsys media_session
++ tr , '\n'
++ grep -i 'quran\|state=\|position='
++ head -20
++ shot 03-play-while-downloading
++ adb exec-out screencap -p
++ echo 'SHOT 03-play-while-downloading'
+SHOT 03-play-while-downloading
++ adb shell dumpsys media_session
++ say 'PROOF3 play-while-downloading: state= pos1=0 pos2=0'
++ tee -a /tmp/proof.txt
++ echo 'PROOF3 play-while-downloading: state= pos1=0 pos2=0'
+PROOF3 play-while-downloading: state= pos1=0 pos2=0
++ echo '=== PROOF 4 offline playback of a stored surah'
+=== PROOF 4 offline playback of a stored surah
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 1
++ stored=0
+++ seq 1 60
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ sleep 10
++ for i in $(seq 1 60)
++ grep -q 001.enc
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ stored=1
++ echo 'stored at poll 18'
+stored at poll 18
++ break
++ say 'PROOF4a surah1 stored: 1'
++ echo 'PROOF4a surah1 stored: 1'
++ tee -a /tmp/proof.txt
+PROOF4a surah1 stored: 1
++ adb shell ls -l /data/data/com.instinct.quran2/files/quran/fares
++ adb shell cmd connectivity airplane-mode enable
++ adb shell settings put global airplane_mode_on 1
++ adb shell svc wifi disable
++ sleep 4
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 12
+++ st
+++ grep -o 'state=[0-9][0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ tr , '\n'
+++ cut -d= -f2
++ O1=
+++ pos
+++ tr , '\n'
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ OP1=9878
++ sleep 8
+++ st
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ head -1
+++ cut -d= -f2
+++ grep -o 'state=[0-9][0-9]*'
++ O2=
+++ pos
+++ cut -d= -f2
+++ tr , '\n'
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9][0-9]*'
++ OP2=14880
++ shot 04-offline-playback
++ adb exec-out screencap -p
++ echo 'SHOT 04-offline-playback'
+SHOT 04-offline-playback
++ adb shell dumpsys media_session
++ adb shell settings get global airplane_mode_on
+++ cat shots/04-airplane.txt
++ say 'PROOF4 offline: state= pos1=9878 pos2=14880 airplane=1'
++ echo 'PROOF4 offline: state= pos1=9878 pos2=14880 airplane=1'
++ tee -a /tmp/proof.txt
+PROOF4 offline: state= pos1=9878 pos2=14880 airplane=1
++ echo '=== PROOF 5 encrypted file unusable outside the app'
+=== PROOF 5 encrypted file unusable outside the app
++ adb shell 'head -c 4 /data/data/com.instinct.quran2/files/quran/fares/001.enc | od -c | head -2'
++ adb shell 'head -c 4096 /data/data/com.instinct.quran2/files/quran/fares/001.enc'
++ file shots/05-head.bin
++ adb shell am start -a android.intent.action.VIEW -d file:///data/data/com.instinct.quran2/files/quran/fares/001.enc -t audio/mpeg
++ sleep 5
++ shot 05-encrypted-cannot-open
++ adb exec-out screencap -p
++ echo 'SHOT 05-encrypted-cannot-open'
+SHOT 05-encrypted-cannot-open
+++ tr -d '\n'
+++ cut -c1-40
+++ cat shots/05-filetype.txt
++ say 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
++ echo 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
++ tee -a /tmp/proof.txt
+PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data
++ echo '=== PROOF 6 sleep timer'
+=== PROOF 6 sleep timer
++ adb shell cmd connectivity airplane-mode disable
++ adb shell settings put global airplane_mode_on 0
++ adb shell svc wifi enable
++ sleep 6
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 12
+++ st
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ grep -o 'state=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ T0=
++ tap_text 'مؤقت النوم'
+++ coord 'مؤقت النوم'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'مؤقت النوم'
++ c='540 242'
++ '[' -z '540 242' ']'
++ set -- 540 242
++ adb shell input tap 540 242
++ sleep 2
++ shot 06-timer-dialog
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-dialog'
+SHOT 06-timer-dialog
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/06-timer-ui.xml
++ tap_text 'دقيقة واحدة'
+++ coord 'دقيقة واحدة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'دقيقة واحدة'
++ c='539 1078'
++ '[' -z '539 1078' ']'
++ set -- 539 1078
++ adb shell input tap 539 1078
++ sleep 2
++ sleep 75
+++ st
+++ tr , '\n'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9][0-9]*'
++ T1=
+++ pos
+++ adb shell dumpsys media_session
+++ tr , '\n'
+++ head -1
+++ grep -o 'position=[0-9][0-9]*'
+++ cut -d= -f2
++ TP=0
++ shot 06-timer-stopped
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-stopped'
+SHOT 06-timer-stopped
++ adb shell dumpsys media_session
++ say 'PROOF6 sleep timer: before= after= pos=0'
++ echo 'PROOF6 sleep timer: before= after= pos=0'
++ tee -a /tmp/proof.txt
+PROOF6 sleep timer: before= after= pos=0
++ echo '=== PROOF 7 hadith notification'
+=== PROOF 7 hadith notification
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
++ sleep 10
++ tap_text الحديث
+++ coord الحديث
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py الحديث
++ c='191 242'
++ '[' -z '191 242' ']'
++ set -- 191 242
++ adb shell input tap 191 242
++ sleep 2
++ shot 07-hadith-settings
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-settings'
+SHOT 07-hadith-settings
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/07-hadith-ui.xml
++ tap_text 'كل دقيقة'
+++ coord 'كل دقيقة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'كل دقيقة'
++ c='539 1099'
++ '[' -z '539 1099' ']'
++ set -- 539 1099
++ adb shell input tap 539 1099
++ sleep 2
++ sleep 80
++ adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 07-hadith-notification
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-notification'
+SHOT 07-hadith-notification
++ adb shell dumpsys notification --noredact
++ adb shell cmd statusbar collapse
+++ grep -c صحيح shots/07-notification.txt
++ N=2
++ say 'PROOF7 hadith notification: hadith_lines=2'
++ echo 'PROOF7 hadith notification: hadith_lines=2'
++ tee -a /tmp/proof.txt
+PROOF7 hadith notification: hadith_lines=2
++ cp /tmp/proof.txt shots/PROOF-A.txt
++ touch shots/ran-e06d7460a67b3a47159c7a778b0af102
++ echo DONE
+DONE
