@@ -109,12 +109,16 @@ jobs:
         run: |
           git config user.email bot@users.noreply.github.com
           git config user.name bot
-          git add -A shots || true
-          git commit -m "shots ${{ github.job }} [skip ci]" || true
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main > /dev/null 2>&1 || true
-            if git push origin HEAD:main; then echo pushed; break; fi
-            sleep 5
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "shots ${{ github.job }} [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED attempt $i"; break; fi
+            echo "push attempt $i failed"
+            sleep $((i * 4))
           done
   demo:
     needs: probe
@@ -182,6 +186,7 @@ jobs:
           export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
+          trap 'echo "SCRIPT EXIT rc=$?"' EXIT
           cat > /tmp/tap.py <<'PY'
           import sys, re
           needle = sys.argv[1]
@@ -284,15 +289,19 @@ jobs:
         run: |
           git config user.email bot@users.noreply.github.com
           git config user.name bot
-          git add -A shots || true
-          git commit -m "shots ${{ github.job }} [skip ci]" || true
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main > /dev/null 2>&1 || true
-            if git push origin HEAD:main; then echo pushed; break; fi
-            sleep 5
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "shots ${{ github.job }} [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED attempt $i"; break; fi
+            echo "push attempt $i failed"
+            sleep $((i * 4))
           done
   all-surahs:
-    needs: probe
+    needs: demo
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -361,6 +370,7 @@ jobs:
           export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
+          trap 'echo "SCRIPT EXIT rc=$?"' EXIT
           cat > /tmp/tap.py <<'PY'
           import sys, re
           needle = sys.argv[1]
@@ -435,10 +445,14 @@ jobs:
         run: |
           git config user.email bot@users.noreply.github.com
           git config user.name bot
-          git add -A shots || true
-          git commit -m "shots ${{ github.job }} [skip ci]" || true
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main > /dev/null 2>&1 || true
-            if git push origin HEAD:main; then echo pushed; break; fi
-            sleep 5
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "shots ${{ github.job }} [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED attempt $i"; break; fi
+            echo "push attempt $i failed"
+            sleep $((i * 4))
           done
