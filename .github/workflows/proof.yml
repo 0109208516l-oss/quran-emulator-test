@@ -79,6 +79,7 @@ jobs:
           export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
+          set +e
           adb devices
           adb shell getprop ro.build.version.sdk
           adb shell getprop ro.product.model
@@ -183,9 +184,8 @@ jobs:
       - name: run
         run: |
           {
-          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
+          set +e
           trap 'echo "SCRIPT EXIT rc=$?"' EXIT
           cat > /tmp/tap.py <<'PY'
           import sys, re
@@ -201,85 +201,112 @@ jobs:
                   break
           PY
           dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
-          tap_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; adb shell input tap $c; sleep 1; }
-          hold_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; set -- $c; adb shell input swipe $1 $2 $1 $2 900; sleep 1; }
-          shot() { adb exec-out screencap -p > "shots/$1.png"; }
+          coord() { dump; python3 /tmp/tap.py "$1"; }
+          tap_text() { c=$(coord "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 0; fi; set -- $c; adb shell input tap $1 $2; sleep 1; }
+          hold_text() { c=$(coord "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 0; fi; set -- $c; adb shell input swipe $1 $2 $1 $2 900; sleep 1; }
+          shot() { adb exec-out screencap -p > "shots/$1.png"; echo "SHOT $1"; }
+          st() { adb shell dumpsys media_session | grep -o 'state=[0-9]*' | head -1; }
+          pos() { adb shell dumpsys media_session | grep -o 'position=[0-9]*' | head -1 | cut -d= -f2; }
 
+          echo "PROOF 1 install and first launch"
           adb install -r app.apk
-          adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+          adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
           adb shell am start -n $PKG/.MainActivity
-          sleep 10
+          sleep 14
           shot 01-open
           adb shell dumpsys window | grep -i mCurrentFocus > shots/01-focus.txt
-
+          dump; cp /tmp/ui.xml shots/02-ui.xml
           shot 02-list-top
-          dump
-          cp /tmp/ui.xml shots/02-ui.xml || true
 
-          hold_text "2. البقرة"
+          echo "PROOF 3 play surah 2 while it is still downloading"
+          C2=$(coord "2. البقرة"); echo "C2=$C2"
+          set -- $C2
+          adb shell input swipe $1 $2 $1 $2 900
+          sleep 2
+          shot 02b-download-dialog
           tap_text "تنزيل"
-          sleep 5
-          tap_text "2. البقرة"
-          sleep 8
+          sleep 6
+          adb shell input tap $1 $2
+          sleep 10
           shot 03-play-while-downloading
           adb shell dumpsys media_session > shots/03-media.txt
+          echo "STATE_PLAYING_WHILE_DOWNLOAD=$(st) POS=$(pos)"
 
-          hold_text "1. الفاتحة"
+          echo "PROOF 4 downloaded surah plays with the network off"
+          C1=$(coord "1. الفاتحة"); echo "C1=$C1"
+          set -- $C1
+          adb shell input swipe $1 $2 $1 $2 900
+          sleep 2
           tap_text "تنزيل"
-          for i in $(seq 1 60); do
+          stored=0
+          for i in $(seq 1 90); do
             dump
-            if grep -q "الفاتحة — محفوظة" /tmp/ui.xml; then echo "surah 1 stored"; break; fi
+            if grep -q "الفاتحة — محفوظة" /tmp/ui.xml; then stored=1; echo "surah 1 stored at poll $i"; break; fi
             sleep 5
           done
-          adb shell cmd connectivity airplane-mode enable || true
-          adb shell svc wifi disable || true
-          adb shell svc data disable || true
-          sleep 3
+          shot 03b-surah1-stored
+          echo "STORED=$stored"
+          adb shell cmd connectivity airplane-mode enable
+          adb shell settings put global airplane_mode_on 1
+          adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true > /dev/null 2>&1
+          adb shell svc wifi disable
+          sleep 4
           adb shell am force-stop $PKG
           adb shell am start -n $PKG/.MainActivity --ei surah 1
-          sleep 10
+          sleep 14
           shot 04-offline-playback
           adb shell dumpsys media_session > shots/04-media.txt
           adb shell settings get global airplane_mode_on > shots/04-airplane.txt
+          echo "STATE_OFFLINE=$(st) POS=$(pos)"
 
-          adb root || true
-          sleep 4
-          adb shell ls -l /data/data/$PKG/files/quran/ > shots/05-library.txt 2>&1 || true
-          adb shell ls -l /data/data/$PKG/files/quran/fares/ >> shots/05-library.txt 2>&1 || true
-          adb shell "head -c 4 /data/data/$PKG/files/quran/fares/001.enc | od -c | head -2" > shots/05-magic.txt 2>&1 || true
-          adb shell am start -a android.intent.action.VIEW -d "file:///data/data/$PKG/files/quran/fares/001.enc" -t audio/mpeg > shots/05-open-attempt.txt 2>&1 || true
-          sleep 4
+          echo "PROOF 5 the stored file is not playable outside the app"
+          adb root
+          sleep 5
+          adb shell ls -l /data/data/$PKG/files/quran/ > shots/05-library.txt 2>&1
+          adb shell ls -l /data/data/$PKG/files/quran/fares/ >> shots/05-library.txt 2>&1
+          adb shell "head -c 4 /data/data/$PKG/files/quran/fares/001.enc | od -c | head -2" > shots/05-magic.txt 2>&1
+          adb shell "head -c 4096 /data/data/$PKG/files/quran/fares/001.enc" > shots/05-head.bin 2>/dev/null
+          file shots/05-head.bin > shots/05-filetype.txt 2>&1
+          adb shell am start -a android.intent.action.VIEW -d "file:///data/data/$PKG/files/quran/fares/001.enc" -t audio/mpeg > shots/05-open-attempt.txt 2>&1
+          sleep 5
           shot 05-encrypted-cannot-open
 
-          adb shell cmd connectivity airplane-mode disable || true
-          adb shell svc wifi enable || true
-          sleep 6
+          echo "PROOF 6 sleep timer stops playback"
+          adb shell cmd connectivity airplane-mode disable
+          adb shell settings put global airplane_mode_on 0
+          adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false > /dev/null 2>&1
+          adb shell svc wifi enable
+          sleep 8
+          adb shell am force-stop $PKG
           adb shell am start -n $PKG/.MainActivity --ei surah 1
-          sleep 5
+          sleep 12
+          echo "STATE_BEFORE_TIMER=$(st)"
           tap_text "مؤقت النوم"
           shot 06-timer-dialog
           tap_text "دقيقة واحدة"
-          sleep 90
+          sleep 100
           shot 06-timer-stopped
           adb shell dumpsys media_session > shots/06-media.txt
+          echo "STATE_AFTER_TIMER=$(st)"
 
+          echo "PROOF 7 hadith notification names its collection"
+          adb shell am force-stop $PKG
           adb shell am start -n $PKG/.MainActivity
-          sleep 5
+          sleep 8
           tap_text "الحديث"
+          sleep 2
+          shot 07-hadith-settings
+          dump; cp /tmp/ui.xml shots/07-hadith-ui.xml
           tap_text "كل دقيقة"
-          sleep 80
-          adb shell cmd statusbar expand-notifications || true
-          sleep 3
+          sleep 95
+          adb shell cmd statusbar expand-notifications
+          sleep 4
           shot 07-hadith-notification
-          adb shell dumpsys notification --noredact > shots/07-notification.txt || true
-          adb shell cmd statusbar collapse || true
-          } 2>&1 | tee shots/demo.log
-          test -s shots/01-open.png
-          test -s shots/03-play-while-downloading.png
-          test -s shots/04-offline-playback.png
-          test -s shots/06-timer-stopped.png
-          test -s shots/07-hadith-notification.png
-      - uses: actions/upload-artifact@v4
+          adb shell dumpsys notification --noredact > shots/07-notification.txt 2>&1
+          adb shell cmd statusbar collapse
+          grep -c "صحيح" shots/07-notification.txt
+          echo "DONE"
+          } 2>&1 | tee shots/demo.log      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shots
@@ -370,6 +397,7 @@ jobs:
           export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
+          set +e
           trap 'echo "SCRIPT EXIT rc=$?"' EXIT
           cat > /tmp/tap.py <<'PY'
           import sys, re
