@@ -27045,3 +27045,8 @@ sample 114 measured=? FAIL state= ->
 SHOT sample-114
 + adb shell dumpsys media_session
 + git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sample reads [skip ci]'
++ timeout 90 git push
++ echo DONE-SAMPLE
+DONE-SAMPLE
++ exit 0
