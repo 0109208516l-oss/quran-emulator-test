@@ -3426,3 +3426,39 @@ t10min state=3 pos=615082 surah=quran/14
 t11min state=3 pos=675143 surah=quran/14
 + for i in $(seq 1 15)
 + sleep 60
+++ date -u +%H:%M:%S
++ echo 'START 13:32:07'
+START 13:32:07
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=3835420c90de8ab62b7fc1382440fe7a
++ '[' -f shots/ran-3835420c90de8ab62b7fc1382440fe7a ']'
++ APK_URL='https://drive.usercontent.google.com/download?id=1UZMvxcAukoQvQtWU8GF8T-8hykzM_bHH&export=download&confirm=t'
++ APK_MD5=eb3670f82e63e87053ec59ea07e8dfa4
++ PKG=com.instinct.quran2
++ STAGE=/sdcard/Android/data/com.instinct.quran2/files/Music/staging
++ LIB=/data/data/com.instinct.quran2/files/quran
++ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
++ export ANDROID_AVD_HOME=/home/runner/.android/avd
++ ANDROID_AVD_HOME=/home/runner/.android/avd
++ mkdir -p /home/runner/.android/avd
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ command -v sdkmanager
++ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+++ command -v avdmanager
++ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
++ EMU=/usr/local/lib/android/sdk/emulator/emulator
++ echo 'job 3835420c90de8ab62b7fc1382440fe7a'
+job 3835420c90de8ab62b7fc1382440fe7a
++ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1UZMvxcAukoQvQtWU8GF8T-8hykzM_bHH&export=download&confirm=t'
++ tee shots/apk.txt
+++ cut '-d ' -f1
+++ md5sum app.apk
++ echo 'got eb3670f82e63e87053ec59ea07e8dfa4 want eb3670f82e63e87053ec59ea07e8dfa4'
+got eb3670f82e63e87053ec59ea07e8dfa4 want eb3670f82e63e87053ec59ea07e8dfa4
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+yes: standard output: Broken pipe
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
