@@ -36,7 +36,7 @@
     use_window_alarms=true
     use_mode_manager=false
   Idling history:
-      deep-idle: -132ms
+      deep-idle: -140ms
   Whitelist (except idle) system apps:
     com.android.providers.calendar
     com.android.providers.downloads
@@ -67,32 +67,32 @@
     2000
     10091
     10092
-    10095
-    10100
-    10107
+    10096
+    10101
+    10108
     10129
-    10137
+    10138
     10143
-    10153
+    10154
     10183
-    10191
-    10197
+    10204
+    10205
     10209
   Whitelist user app ids:
     10209
   Whitelist all app ids:
     2000
-    10095
-    10100
-    10107
+    10096
+    10101
+    10108
     10129
     10143
     10183
-    10191
-    10197
+    10204
+    10205
     10209
   Temp whitelist schedule:
-    UID=10142: +15s955ms - 1f0afc3 com.google.android.apps.wellbeing.action.SCREEN_TURNING_OFF/u0
+    UID=10142: +15s882ms - d6788d9 com.google.android.apps.wellbeing.action.SCREEN_TURNING_OFF/u0
   Temp whitelist app ids:
     10142
   mLightEnabled=true  mDeepEnabled=true
@@ -111,7 +111,7 @@
   mLocating=false mHasGps=true mHasFused=true mLocated=false
   mState=IDLE mLightState=OVERRIDE
   mInactiveTimeout=+1m0s0ms
-  mNextAlarmTime=+14m59s865ms
+  mNextAlarmTime=+14m59s853ms
   mNextIdlePendingDelay=+5m0s0ms
   mNextIdleDelay=+30m0s0ms
   mNextLightIdleDelay=+5m0s0ms (flex=+1m0s0ms)

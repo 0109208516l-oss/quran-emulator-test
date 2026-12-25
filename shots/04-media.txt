@@ -3,7 +3,7 @@ MEDIA SESSION SERVICE (dumpsys media_session)
 5 sessions listeners.
 Global priority session is com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
   HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
-    ownerPid=552, ownerUid=1000, userId=0
+    ownerPid=560, ownerUid=1000, userId=0
     package=com.android.server.telecom
     launchIntent=null
     mediaButtonReceiver=null
@@ -26,9 +26,9 @@ Record for full_user=0
   OnMediaKeyEventSessionChangedListener: added 0 listener(s)
   Last MediaButtonReceiver: null
   Media button session is com.instinct.quran2/quran/9 (userId=0)
-  Sessions Stack - have 1 sessions:
+  Sessions Stack - have 2 sessions:
     quran com.instinct.quran2/quran/9 (userId=0)
-      ownerPid=5288, ownerUid=10209, userId=0
+      ownerPid=4857, ownerUid=10209, userId=0
       package=com.instinct.quran2
       launchIntent=null
       mediaButtonReceiver=null
@@ -36,10 +36,24 @@ Record for full_user=0
       flags=0
       rating type=0
       controllers: 6
-      state=PlaybackState {state=PLAYING(3), position=14550, buffered position=0, speed=1.0, updated=207276, actions=567, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=PLAYING(3), position=14562, buffered position=0, speed=1.0, updated=214859, actions=567, custom actions=[], active item id=-1, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
       volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
       metadata: size=2, description=البقرة, فارس عباد, null
+      queueTitle=null, size=0
+    AssistantMediaPlayer: AMP-auto-session-identifier com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
+      ownerPid=1537, ownerUid=10144, userId=0
+      package=com.google.android.googlequicksearchbox
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=3
+      rating type=0
+      controllers: 1
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=36492, actions=2616839, custom actions=[], active item id=-1, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
+      metadata: size=0, description=null, null, null
       queueTitle=null, size=0
 Audio playback (lastly played comes first)
   uid=10209 packages=com.instinct.quran2 
