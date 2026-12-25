@@ -25435,12 +25435,12 @@ t10min state=3 pos=615095 surah=quran/14
 + for i in $(seq 1 15)
 + sleep 60
 ++ date -u +%H:%M:%S
-+ echo 'START 20:39:16'
-START 20:39:16
++ echo 'START 20:21:34'
+START 20:21:34
 ++ md5sum job.sh
 ++ cut '-d ' -f1
-+ H=412f400a65e8a32376e3f8bea7f24328
-+ '[' -f shots/ran-412f400a65e8a32376e3f8bea7f24328 ']'
++ H=c0a2de21b700f42cc5a45678e4fe9ce4
++ '[' -f shots/ran-c0a2de21b700f42cc5a45678e4fe9ce4 ']'
 + APK_URL='https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
 + APK_MD5=d547b17b35c370679abba06074dc8244
 + PKG=com.instinct.quran2
@@ -25458,8 +25458,8 @@ START 20:39:16
 ++ command -v avdmanager
 + AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
 + EMU=/usr/local/lib/android/sdk/emulator/emulator
-+ echo 'job 412f400a65e8a32376e3f8bea7f24328'
-job 412f400a65e8a32376e3f8bea7f24328
++ echo 'job c0a2de21b700f42cc5a45678e4fe9ce4'
+job c0a2de21b700f42cc5a45678e4fe9ce4
 + curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
 + tee shots/apk.txt
 ++ md5sum app.apk
@@ -25489,16 +25489,12 @@ ACCEL=-accel on
 + ok=0
 ++ seq 1 120
 + for i in $(seq 1 120)
-+ grep -q 1
 + adb shell getprop sys.boot_completed
++ grep -q 1
 + sleep 5
 + for i in $(seq 1 120)
 + grep -q 1
 + adb shell getprop sys.boot_completed
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
 + sleep 5
 + for i in $(seq 1 120)
 + adb shell getprop sys.boot_completed
@@ -25513,16 +25509,12 @@ ACCEL=-accel on
 + grep -q 1
 + sleep 5
 + for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
 + grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
 + adb shell getprop sys.boot_completed
-+ grep -q 1
 + ok=1
-+ echo 'BOOTED at 40s'
++ echo 'BOOTED at 30s'
 + tee -a shots/boot.log
-BOOTED at 40s
+BOOTED at 30s
 + break
 + '[' 1 '!=' 1 ']'
 + adb root
@@ -25535,1673 +25527,1853 @@ BOOTED at 40s
 Performing Streamed Install
 Success
 + adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
-+ '[' -f shots/SAMPLE ']'
-+ echo '=== SAMPLE reads'
-=== SAMPLE reads
-+ echo surah,measured,state,pos1,pos2,result
-+ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
++ '[' -f shots/DIAG ']'
++ '[' -f shots/UI_ONLY ']'
++ grep -q d547b17b35c370679abba06074dc8244 shots/proofs.done
++ echo '=== UI SCREENSHOTS'
+=== UI SCREENSHOTS
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
++ sleep 14
++ shot ui-list
++ adb exec-out screencap -p
++ echo 'SHOT ui-list'
+SHOT ui-list
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/ui-list.xml
++ tap_text 'تفعيل الأحاديث'
+++ coord 'تفعيل الأحاديث'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'تفعيل الأحاديث'
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND تفعيل الأحاديث'
+NOTFOUND تفعيل الأحاديث
++ return 0
++ sleep 3
++ shot ui-hadith
++ adb exec-out screencap -p
++ echo 'SHOT ui-hadith'
+SHOT ui-hadith
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/ui-hadith.xml
++ adb shell input keyevent 4
 + sleep 2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 1
++ sleep 12
 + adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '1,?,,,,FAIL'
-+ echo 'sample 1 measured=? FAIL state= ->'
-sample 1 measured=? FAIL state= ->
-+ shot sample-1
++ sleep 12
++ tap_text المشغل
+++ coord المشغل
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py المشغل
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND المشغل'
+NOTFOUND المشغل
++ return 0
++ sleep 4
++ shot ui-player
 + adb exec-out screencap -p
-+ echo 'SHOT sample-1'
-SHOT sample-1
-+ for k in 1 2 3 18 36 55 67 112 114
++ echo 'SHOT ui-player'
+SHOT ui-player
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/ui-player.xml
++ adb logcat -c
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.instinct.quran2/.MainActivity
+TotalTime: 0
+WaitTime: 3
+Complete
++ sleep 14
++ shot 01-open
++ adb exec-out screencap -p
++ echo 'SHOT 01-open'
+SHOT 01-open
++ adb shell dumpsys window
++ grep -i mCurrentFocus
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/02-ui.xml
++ shot 02-list-top
++ adb exec-out screencap -p
++ echo 'SHOT 02-list-top'
+SHOT 02-list-top
+++ grep -c MainActivity shots/01-focus.txt
++ say 'PROOF1 install+launch: 1'
++ echo 'PROOF1 install+launch: 1'
++ tee -a /tmp/proof.txt
+PROOF1 install+launch: 1
++ echo '=== PROOF 3 play while downloading'
+=== PROOF 3 play while downloading
 + adb shell am force-stop com.instinct.quran2
-+ sleep 2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 2
++ sleep 25
++ echo 'staging at 25s'
+staging at 25s
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 111272
+-rwxrwx--- 1 u0_a209 ext_data_rw   5148081 2026-12-25 20:25 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 20:24 fares-002.mp3
 + adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 2
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ head -1
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
++ sleep 15
 ++ st
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ grep -o 'position=[0-9][0-9]*'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '2,?,,,,FAIL'
-+ echo 'sample 2 measured=? FAIL state= ->'
-sample 2 measured=? FAIL state= ->
-+ shot sample-2
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-2'
-SHOT sample-2
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 3
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
++ S1=3
 ++ pos
 ++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'position=[0-9][0-9]*'
 ++ head -1
 ++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '3,?,,,,FAIL'
-+ echo 'sample 3 measured=? FAIL state= ->'
-sample 3 measured=? FAIL state= ->
-+ shot sample-3
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-3'
-SHOT sample-3
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 18
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ adb shell dumpsys media_session
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
++ P1=9959
++ echo 'staging while playing'
+staging while playing
++ adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
+total 116132
+-rwxrwx--- 1 u0_a209 ext_data_rw   9946025 2026-12-25 20:25 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 20:24 fares-002.mp3
++ sleep 12
 ++ st
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-+ p1=
-+ sleep 6
++ S2=3
 ++ pos
 ++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'position=[0-9][0-9]*'
 ++ head -1
 ++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '18,?,,,,FAIL'
-+ echo 'sample 18 measured=? FAIL state= ->'
-sample 18 measured=? FAIL state= ->
-+ shot sample-18
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-18'
-SHOT sample-18
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 36
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '36,?,,,,FAIL'
-+ echo 'sample 36 measured=? FAIL state= ->'
-sample 36 measured=? FAIL state= ->
-+ shot sample-36
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-36'
-SHOT sample-36
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 55
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ adb shell dumpsys media_session
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '55,?,,,,FAIL'
-+ echo 'sample 55 measured=? FAIL state= ->'
-sample 55 measured=? FAIL state= ->
-+ shot sample-55
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-55'
-SHOT sample-55
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 67
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'position=[0-9][0-9]*'
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ cut -d/ -f2
-++ head -1
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '67,?,,,,FAIL'
-+ echo 'sample 67 measured=? FAIL state= ->'
-sample 67 measured=? FAIL state= ->
-+ shot sample-67
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-67'
-SHOT sample-67
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 112
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-++ cut -d/ -f2
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '112,?,,,,FAIL'
-+ echo 'sample 112 measured=? FAIL state= ->'
-sample 112 measured=? FAIL state= ->
-+ shot sample-112
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-112'
-SHOT sample-112
-+ for k in 1 2 3 18 36 55 67 112 114
-+ adb shell am force-stop com.instinct.quran2
-+ sleep 2
-+ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 114
-+ s1=
-++ seq 1 12
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-+ for w in $(seq 1 12)
-+ sleep 3
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-+ s1=
-+ '[' '' = 3 ']'
-+ '[' '' = 2 ']'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ cut -d= -f2
-+ p1=
-+ sleep 6
-++ pos
-++ adb shell dumpsys media_session
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ cut -d= -f2
-+ p2=
-++ adb shell dumpsys media_session
-++ cut -d/ -f2
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ cur=
-+ res=FAIL
-+ '[' '' = 3 ']'
-+ echo '114,?,,,,FAIL'
-+ echo 'sample 114 measured=? FAIL state= ->'
-sample 114 measured=? FAIL state= ->
-+ shot sample-114
-+ adb exec-out screencap -p
-+ echo 'SHOT sample-114'
-SHOT sample-114
++ P2=24963
 + adb shell dumpsys media_session
-+ git add -A shots
-+ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sample reads [skip ci]'
-+ timeout 90 git push
-+ echo DONE-SAMPLE
-DONE-SAMPLE
-+ exit 0
-++ date -u +%H:%M:%S
-+ echo 'START 20:52:53'
-START 20:52:53
-++ md5sum job.sh
-++ cut '-d ' -f1
-+ H=412f400a65e8a32376e3f8bea7f24328
-+ '[' -f shots/ran-412f400a65e8a32376e3f8bea7f24328 ']'
-+ APK_URL='https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
-+ APK_MD5=d547b17b35c370679abba06074dc8244
-+ PKG=com.instinct.quran2
-+ STAGE=/sdcard/Android/data/com.instinct.quran2/files/Music/staging
-+ LIB=/data/data/com.instinct.quran2/files/quran
-+ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-+ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-+ export ANDROID_AVD_HOME=/home/runner/.android/avd
-+ ANDROID_AVD_HOME=/home/runner/.android/avd
-+ mkdir -p /home/runner/.android/avd
-+ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-++ command -v sdkmanager
-+ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
-++ command -v avdmanager
-+ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
-+ EMU=/usr/local/lib/android/sdk/emulator/emulator
-+ echo 'job 412f400a65e8a32376e3f8bea7f24328'
-job 412f400a65e8a32376e3f8bea7f24328
-+ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
-+ tee shots/apk.txt
-++ md5sum app.apk
-++ cut '-d ' -f1
-+ echo 'got d547b17b35c370679abba06074dc8244 want d547b17b35c370679abba06074dc8244'
-got d547b17b35c370679abba06074dc8244 want d547b17b35c370679abba06074dc8244
-+ yes
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
-yes: standard output: Broken pipe
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
-+ echo no
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
-+ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
-+ sudo tee /etc/udev/rules.d/99-kvm4all.rules
-+ sudo udevadm control --reload-rules
-+ sudo udevadm trigger --name-match=kvm
-+ sudo chmod 666 /dev/kvm
-+ ls -l /dev/kvm
-+ '[' -r /dev/kvm ']'
-+ '[' -w /dev/kvm ']'
-+ ACCEL='-accel on'
-+ echo 'ACCEL=-accel on'
-+ tee -a shots/boot.log
-ACCEL=-accel on
-+ adb start-server
-+ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel on -camera-back none -camera-front none
-+ ok=0
-++ seq 1 120
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-++ date -u +%H:%M:%S
-+ echo 'START 21:18:28'
-START 21:18:28
-++ md5sum job.sh
-++ cut '-d ' -f1
-+ H=412f400a65e8a32376e3f8bea7f24328
-+ '[' -f shots/ran-412f400a65e8a32376e3f8bea7f24328 ']'
-+ APK_URL='https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
-+ APK_MD5=d547b17b35c370679abba06074dc8244
-+ PKG=com.instinct.quran2
-+ STAGE=/sdcard/Android/data/com.instinct.quran2/files/Music/staging
-+ LIB=/data/data/com.instinct.quran2/files/quran
-+ export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-+ ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-+ export ANDROID_AVD_HOME=/home/runner/.android/avd
-+ ANDROID_AVD_HOME=/home/runner/.android/avd
-+ mkdir -p /home/runner/.android/avd
-+ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-++ command -v sdkmanager
-+ SDKMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
-++ command -v avdmanager
-+ AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
-+ EMU=/usr/local/lib/android/sdk/emulator/emulator
-+ echo 'job 412f400a65e8a32376e3f8bea7f24328'
-job 412f400a65e8a32376e3f8bea7f24328
-+ curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t'
-+ tee shots/apk.txt
-++ md5sum app.apk
-++ cut '-d ' -f1
-+ echo 'got d547b17b35c370679abba06074dc8244 want d547b17b35c370679abba06074dc8244'
-got d547b17b35c370679abba06074dc8244 want d547b17b35c370679abba06074dc8244
-+ yes
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
-yes: standard output: Broken pipe
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-35;google_apis;x86_64'
-+ echo no
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-35;google_apis;x86_64' --force
-+ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'
-+ sudo tee /etc/udev/rules.d/99-kvm4all.rules
-+ sudo udevadm control --reload-rules
-+ sudo udevadm trigger --name-match=kvm
-+ sudo chmod 666 /dev/kvm
-+ ls -l /dev/kvm
-+ '[' -r /dev/kvm ']'
-+ '[' -w /dev/kvm ']'
-+ ACCEL='-accel on'
-+ echo 'ACCEL=-accel on'
-+ tee -a shots/boot.log
-ACCEL=-accel on
-+ adb start-server
-+ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect -accel on -camera-back none -camera-front none
-+ ok=0
-++ seq 1 120
-+ for i in $(seq 1 120)
-+ grep -q 1
-+ adb shell getprop sys.boot_completed
-+ sleep 5
-+ for i in $(seq 1 120)
-+ grep -q 1
-+ adb shell getprop sys.boot_completed
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
-+ grep -q 1
-+ adb shell getprop sys.boot_completed
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ sleep 5
-+ for i in $(seq 1 120)
-+ adb shell getprop sys.boot_completed
-+ grep -q 1
-+ ok=1
-+ echo 'BOOTED at 45s'
-+ tee -a shots/boot.log
-BOOTED at 45s
++ adb logcat -d
++ echo LOG3
+LOG3
++ tail -25
++ grep -a -E 'quran2|AndroidRuntime|MediaPlayer' shots/logcat-3.txt
++ grep -a -v ApkAssets
+12-25 20:25:02.906  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:02.917  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:02.918  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:02.918  1059  1059 W AudioMediaPlayerWrapper: onMetadataChanged(): com.instinct.quran2 tried to update with no new data
+12-25 20:25:02.936   555  1716 I MediaSessionStack: removeSession | record: com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
+12-25 20:25:02.936   555  1716 D MediaSessionService: destroySessionLocked: record=com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
+12-25 20:25:02.939  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:02.940  4093  4093 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 20:25:02.941  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:03.099   889   889 D MediaResumeListener: Checking for service component for com.instinct.quran2
+12-25 20:25:07.896   555  1699 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=4957, buffered position=0, speed=1.0, updated=144294, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:25:07.897  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:07.897  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:12.897   555  1701 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=9959, buffered position=0, speed=1.0, updated=149296, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:25:12.899  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:12.900  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:17.899   555  1699 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=14960, buffered position=0, speed=1.0, updated=154297, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:25:17.900  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:17.902  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:22.900   555  1699 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=19962, buffered position=0, speed=1.0, updated=159298, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:25:22.902  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:22.902  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:27.902   555  1691 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=24963, buffered position=0, speed=1.0, updated=164300, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:25:27.903  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 20:25:27.903  1059  1059 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
++ trace
+job.sh: line 198: trace: command not found
++ shot 03-play-while-downloading
++ adb exec-out screencap -p
++ echo 'SHOT 03-play-while-downloading'
+SHOT 03-play-while-downloading
++ adb shell dumpsys media_session
++ say 'PROOF3 play-while-downloading: state=3 pos1=9959 pos2=24963'
++ echo 'PROOF3 play-while-downloading: state=3 pos1=9959 pos2=24963'
++ tee -a /tmp/proof.txt
+PROOF3 play-while-downloading: state=3 pos1=9959 pos2=24963
++ echo '=== PROOF 4 offline playback of a stored surah'
+=== PROOF 4 offline playback of a stored surah
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei download 1
++ stored=0
+++ seq 1 60
++ for i in $(seq 1 60)
++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares/001.enc
++ grep -q 001.enc
++ stored=1
++ echo 'stored at poll 1'
+stored at poll 1
 + break
-+ '[' 1 '!=' 1 ']'
-+ adb root
++ say 'PROOF4a surah1 stored: 1'
++ tee -a /tmp/proof.txt
++ echo 'PROOF4a surah1 stored: 1'
+PROOF4a surah1 stored: 1
++ adb shell ls -l /data/data/com.instinct.quran2/files/quran/fares
++ adb shell cmd connectivity airplane-mode enable
++ adb shell settings put global airplane_mode_on 1
++ adb shell svc wifi disable
++ sleep 4
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 12
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
++ O1=3
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ OP1=9558
++ sleep 8
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
++ O2=3
+++ pos
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
++ OP2=14560
++ shot 04-offline-playback
++ adb exec-out screencap -p
++ echo 'SHOT 04-offline-playback'
+SHOT 04-offline-playback
++ adb shell dumpsys media_session
++ adb shell settings get global airplane_mode_on
+++ cat shots/04-airplane.txt
++ say 'PROOF4 offline: state=3 pos1=9558 pos2=14560 airplane=1'
++ echo 'PROOF4 offline: state=3 pos1=9558 pos2=14560 airplane=1'
++ tee -a /tmp/proof.txt
+PROOF4 offline: state=3 pos1=9558 pos2=14560 airplane=1
++ echo '=== PROOF 5 encrypted file unusable outside the app'
+=== PROOF 5 encrypted file unusable outside the app
++ adb shell 'head -c 4 /data/data/com.instinct.quran2/files/quran/fares/001.enc | od -c | head -2'
++ adb shell 'head -c 4096 /data/data/com.instinct.quran2/files/quran/fares/001.enc'
++ file shots/05-head.bin
++ adb shell am start -a android.intent.action.VIEW -d file:///data/data/com.instinct.quran2/files/quran/fares/001.enc -t audio/mpeg
 + sleep 5
++ shot 05-encrypted-cannot-open
++ adb exec-out screencap -p
++ echo 'SHOT 05-encrypted-cannot-open'
+SHOT 05-encrypted-cannot-open
+++ cut -c1-40
+++ tr -d '\n'
+++ cat shots/05-filetype.txt
++ say 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
++ echo 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
++ tee -a /tmp/proof.txt
+PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data
++ echo '=== PROOF 6 sleep timer'
+=== PROOF 6 sleep timer
++ adb shell cmd connectivity airplane-mode disable
++ adb shell settings put global airplane_mode_on 0
++ adb shell svc wifi enable
++ sleep 6
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 12
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
++ T0=3
++ tap_text 'مؤقت النوم'
+++ coord 'مؤقت النوم'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'مؤقت النوم'
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND مؤقت النوم'
+NOTFOUND مؤقت النوم
++ return 0
++ shot 06-timer-dialog
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-dialog'
+SHOT 06-timer-dialog
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/06-timer-ui.xml
++ tap_text 'دقيقة واحدة'
+++ coord 'دقيقة واحدة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'دقيقة واحدة'
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND دقيقة واحدة'
+NOTFOUND دقيقة واحدة
++ return 0
++ sleep 75
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
++ T1=3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
++ TP=89510
++ shot 06-timer-stopped
++ adb exec-out screencap -p
++ echo 'SHOT 06-timer-stopped'
+SHOT 06-timer-stopped
++ adb shell dumpsys media_session
++ adb logcat -d
++ echo LOG6
+LOG6
++ grep -a -v ApkAssets
++ grep -a -E 'quran2|AndroidRuntime' shots/logcat-6.txt
++ tail -15
+12-25 20:26:29.712   555   923 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=19500, buffered position=0, speed=1.0, updated=226110, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:34.714   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=24501, buffered position=0, speed=1.0, updated=231112, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:39.714   555   922 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=29502, buffered position=0, speed=1.0, updated=236112, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:44.715   555   922 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=34502, buffered position=0, speed=1.0, updated=241113, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:49.715   555  1235 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=39502, buffered position=0, speed=1.0, updated=246113, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:54.716   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=44503, buffered position=0, speed=1.0, updated=251114, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:26:59.716   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=49503, buffered position=0, speed=1.0, updated=256114, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:04.717   555   923 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=54504, buffered position=0, speed=1.0, updated=261115, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:09.718   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=59505, buffered position=0, speed=1.0, updated=266116, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:14.719   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=64506, buffered position=0, speed=1.0, updated=271117, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:19.719   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=69506, buffered position=0, speed=1.0, updated=276117, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:24.720   555  1235 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=74507, buffered position=0, speed=1.0, updated=281118, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:29.721   555   923 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=79508, buffered position=0, speed=1.0, updated=286119, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:34.721   555   923 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=84509, buffered position=0, speed=1.0, updated=291119, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 20:27:39.723   555  1236 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=89510, buffered position=0, speed=1.0, updated=296121, actions=567, custom actions=[], active item id=-1, error=null}
++ say 'PROOF6 sleep timer: before=3 after=3 pos=89510'
++ echo 'PROOF6 sleep timer: before=3 after=3 pos=89510'
++ tee -a /tmp/proof.txt
+PROOF6 sleep timer: before=3 after=3 pos=89510
++ echo '=== PROOF 7 hadith notification'
+=== PROOF 7 hadith notification
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
++ sleep 10
++ tap_text الأحاديث
+++ coord الأحاديث
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py الأحاديث
++ c='253 1484'
++ '[' -z '253 1484' ']'
++ set -- 253 1484
++ adb shell input tap 253 1484
++ sleep 2
++ shot 07-hadith-settings
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-settings'
+SHOT 07-hadith-settings
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/07-hadith-ui.xml
++ tap_text 'كل دقيقة'
+++ coord 'كل دقيقة'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'كل دقيقة'
++ c='539 1099'
++ '[' -z '539 1099' ']'
++ set -- 539 1099
++ adb shell input tap 539 1099
++ sleep 2
++ sleep 80
++ adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 07-hadith-notification
++ adb exec-out screencap -p
++ echo 'SHOT 07-hadith-notification'
+SHOT 07-hadith-notification
++ adb shell dumpsys notification --noredact
++ adb shell cmd statusbar collapse
+++ grep -c صحيح shots/07-notification.txt
++ N=2
++ say 'PROOF7 hadith notification: hadith_lines=2'
++ echo 'PROOF7 hadith notification: hadith_lines=2'
++ tee -a /tmp/proof.txt
+PROOF7 hadith notification: hadith_lines=2
++ echo '=== PROOF 0 playback with the screen off and the device dozing'
+=== PROOF 0 playback with the screen off and the device dozing
++ adb shell dumpsys deviceidle whitelist +com.instinct.quran2
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 12
+++ pos
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
++ P_BEFORE=9554
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ SU_BEFORE=quran/15
++ adb shell input keyevent 26
++ sleep 5
++ adb shell dumpsys battery unplug
++ adb shell dumpsys deviceidle force-idle
++ adb shell dumpsys power
++ adb shell dumpsys deviceidle
+++ seq 1 15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't1min state=3 pos=74571 surah=quran/15'
+t1min state=3 pos=74571 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ adb shell dumpsys media_session
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't2min state=3 pos=134587 surah=quran/15'
+t2min state=3 pos=134587 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't3min state=3 pos=194599 surah=quran/15'
+t3min state=3 pos=194599 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't4min state=3 pos=254611 surah=quran/15'
+t4min state=3 pos=254611 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ head -1
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't5min state=3 pos=314622 surah=quran/15'
+t5min state=3 pos=314622 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't6min state=3 pos=374631 surah=quran/15'
+t6min state=3 pos=374631 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't7min state=3 pos=434643 surah=quran/15'
+t7min state=3 pos=434643 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't8min state=3 pos=494654 surah=quran/15'
+t8min state=3 pos=494654 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't9min state=3 pos=554665 surah=quran/15'
+t9min state=3 pos=554665 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ head -1
+++ adb shell dumpsys media_session
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't10min state=3 pos=614675 surah=quran/15'
+t10min state=3 pos=614675 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't11min state=3 pos=674684 surah=quran/15'
+t11min state=3 pos=674684 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't12min state=3 pos=734695 surah=quran/15'
+t12min state=3 pos=734695 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't13min state=3 pos=794705 surah=quran/15'
+t13min state=3 pos=794705 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'quran/[0-9]*'
++ echo 't14min state=3 pos=854713 surah=quran/15'
+t14min state=3 pos=854713 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't15min state=3 pos=914724 surah=quran/15'
+t15min state=3 pos=914724 surah=quran/15
+++ pos
+++ grep -o 'position=[0-9][0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
++ P_AFTER=914724
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ SU_AFTER=quran/15
++ adb shell dumpsys deviceidle unforce
++ adb shell dumpsys battery reset
++ adb shell input keyevent 26
++ sleep 3
++ shot 00-screen-off
++ adb exec-out screencap -p
++ echo 'SHOT 00-screen-off'
+SHOT 00-screen-off
++ adb shell dumpsys media_session
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
++ say 'PROOF0 screen-off: before=9554(quran/15) after=914724(quran/15) state=3'
++ echo 'PROOF0 screen-off: before=9554(quran/15) after=914724(quran/15) state=3'
++ tee -a /tmp/proof.txt
+PROOF0 screen-off: before=9554(quran/15) after=914724(quran/15) state=3
++ cp /tmp/proof.txt shots/PROOF-A.txt
++ echo d547b17b35c370679abba06074dc8244
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'proofs d547b17b35c370679abba06074dc8244 [skip ci]'
++ timeout 90 git push
++ echo 'proofs committed'
+proofs committed
++ grep -q PROOF0 shots/PROOF-A.txt
++ echo '=== SWEEPS'
+=== SWEEPS
+++ grep -c PASS shots/results-fares.csv
++ '[' 0 -ge 114 ']'
++ sweep fares 'فارس عباد'
++ REC=fares
++ RNAME='فارس عباد'
++ echo 'SWEEP fares'
+SWEEP fares
++ echo surah,measured,state,pos1,pos2,result
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -W -n com.instinct.quran2/.MainActivity
++ sleep 12
++ '[' fares = basit ']'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/b0-ui-fares.xml
++ tap_text 'تنزيل الكل'
+++ coord 'تنزيل الكل'
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py 'تنزيل الكل'
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND تنزيل الكل'
+NOTFOUND تنزيل الكل
++ return 0
+++ seq 1 20
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ for w in $(seq 1 20)
++ sleep 3
++ coord ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ python3 /tmp/tap.py ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ '[' -n '' ']'
++ shot b1-dialog-fares
++ adb exec-out screencap -p
++ echo 'SHOT b1-dialog-fares'
+SHOT b1-dialog-fares
++ tap_text ابدأ
+++ coord ابدأ
+++ dump
+++ adb shell uiautomator dump /sdcard/ui.xml
+++ adb shell cat /sdcard/ui.xml
+++ python3 /tmp/tap.py ابدأ
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND ابدأ'
+NOTFOUND ابدأ
++ return 0
++ sleep 12
++ shot b2-started-fares
++ adb exec-out screencap -p
++ echo 'SHOT b2-started-fares'
+SHOT b2-started-fares
++ shot b2-started-fares
++ adb exec-out screencap -p
++ echo 'SHOT b2-started-fares'
+SHOT b2-started-fares
++ n=0
+++ seq 1 240
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 5 stored=2'
+poll 5 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 10 stored=2'
+poll 10 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 15 stored=2'
+poll 15 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 20 stored=2'
+poll 20 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 25 stored=2'
+poll 25 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 30 stored=2'
+poll 30 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 35 stored=2'
+poll 35 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 40 stored=2'
+poll 40 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 45 stored=2'
+poll 45 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 50 stored=2'
+poll 50 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 55 stored=2'
+poll 55 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 60 stored=2'
+poll 60 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 65 stored=2'
+poll 65 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 70 stored=2'
+poll 70 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 75 stored=2'
+poll 75 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 80 stored=2'
+poll 80 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 85 stored=2'
+poll 85 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 90 stored=2'
+poll 90 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ grep -c '\.enc'
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 4 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 0 = 0 ']'
++ echo 'poll 95 stored=2'
+poll 95 stored=2
++ git add -A shots
++ git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m 'sweep fares stored 2 [skip ci]'
++ timeout 90 git push
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 1 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 2 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20
++ for i in $(seq 1 240)
+++ adb shell ls /data/data/com.instinct.quran2/files/quran/fares
+++ grep -c '\.enc'
++ n=2
++ '[' 3 = 0 ']'
++ '[' 2 -ge 114 ']'
++ sleep 20

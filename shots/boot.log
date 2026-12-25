@@ -89,20 +89,10 @@ ACCEL=-accel on
 BOOTED at 45s
 restarting adbd as root
 Physical size: 1080x2400
-crw-rw-rw- 1 root kvm 10, 232 Dec 25 20:40 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 20:22 /dev/kvm
 ACCEL=-accel on
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-BOOTED at 40s
+BOOTED at 30s
 restarting adbd as root
 Physical size: 1080x2400
-crw-rw-rw- 1 root kvm 10, 232 Dec 25 20:53 /dev/kvm
-ACCEL=-accel on
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-crw-rw-rw- 1 root kvm 10, 232 Dec 25 21:19 /dev/kvm
-ACCEL=-accel on
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-BOOTED at 45s
-restarting adbd as root
