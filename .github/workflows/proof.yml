@@ -25,16 +25,28 @@ jobs:
           curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
           echo "got $(md5sum app.apk | cut -d' ' -f1) want $APK_MD5" | tee shots/apk.txt
           test "$(md5sum app.apk | cut -d' ' -f1)" = "$APK_MD5"
+      - name: emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
+            echo "EMU_ACCEL=-accel on" >> "$GITHUB_ENV"
+          else
+            echo "EMU_ACCEL=-accel off" >> "$GITHUB_ENV"
+          fi
+          ls -l /dev/kvm || true
       - name: emulator probe
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: default
+          target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          emulator-boot-timeout: 1800
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${{ env.EMU_ACCEL }}
           script: |
-            exec > >(tee shots/run.log) 2>&1
+            {
             set -x
             adb devices
             adb shell getprop ro.build.version.sdk
@@ -47,6 +59,7 @@ jobs:
             adb shell dumpsys window | grep -i mCurrentFocus
             adb exec-out screencap -p > shots/probe.png
             ls -l shots
+            } 2>&1 | tee shots/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,16 +85,28 @@ jobs:
           mkdir -p shots
           curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
           test "$(md5sum app.apk | cut -d' ' -f1)" = "$APK_MD5"
+      - name: emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
+            echo "EMU_ACCEL=-accel on" >> "$GITHUB_ENV"
+          else
+            echo "EMU_ACCEL=-accel off" >> "$GITHUB_ENV"
+          fi
+          ls -l /dev/kvm || true
       - name: emulator demo
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: default
+          target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          emulator-boot-timeout: 1800
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${{ env.EMU_ACCEL }}
           script: |
-            exec > >(tee shots/demo.log) 2>&1
+            {
             set -x
             cat > /tmp/tap.py <<'PY'
             import sys, re
@@ -169,6 +194,7 @@ jobs:
             shot 07-hadith-notification
             adb shell dumpsys notification --noredact > shots/07-notification.txt || true
             adb shell cmd statusbar collapse || true
+            } 2>&1 | tee shots/demo.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -198,16 +224,28 @@ jobs:
           mkdir -p shots
           curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
           test "$(md5sum app.apk | cut -d' ' -f1)" = "$APK_MD5"
+      - name: emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
+            echo "EMU_ACCEL=-accel on" >> "$GITHUB_ENV"
+          else
+            echo "EMU_ACCEL=-accel off" >> "$GITHUB_ENV"
+          fi
+          ls -l /dev/kvm || true
       - name: emulator all surahs
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: default
+          target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          emulator-boot-timeout: 1800
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${{ env.EMU_ACCEL }}
           script: |
-            exec > >(tee "shots/log-${{ matrix.reciter }}.txt") 2>&1
+            {
             set -x
             cat > /tmp/tap.py <<'PY'
             import sys, re
@@ -272,6 +310,7 @@ jobs:
             sleep 12
             shot "02-surah2-${{ matrix.reciter }}"
             adb shell dumpsys media_session > "shots/02-media-${{ matrix.reciter }}.txt"
+            } 2>&1 | tee "shots/log-${{ matrix.reciter }}.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
