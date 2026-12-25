@@ -1058,3 +1058,13 @@ SHOT 03-after-download-start
 + touch shots/ran-8af6243ba3eb7ce38bb33fed2b0abd2d
 + echo DONE
 DONE
+++ date -u +%H:%M:%S
++ echo 'START 10:26:35'
+START 10:26:35
+++ md5sum job.sh
+++ cut '-d ' -f1
++ H=8af6243ba3eb7ce38bb33fed2b0abd2d
++ '[' -f shots/ran-8af6243ba3eb7ce38bb33fed2b0abd2d ']'
++ echo 'already ran 8af6243ba3eb7ce38bb33fed2b0abd2d'
+already ran 8af6243ba3eb7ce38bb33fed2b0abd2d
++ exit 0
