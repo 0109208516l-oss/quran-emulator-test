@@ -3,7 +3,7 @@ MEDIA SESSION SERVICE (dumpsys media_session)
 5 sessions listeners.
 Global priority session is com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
   HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton/1 (userId=0)
-    ownerPid=550, ownerUid=1000, userId=0
+    ownerPid=553, ownerUid=1000, userId=0
     package=com.android.server.telecom
     launchIntent=null
     mediaButtonReceiver=null
@@ -25,9 +25,24 @@ Record for full_user=0
   OnMediaKeyEventDispatchedListener: added 0 listener(s)
   OnMediaKeyEventSessionChangedListener: added 0 listener(s)
   Last MediaButtonReceiver: null
-  Media button session is null
-  Sessions Stack - have 0 sessions:
+  Media button session is com.instinct.quran2/quran/7 (userId=0)
+  Sessions Stack - have 1 sessions:
+    quran com.instinct.quran2/quran/7 (userId=0)
+      ownerPid=5514, ownerUid=10209, userId=0
+      package=com.instinct.quran2
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 6
+      state=PlaybackState {state=PLAYING(3), position=14921, buffered position=0, speed=1.0, updated=281584, actions=567, custom actions=[], active item id=-1, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+      queueTitle=null, size=0
 Audio playback (lastly played comes first)
+  uid=10209 packages=com.instinct.quran2 
 Media session config:
   media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
   media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]

@@ -1,1 +1,1 @@
-shots/05-head.bin: empty
+shots/05-head.bin: data
