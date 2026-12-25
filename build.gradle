@@ -10,6 +10,15 @@ buildscript {
 
 apply plugin: 'com.android.application'
 
+// AGP resolves aapt2 and friends as project dependencies, so the project needs its own
+// repositories block as well as the buildscript one above.
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
 android {
     namespace 'com.instinct.quran2'
     compileSdk 35
