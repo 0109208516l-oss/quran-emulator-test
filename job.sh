@@ -532,8 +532,10 @@ if [ "$MODE" = "repair" ]; then
   adb shell dumpsys jobscheduler > /tmp/jobs1.txt 2>&1
   grep "$PKG" /tmp/jobs1.txt | head -20 > shots/08-jobs-before.txt
   cat shots/08-jobs-before.txt
-  jobid=$(grep "$PKG" /tmp/jobs1.txt | grep -o '/[0-9]*: ' | head -1 | tr -dc '0-9')
+  jobid=$(grep "$PKG" /tmp/jobs1.txt | grep -o 'JOB #u0a[0-9]*/[0-9]*' | head -1 | sed 's#.*/##')
+  if [ -z "$jobid" ]; then jobid=4207; echo "PROOF8 no job in dumpsys, falling back to the known id 4207"; fi
   echo "PROOF8 jobid=[$jobid]"
+  adb shell dumpsys jobscheduler > shots/08-jobs-full.txt 2>&1
   adb shell logcat -c > /dev/null 2>&1
   if [ -n "$jobid" ]; then adb shell cmd jobscheduler run -f $PKG $jobid > shots/08-run1.txt 2>&1; cat shots/08-run1.txt; else echo "NO JOB SCHEDULED" | tee shots/08-run1.txt; fi
   r3=0; r7=0; r11=0

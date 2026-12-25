@@ -360,6 +360,8 @@ public class MainActivity extends Activity {
             for (int n = 1; n <= Surahs.COUNT && downloading; n++) {
                 if (stored(rec, n)) continue;
                 try { Lib.fetch(MainActivity.this, rec, n); } catch (Exception e) { }
+                // the library changed, so arm the 12-hour repair now rather than waiting for the queue
+                if (stored(rec, n)) RepairJob.schedule(MainActivity.this);
                 final int nn = n;
                 ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
             }
@@ -379,6 +381,7 @@ public class MainActivity extends Activity {
         updateStatus();
         pool.execute(() -> {
             try { Lib.fetch(MainActivity.this, rec, num); } catch (Exception e) { }
+            if (stored(rec, num)) RepairJob.schedule(MainActivity.this);
             downloading = false;
             ui.post(() -> {
                 if (onList) { refreshRows(); updateStatus(); }
