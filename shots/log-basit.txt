@@ -1,0 +1,5435 @@
++ set +e
++ trap 'echo "SCRIPT EXIT rc=$?"' EXIT
++ cat
++ adb install -r app.apk
+Performing Streamed Install
+Success
++ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
++ adb shell am start -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
++ sleep 12
++ '[' basit = basit ']'
++ tap_text 'فارس عباد'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py 'فارس عباد'
++ c='516 108'
++ '[' -z '516 108' ']'
++ adb shell input tap 516 108
++ sleep 1
++ sleep 2
++ tap_text 'عبد الباسط عبد الصمد'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py 'عبد الباسط عبد الصمد'
++ c='516 156'
++ '[' -z '516 156' ']'
++ adb shell input tap 516 156
++ sleep 1
++ sleep 3
++ shot 00-start-basit
++ adb exec-out screencap -p
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/00-ui-basit.xml
++ tap_text 'تنزيل الكل'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py 'تنزيل الكل'
++ c='889 194'
++ '[' -z '889 194' ']'
++ adb shell input tap 889 194
++ sleep 1
++ sleep 4
++ shot 00-dialog-basit
++ adb exec-out screencap -p
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/00-dialog-ui-basit.xml
++ tap_text ابدأ
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py ابدأ
++ c='868 1290'
++ '[' -z '868 1290' ']'
++ adb shell input tap 868 1290
++ sleep 1
++ sleep 5
++ shot 00-started-basit
++ adb exec-out screencap -p
+++ seq 1 360
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ for i in $(seq 1 360)
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ grep -q 'محفوظة 114 من 114' /tmp/ui.xml
++ sleep 15
++ shot 01-all-stored-basit
++ adb exec-out screencap -p
++ echo surah,state,pos1,pos2,result
+++ seq 1 114
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 1
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 1,state=,0,0,FAIL
++ echo 'surah 1 FAIL state= 0->0'
+surah 1 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 2
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 2,state=,0,0,FAIL
++ echo 'surah 2 FAIL state= 0->0'
+surah 2 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 3
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 3,state=,0,0,FAIL
++ echo 'surah 3 FAIL state= 0->0'
+surah 3 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 4
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 4,state=,0,0,FAIL
++ echo 'surah 4 FAIL state= 0->0'
+surah 4 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 5
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 5,state=,0,0,FAIL
++ echo 'surah 5 FAIL state= 0->0'
+surah 5 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 6
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 6,state=,0,0,FAIL
++ echo 'surah 6 FAIL state= 0->0'
+surah 6 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 7
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 7,state=,0,0,FAIL
++ echo 'surah 7 FAIL state= 0->0'
+surah 7 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 8
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 8,state=,0,0,FAIL
++ echo 'surah 8 FAIL state= 0->0'
+surah 8 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 9
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 9,state=,0,0,FAIL
++ echo 'surah 9 FAIL state= 0->0'
+surah 9 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 10
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 10,state=,0,0,FAIL
++ echo 'surah 10 FAIL state= 0->0'
+surah 10 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 11
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 11,state=,0,0,FAIL
++ echo 'surah 11 FAIL state= 0->0'
+surah 11 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 12
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 12,state=,0,0,FAIL
++ echo 'surah 12 FAIL state= 0->0'
+surah 12 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 13
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 13,state=,0,0,FAIL
++ echo 'surah 13 FAIL state= 0->0'
+surah 13 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 14
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 14,state=,0,0,FAIL
++ echo 'surah 14 FAIL state= 0->0'
+surah 14 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 15
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 15,state=,0,0,FAIL
++ echo 'surah 15 FAIL state= 0->0'
+surah 15 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 16
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 16,state=,0,0,FAIL
++ echo 'surah 16 FAIL state= 0->0'
+surah 16 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 17
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 17,state=,0,0,FAIL
++ echo 'surah 17 FAIL state= 0->0'
+surah 17 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 18
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 18,state=,0,0,FAIL
++ echo 'surah 18 FAIL state= 0->0'
+surah 18 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 19
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 19,state=,0,0,FAIL
++ echo 'surah 19 FAIL state= 0->0'
+surah 19 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 20
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 20,state=,0,0,FAIL
++ echo 'surah 20 FAIL state= 0->0'
+surah 20 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 21
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 21,state=,0,0,FAIL
++ echo 'surah 21 FAIL state= 0->0'
+surah 21 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 22
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 22,state=,0,0,FAIL
++ echo 'surah 22 FAIL state= 0->0'
+surah 22 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 23
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 23,state=,0,0,FAIL
++ echo 'surah 23 FAIL state= 0->0'
+surah 23 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 24
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 24,state=,0,0,FAIL
++ echo 'surah 24 FAIL state= 0->0'
+surah 24 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 25
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 25,state=,0,0,FAIL
++ echo 'surah 25 FAIL state= 0->0'
+surah 25 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 26
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 26,state=,0,0,FAIL
++ echo 'surah 26 FAIL state= 0->0'
+surah 26 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 27
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 27,state=,0,0,FAIL
++ echo 'surah 27 FAIL state= 0->0'
+surah 27 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 28
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 28,state=,0,0,FAIL
++ echo 'surah 28 FAIL state= 0->0'
+surah 28 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 29
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 29,state=,0,0,FAIL
++ echo 'surah 29 FAIL state= 0->0'
+surah 29 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 30
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 30,state=,0,0,FAIL
++ echo 'surah 30 FAIL state= 0->0'
+surah 30 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 31
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 31,state=,0,0,FAIL
++ echo 'surah 31 FAIL state= 0->0'
+surah 31 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 32
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 32,state=,0,0,FAIL
++ echo 'surah 32 FAIL state= 0->0'
+surah 32 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 33
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 33,state=,0,0,FAIL
++ echo 'surah 33 FAIL state= 0->0'
+surah 33 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 34
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 34,state=,0,0,FAIL
++ echo 'surah 34 FAIL state= 0->0'
+surah 34 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 35
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 35,state=,0,0,FAIL
++ echo 'surah 35 FAIL state= 0->0'
+surah 35 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 36
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 36,state=,0,0,FAIL
++ echo 'surah 36 FAIL state= 0->0'
+surah 36 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 37
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 37,state=,0,0,FAIL
++ echo 'surah 37 FAIL state= 0->0'
+surah 37 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 38
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 38,state=,0,0,FAIL
++ echo 'surah 38 FAIL state= 0->0'
+surah 38 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 39
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 39,state=,0,0,FAIL
++ echo 'surah 39 FAIL state= 0->0'
+surah 39 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 40
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 40,state=,0,0,FAIL
++ echo 'surah 40 FAIL state= 0->0'
+surah 40 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 41
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 41,state=,0,0,FAIL
++ echo 'surah 41 FAIL state= 0->0'
+surah 41 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 42
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 42,state=,0,0,FAIL
++ echo 'surah 42 FAIL state= 0->0'
+surah 42 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 43
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 43,state=,0,0,FAIL
++ echo 'surah 43 FAIL state= 0->0'
+surah 43 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 44
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 44,state=,0,0,FAIL
++ echo 'surah 44 FAIL state= 0->0'
+surah 44 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 45
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 45,state=,0,0,FAIL
++ echo 'surah 45 FAIL state= 0->0'
+surah 45 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 46
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 46,state=,0,0,FAIL
++ echo 'surah 46 FAIL state= 0->0'
+surah 46 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 47
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 47,state=,0,0,FAIL
++ echo 'surah 47 FAIL state= 0->0'
+surah 47 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 48
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 48,state=,0,0,FAIL
++ echo 'surah 48 FAIL state= 0->0'
+surah 48 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 49
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 49,state=,0,0,FAIL
++ echo 'surah 49 FAIL state= 0->0'
+surah 49 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 50
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 50,state=,0,0,FAIL
++ echo 'surah 50 FAIL state= 0->0'
+surah 50 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 51
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 51,state=,0,0,FAIL
++ echo 'surah 51 FAIL state= 0->0'
+surah 51 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 52
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 52,state=,0,0,FAIL
++ echo 'surah 52 FAIL state= 0->0'
+surah 52 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 53
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 53,state=,0,0,FAIL
++ echo 'surah 53 FAIL state= 0->0'
+surah 53 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 54
++ sleep 5
+++ st
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 54,state=,0,0,FAIL
++ echo 'surah 54 FAIL state= 0->0'
+surah 54 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 55
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 55,state=,0,0,FAIL
++ echo 'surah 55 FAIL state= 0->0'
+surah 55 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 56
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 56,state=,0,0,FAIL
++ echo 'surah 56 FAIL state= 0->0'
+surah 56 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 57
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ cut -d= -f2
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 57,state=,0,0,FAIL
++ echo 'surah 57 FAIL state= 0->0'
+surah 57 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 58
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 58,state=,0,0,FAIL
++ echo 'surah 58 FAIL state= 0->0'
+surah 58 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 59
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 59,state=,0,0,FAIL
++ echo 'surah 59 FAIL state= 0->0'
+surah 59 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 60
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 60,state=,0,0,FAIL
++ echo 'surah 60 FAIL state= 0->0'
+surah 60 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 61
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 61,state=,0,0,FAIL
++ echo 'surah 61 FAIL state= 0->0'
+surah 61 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 62
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 62,state=,0,0,FAIL
++ echo 'surah 62 FAIL state= 0->0'
+surah 62 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 63
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 63,state=,0,0,FAIL
++ echo 'surah 63 FAIL state= 0->0'
+surah 63 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 64
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 64,state=,0,0,FAIL
++ echo 'surah 64 FAIL state= 0->0'
+surah 64 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 65
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 65,state=,0,0,FAIL
++ echo 'surah 65 FAIL state= 0->0'
+surah 65 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 66
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 66,state=,0,0,FAIL
++ echo 'surah 66 FAIL state= 0->0'
+surah 66 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 67
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 67,state=,0,0,FAIL
++ echo 'surah 67 FAIL state= 0->0'
+surah 67 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 68
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 68,state=,0,0,FAIL
++ echo 'surah 68 FAIL state= 0->0'
+surah 68 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 69
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 69,state=,0,0,FAIL
++ echo 'surah 69 FAIL state= 0->0'
+surah 69 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 70
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 70,state=,0,0,FAIL
++ echo 'surah 70 FAIL state= 0->0'
+surah 70 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 71
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 71,state=,0,0,FAIL
++ echo 'surah 71 FAIL state= 0->0'
+surah 71 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 72
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 72,state=,0,0,FAIL
++ echo 'surah 72 FAIL state= 0->0'
+surah 72 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 73
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 73,state=,0,0,FAIL
++ echo 'surah 73 FAIL state= 0->0'
+surah 73 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 74
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 74,state=,0,0,FAIL
++ echo 'surah 74 FAIL state= 0->0'
+surah 74 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 75
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 75,state=,0,0,FAIL
++ echo 'surah 75 FAIL state= 0->0'
+surah 75 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 76
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 76,state=,0,0,FAIL
++ echo 'surah 76 FAIL state= 0->0'
+surah 76 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 77
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 77,state=,0,0,FAIL
++ echo 'surah 77 FAIL state= 0->0'
+surah 77 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 78
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 78,state=,0,0,FAIL
++ echo 'surah 78 FAIL state= 0->0'
+surah 78 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 79
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 79,state=,0,0,FAIL
++ echo 'surah 79 FAIL state= 0->0'
+surah 79 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 80
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 80,state=,0,0,FAIL
++ echo 'surah 80 FAIL state= 0->0'
+surah 80 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 81
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 81,state=,0,0,FAIL
++ echo 'surah 81 FAIL state= 0->0'
+surah 81 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 82
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 82,state=,0,0,FAIL
++ echo 'surah 82 FAIL state= 0->0'
+surah 82 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 83
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 83,state=,0,0,FAIL
++ echo 'surah 83 FAIL state= 0->0'
+surah 83 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 84
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 84,state=,0,0,FAIL
++ echo 'surah 84 FAIL state= 0->0'
+surah 84 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 85
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 85,state=,0,0,FAIL
++ echo 'surah 85 FAIL state= 0->0'
+surah 85 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 86
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 86,state=,0,0,FAIL
++ echo 'surah 86 FAIL state= 0->0'
+surah 86 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 87
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 87,state=,0,0,FAIL
++ echo 'surah 87 FAIL state= 0->0'
+surah 87 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 88
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 88,state=,0,0,FAIL
++ echo 'surah 88 FAIL state= 0->0'
+surah 88 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 89
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 89,state=,0,0,FAIL
++ echo 'surah 89 FAIL state= 0->0'
+surah 89 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 90
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 90,state=,0,0,FAIL
++ echo 'surah 90 FAIL state= 0->0'
+surah 90 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 91
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 91,state=,0,0,FAIL
++ echo 'surah 91 FAIL state= 0->0'
+surah 91 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 92
++ sleep 5
+++ st
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 92,state=,0,0,FAIL
++ echo 'surah 92 FAIL state= 0->0'
+surah 92 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 93
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 93,state=,0,0,FAIL
++ echo 'surah 93 FAIL state= 0->0'
+surah 93 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 94
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 94,state=,0,0,FAIL
++ echo 'surah 94 FAIL state= 0->0'
+surah 94 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 95
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 95,state=,0,0,FAIL
++ echo 'surah 95 FAIL state= 0->0'
+surah 95 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 96
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 96,state=,0,0,FAIL
++ echo 'surah 96 FAIL state= 0->0'
+surah 96 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 97
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 97,state=,0,0,FAIL
++ echo 'surah 97 FAIL state= 0->0'
+surah 97 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 98
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 98,state=,0,0,FAIL
++ echo 'surah 98 FAIL state= 0->0'
+surah 98 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 99
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 99,state=,0,0,FAIL
++ echo 'surah 99 FAIL state= 0->0'
+surah 99 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 100
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 100,state=,0,0,FAIL
++ echo 'surah 100 FAIL state= 0->0'
+surah 100 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 101
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 101,state=,0,0,FAIL
++ echo 'surah 101 FAIL state= 0->0'
+surah 101 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 102
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 102,state=,0,0,FAIL
++ echo 'surah 102 FAIL state= 0->0'
+surah 102 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 103
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 103,state=,0,0,FAIL
++ echo 'surah 103 FAIL state= 0->0'
+surah 103 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 104
++ sleep 5
+++ st
+++ grep -o 'state=[0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 104,state=,0,0,FAIL
++ echo 'surah 104 FAIL state= 0->0'
+surah 104 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 105
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 105,state=,0,0,FAIL
++ echo 'surah 105 FAIL state= 0->0'
+surah 105 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 106
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 106,state=,0,0,FAIL
++ echo 'surah 106 FAIL state= 0->0'
+surah 106 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 107
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 107,state=,0,0,FAIL
++ echo 'surah 107 FAIL state= 0->0'
+surah 107 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 108
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 108,state=,0,0,FAIL
++ echo 'surah 108 FAIL state= 0->0'
+surah 108 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 109
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 109,state=,0,0,FAIL
++ echo 'surah 109 FAIL state= 0->0'
+surah 109 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 110
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ grep -o 'position=[0-9]*'
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 110,state=,0,0,FAIL
++ echo 'surah 110 FAIL state= 0->0'
+surah 110 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 111
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 111,state=,0,0,FAIL
++ echo 'surah 111 FAIL state= 0->0'
+surah 111 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 112
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ cut -d= -f2
+++ head -1
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 112,state=,0,0,FAIL
++ echo 'surah 112 FAIL state= 0->0'
+surah 112 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 113
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ grep -o 'state=[0-9]*'
+++ head -1
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 113,state=,0,0,FAIL
++ echo 'surah 113 FAIL state= 0->0'
+surah 113 FAIL state= 0->0
++ for n in $(seq 1 114)
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 114
++ sleep 5
+++ st
+++ adb shell dumpsys media_session
+++ head -1
+++ grep -o 'state=[0-9]*'
++ s1=state=
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p1=0
++ sleep 3
+++ pos
+++ adb shell dumpsys media_session
+++ grep -o 'position=[0-9]*'
+++ head -1
+++ cut -d= -f2
++ p2=0
++ adb shell input keyevent 127
++ res=FAIL
++ '[' state= = state=3 ']'
++ echo 114,state=,0,0,FAIL
++ echo 'surah 114 FAIL state= 0->0'
+surah 114 FAIL state= 0->0
++ adb shell am force-stop com.instinct.quran2
++ adb shell am start -n com.instinct.quran2/.MainActivity --ei surah 2
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity (has extras) }
++ sleep 12
++ shot 02-surah2-basit
++ adb exec-out screencap -p
++ adb shell dumpsys media_session
+++ echo 'SCRIPT EXIT rc=0'
+SCRIPT EXIT rc=0
