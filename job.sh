@@ -1,0 +1,587 @@
+#!/bin/bash
+# Quran app emulator proof harness (v2).
+# Fetched by .github/workflows/proof.yml on every run.
+# Modes: probe | repair | sweep-fares | sweep-basit
+set +e
+mkdir -p shots
+exec > >(tee -a shots/run.log) 2>&1
+echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+H=$(md5sum "$0" | cut -d' ' -f1)
+MODE="${MODE:-}"
+if [ -z "$MODE" ]; then
+  for m in probe repair sweep-fares sweep-basit; do
+    [ -f "shots/MODE-$m" ] && MODE=$m
+  done
+fi
+echo "job $H mode=${MODE:-none}"
+if [ -z "$MODE" ]; then echo "NO MODE REQUESTED - exiting without touching the emulator"; exit 0; fi
+
+APK_URL="https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t"
+APK_MD5="d547b17b35c370679abba06074dc8244"
+PKG=com.instinct.quran2
+STAGE=/sdcard/Android/data/$PKG/files/Music/staging
+LIB=/data/data/$PKG/files/quran
+export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+SDKMAN="$(command -v sdkmanager || echo $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager)"
+AVDMAN="$(command -v avdmanager || echo $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/avdmanager)"
+EMU="$ANDROID_SDK_ROOT/emulator/emulator"
+
+echo "=== fetch apk"
+curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
+GOT=$(md5sum app.apk | cut -d' ' -f1)
+echo "apk md5=$GOT want=$APK_MD5" | tee shots/apk.txt
+if [ "$GOT" != "$APK_MD5" ]; then echo "APK MISMATCH - stopping"; exit 1; fi
+
+echo "=== sdk + avd"
+yes | "$SDKMAN" --licenses > shots/licenses.log 2>&1
+"$SDKMAN" --install "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64" > shots/sdk.log 2>&1 || { echo SDKFAIL; tail -30 shots/sdk.log; exit 1; }
+echo no | "$AVDMAN" create avd -n t -k "system-images;android-35;google_apis;x86_64" --force > shots/avd.log 2>&1
+
+echo "=== kvm"
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+sudo udevadm control --reload-rules >> shots/boot.log 2>&1
+sudo udevadm trigger --name-match=kvm >> shots/boot.log 2>&1
+sudo chmod 666 /dev/kvm >> shots/boot.log 2>&1
+if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; export ANDROID_I_WANT_MY_TCG=yes; fi
+echo "ACCEL=$ACCEL" | tee -a shots/boot.log
+
+echo "=== boot emulator (guest internet needs the dns flag)"
+nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 \
+  -dns-server 8.8.8.8,1.1.1.1 -netdelay none -netspeed full -gpu swiftshader_indirect $ACCEL \
+  -camera-back none -camera-front none > shots/emu.log 2>&1 &
+adb start-server >> shots/boot.log 2>&1
+ok=0
+for i in $(seq 1 150); do
+  if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then ok=1; echo "BOOTED at $((i*5))s" | tee -a shots/boot.log; break; fi
+  sleep 5
+done
+if [ "$ok" != 1 ]; then echo BOOTFAIL; tail -40 shots/emu.log; exit 1; fi
+adb root >> shots/boot.log 2>&1
+sleep 6
+adb shell wm size >> shots/boot.log 2>&1
+echo "=== guest net check"
+adb shell ping -c 2 -W 3 8.8.8.8 > shots/net.txt 2>&1; echo "ping rc=$?"
+adb shell "getprop net.dns1" >> shots/net.txt 2>&1
+
+echo "=== install"
+adb install -r app.apk > shots/install.txt 2>&1; echo "install rc=$?"; cat shots/install.txt
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+
+# ---------- ui + media helpers ----------
+cat > /tmp/tap.py <<'PY'
+import sys, re
+needle = sys.argv[1]
+xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+exact, part = [], []
+for m in re.finditer(r'<node[^>]*>', xml):
+    s = m.group(0)
+    t = re.search(r'text="([^"]*)"', s)
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+    if not (t and b):
+        continue
+    txt = t.group(1)
+    x1, y1, x2, y2 = map(int, b.groups())
+    c = ((x1 + x2) // 2, (y1 + y2) // 2)
+    if txt.strip() == needle:
+        exact.append(c)
+    elif needle in txt:
+        part.append(c)
+r = exact or part
+if r:
+    print(r[0][0], r[0][1])
+PY
+
+cat > /tmp/n2n.py <<'N2N'
+import sys, re
+MARKS = re.compile('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0653\u0654\u0655]')
+def norm(x):
+    x = MARKS.sub('', x)
+    x = re.sub(r'^سورة\s*', '', x).strip()
+    x = re.sub(r'\s+', ' ', x)
+    for a, b in [('أ','ا'),('إ','ا'),('آ','ا'),('ٱ','ا'),('ؤ','و'),('ئ','ي'),('ء','')]:
+        x = x.replace(a, b)
+    return x.strip()
+NAMES = {
+  "الفاتحة": 1,
+  "البقرة": 2,
+  "ال عمران": 3,
+  "النسا": 4,
+  "المايدة": 5,
+  "الانعام": 6,
+  "الاعراف": 7,
+  "الانفال": 8,
+  "التوبة": 9,
+  "يونس": 10,
+  "هود": 11,
+  "يوسف": 12,
+  "الرعد": 13,
+  "ابراهيم": 14,
+  "الحجر": 15,
+  "النحل": 16,
+  "الاسرا": 17,
+  "الكهف": 18,
+  "مريم": 19,
+  "طه": 20,
+  "الانبيا": 21,
+  "الحج": 22,
+  "المومنون": 23,
+  "النور": 24,
+  "الفرقان": 25,
+  "الشعرا": 26,
+  "النمل": 27,
+  "القصص": 28,
+  "العنكبوت": 29,
+  "الروم": 30,
+  "لقمان": 31,
+  "السجدة": 32,
+  "الاحزاب": 33,
+  "سبا": 34,
+  "فاطر": 35,
+  "يس": 36,
+  "الصافات": 37,
+  "ص": 38,
+  "الزمر": 39,
+  "غافر": 40,
+  "فصلت": 41,
+  "الشورى": 42,
+  "الزخرف": 43,
+  "الدخان": 44,
+  "الجاثية": 45,
+  "الاحقاف": 46,
+  "محمد": 47,
+  "الفتح": 48,
+  "الحجرات": 49,
+  "ق": 50,
+  "الذاريات": 51,
+  "الطور": 52,
+  "النجم": 53,
+  "القمر": 54,
+  "الرحمن": 55,
+  "الواقعة": 56,
+  "الحديد": 57,
+  "المجادلة": 58,
+  "الحشر": 59,
+  "الممتحنة": 60,
+  "الصف": 61,
+  "الجمعة": 62,
+  "المنافقون": 63,
+  "التغابن": 64,
+  "الطلاق": 65,
+  "التحريم": 66,
+  "الملك": 67,
+  "القلم": 68,
+  "الحاقة": 69,
+  "المعارج": 70,
+  "نوح": 71,
+  "الجن": 72,
+  "المزمل": 73,
+  "المدثر": 74,
+  "القيامة": 75,
+  "الانسان": 76,
+  "المرسلات": 77,
+  "النبا": 78,
+  "النازعات": 79,
+  "عبس": 80,
+  "التكوير": 81,
+  "الانفطار": 82,
+  "المطففين": 83,
+  "الانشقاق": 84,
+  "البروج": 85,
+  "الطارق": 86,
+  "الاعلى": 87,
+  "الغاشية": 88,
+  "الفجر": 89,
+  "البلد": 90,
+  "الشمس": 91,
+  "الليل": 92,
+  "الضحى": 93,
+  "الشرح": 94,
+  "التين": 95,
+  "العلق": 96,
+  "القدر": 97,
+  "البينة": 98,
+  "الزلزلة": 99,
+  "العاديات": 100,
+  "القارعة": 101,
+  "التكاثر": 102,
+  "العصر": 103,
+  "الهمزة": 104,
+  "الفيل": 105,
+  "قريش": 106,
+  "الماعون": 107,
+  "الكوثر": 108,
+  "الكافرون": 109,
+  "النصر": 110,
+  "المسد": 111,
+  "الاخلاص": 112,
+  "الفلق": 113,
+  "الناس": 114
+}
+MAP = {norm(k): v for k, v in NAMES.items()}
+raw = sys.stdin.read()
+raw = raw.split(',')[0]
+print(MAP.get(norm(raw), '?'))
+N2N
+
+dump() {
+  for t in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null
+    [ -s /tmp/ui.xml ] && return 0
+    sleep 1
+  done
+  : > /tmp/ui.xml
+  return 1
+}
+coord() { dump; python3 /tmp/tap.py "$1"; }
+has_text() { grep -q "text=\"$1\"" /tmp/ui.xml 2>/dev/null; }
+tap_text() {
+  c=$(coord "$1")
+  if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi
+  set -- $c
+  adb shell input tap "$1" "$2" >/dev/null 2>&1
+  sleep 2
+  return 0
+}
+tap_wait() {
+  for i in 1 2 3; do
+    tap_text "$1" && return 0
+    sleep 2
+  done
+  return 1
+}
+shot() { adb exec-out screencap -p > "shots/$1.png" 2>/dev/null; echo "SHOT $1"; }
+uitxt() { dump; cp /tmp/ui.xml "shots/ui-$1.xml"; echo "UIDUMP $1"; }
+alltext() { grep -o 'text="[^"]*"' /tmp/ui.xml | grep -v 'text=""' | sed 's/^text="//; s/"$//' | head -60; }
+
+# media session of our package only
+msess() { adb shell dumpsys media_session 2>/dev/null | grep -A26 "quran com.instinct.quran2" | head -30; }
+st() { msess | grep -o 'state=[A-Z]*([0-9]*)' | head -1 | sed 's/.*(\([0-9]*\)).*/\1/'; }
+pos() { msess | grep -o 'position=[0-9]*' | head -1 | cut -d= -f2; }
+meta_line() { msess | grep -o 'metadata: size=[0-9]*, description=.*' | head -1; }
+meta_name() { meta_line | sed 's/.*description=//; s/, .*//'; }
+meta_artist() { meta_line | sed 's/.*description=[^,]*, //; s/, .*//'; }
+surah_num() { printf '%s' "$1" | python3 /tmp/n2n.py; }
+
+# ---------- navigation ----------
+# 7.6 home is the player screen; the surah list and its download controls live behind القرآن.
+on_list() { dump; has_text "تنزيل الكل" || has_text "إيقاف التنزيل"; }
+on_player() { dump; has_text "القرآن الكريم" && ! has_text "تنزيل الكل"; }
+open_list() {
+  if on_list; then echo "LIST already"; return 0; fi
+  tap_text "القرآن"
+  sleep 3
+  if on_list; then echo "LIST via القرآن"; return 0; fi
+  tap_text "القرآن"; sleep 3
+  if on_list; then echo "LIST via القرآن x2"; return 0; fi
+  echo "LIST NOT REACHED"
+  cp /tmp/ui.xml shots/err-list.xml
+  shot err-list
+  return 1
+}
+open_player() {
+  if on_player; then echo "PLAYER already"; return 0; fi
+  tap_text "المشغل"
+  sleep 3
+  if on_player; then echo "PLAYER via المشغل"; return 0; fi
+  adb shell am force-stop $PKG >/dev/null 2>&1
+  sleep 2
+  adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1
+  sleep 12
+  if on_player; then echo "PLAYER via relaunch"; return 0; fi
+  echo "PLAYER NOT REACHED"
+  cp /tmp/ui.xml shots/err-player.xml
+  shot err-player
+  return 1
+}
+launch_home() {
+  adb shell am force-stop $PKG >/dev/null 2>&1
+  sleep 2
+  adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1
+  sleep 12
+  dump
+}
+launch_surah() { # $1 = surah number
+  adb shell am force-stop $PKG >/dev/null 2>&1
+  sleep 2
+  adb shell am start -W -n $PKG/.MainActivity --ei surah "$1" >/dev/null 2>&1
+}
+
+# ---------- library ----------
+lib_count() { adb shell "ls -1 $LIB/$1 2>/dev/null | grep -c '\.enc'" 2>/dev/null | tr -dc '0-9'; }
+lib_sizes() { adb shell "ls -l $LIB/$1 2>/dev/null" 2>/dev/null; }
+file_size() { adb shell "stat -c %s $1 2>/dev/null" 2>/dev/null | tr -dc '0-9'; }
+
+pick_reciter() { # $1 = reciter display name
+  open_player || return 1
+  tap_text "القارئ" || { echo "RECITER BUTTON MISSING"; return 1; }
+  sleep 3
+  uitxt reciter
+  shot reciter
+  tap_text "$1" || { echo "RECITER $1 NOT IN LIST"; return 1; }
+  sleep 3
+  uitxt after-reciter
+  echo "RECITER set $1"
+  return 0
+}
+
+download_all() { # $1 = rec id
+  open_list || return 1
+  uitxt list-before-download
+  tap_text "تنزيل الكل" || { echo "NO تنزيل الكل"; return 1; }
+  sleep 3
+  uitxt dl-dialog
+  shot dl-dialog
+  if ! tap_text "ابدأ"; then echo "NO ابدأ BUTTON - continuing, the download may already have started"; fi
+  echo "DOWNLOAD STARTED for $1"
+  sleep 8
+  shot dl-started
+  return 0
+}
+
+wait_library() { # $1 = rec, $2 = target count, $3 = max polls
+  local rec=$1 want=${2:-114} max=${3:-180} n=0 i
+  for i in $(seq 1 $max); do
+    n=$(lib_count $rec)
+    [ -z "$n" ] && n=0
+    echo "poll $i stored=$n/$want"
+    if [ "$n" -ge "$want" ]; then echo "LIBRARY READY $rec $n"; return 0; fi
+    if [ $((i % 6)) = 0 ]; then
+      open_list >/dev/null 2>&1
+      dump
+      grep -o 'text="محفوظة[^"]*"' /tmp/ui.xml | head -1
+      shot lib-$rec
+    fi
+    sleep 20
+  done
+  echo "LIBRARY INCOMPLETE $rec only $n of $want"
+  return 1
+}
+
+push_shots() { # $1 = message
+  git add -A shots > /dev/null 2>&1
+  git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "$1 [skip ci]" > /dev/null 2>&1
+  timeout 120 git push > /dev/null 2>&1
+  echo "PUSHED $1"
+}
+
+# ================= probe: learn the real 7.6 layout and the real app state =================
+if [ "$MODE" = "probe" ]; then
+  echo "=== PROBE app state"
+  {
+    echo "--- version"; adb shell dumpsys package $PKG | grep -E "versionName|versionCode|firstInstallTime" | head -5
+    echo "--- data dir"; adb shell "ls -la /data/data/$PKG" 2>&1
+    echo "--- files"; adb shell "ls -la /data/data/$PKG/files" 2>&1
+    echo "--- files/quran"; adb shell "ls -la /data/data/$PKG/files/quran" 2>&1
+    echo "--- shared_prefs"; adb shell "ls -la /data/data/$PKG/shared_prefs" 2>&1
+    for f in $(adb shell "ls /data/data/$PKG/shared_prefs" 2>/dev/null | tr -d '\r'); do
+      echo "--- prefs $f"; adb shell "cat /data/data/$PKG/shared_prefs/$f" 2>&1
+    done
+    echo "--- jobscheduler"; adb shell dumpsys jobscheduler 2>/dev/null | grep -B2 -A8 "$PKG" | head -40
+    echo "--- staging"; adb shell "ls -la $STAGE" 2>&1
+  } > shots/probe-state.txt 2>&1
+  cat shots/probe-state.txt
+
+  echo "=== PROBE screens"
+  launch_home
+  uitxt p1-home; shot p1-home; echo "--- HOME TEXTS"; alltext
+  echo "=== tap القرآن"
+  tap_text "القرآن"; sleep 3; uitxt p2-list; shot p2-list; echo "--- LIST TEXTS"; alltext
+  echo "=== tap القارئ"
+  tap_text "القارئ"; sleep 3; uitxt p3-reciter; shot p3-reciter; echo "--- RECITER TEXTS"; alltext
+  adb shell input keyevent 4; sleep 2
+  echo "=== tap الأحاديث"
+  tap_text "الأحاديث"; sleep 3; uitxt p4-hadith; shot p4-hadith; echo "--- HADITH TEXTS"; alltext
+  adb shell input keyevent 4; sleep 2
+  echo "=== tap إصلاح"
+  tap_text "إصلاح"; sleep 6; uitxt p5-repair; shot p5-repair; echo "--- REPAIR TEXTS"; alltext
+  adb shell input keyevent 4; sleep 2
+  echo "=== tap تشخيص"
+  tap_text "تشخيص"; sleep 6; uitxt p6-diag; shot p6-diag; echo "--- DIAG TEXTS"; alltext
+  adb shell input keyevent 4; sleep 2
+  echo "=== tap المشغل"
+  tap_text "المشغل"; sleep 3; uitxt p7-player; shot p7-player; echo "--- PLAYER TEXTS"; alltext
+
+  echo "=== PROBE one-surah download"
+  open_list || echo "list unreachable"
+  # first per-surah download button
+  tap_text "تنزيل" && echo "tapped تنزيل"
+  sleep 20
+  echo "stored now: $(lib_count fares)"
+  for w in $(seq 1 15); do
+    n=$(lib_count fares); echo "dl poll $w stored=$n"
+    [ "${n:-0}" -ge 1 ] && break
+    sleep 10
+  done
+  adb shell "ls -l $LIB/fares" > shots/probe-library.txt 2>&1
+  cat shots/probe-library.txt
+
+  echo "=== PROBE playback of surah 1"
+  launch_surah 1
+  for i in $(seq 1 8); do
+    sleep 3
+    echo "t$i state=$(st) pos=$(pos) meta=[$(meta_line)]"
+  done
+  adb shell dumpsys media_session > shots/probe-media.txt 2>&1
+  sed -n '/quran com.instinct.quran2/,/^    [A-Za-z]/p' shots/probe-media.txt | head -25
+  shot probe-player
+  uitxt probe-player
+  adb shell dumpsys notification --noredact > shots/probe-notif.txt 2>&1
+  grep -a -c "quran2" shots/probe-notif.txt
+  push_shots "probe"
+  echo "DONE-PROBE"
+  exit 0
+fi
+
+# ================= repair: PROOF8 then PROOF9 =================
+if [ "$MODE" = "repair" ]; then
+  REC=fares
+  download_all $REC || { echo "download could not start"; push_shots "repair-nodl"; exit 1; }
+  wait_library $REC 114 200 || { echo "library never completed"; push_shots "repair-partial"; exit 1; }
+  push_shots "repair-library-ready"
+
+  echo "=== PROOF 8: scheduled 12h repair"
+  f3=$LIB/$REC/003.enc; f7=$LIB/$REC/007.enc; f11=$LIB/$REC/011.enc
+  b3=$(file_size $f3); b7=$(file_size $f7); b11=$(file_size $f11)
+  echo "PROOF8 before 003=$b3 007=$b7 011=$b11" | tee shots/08-before.txt
+  adb shell "cp $f3 /sdcard/03.bak; head -c 30000 /sdcard/03.bak > $f3"
+  adb shell "cp $f7 /sdcard/07.bak; dd if=/dev/zero of=$f7 bs=1024 count=8 conv=notrunc"
+  adb shell "cp $f11 /sdcard/11.bak; printf 'XXXX' | dd of=$f11 bs=1 seek=0 conv=notrunc"
+  c3=$(file_size $f3); c7=$(file_size $f7); c11=$(file_size $f11)
+  echo "PROOF8 corrupted 003=$c3 007=$c7 011=$c11" | tee -a shots/08-before.txt
+  adb shell dumpsys jobscheduler > /tmp/jobs1.txt 2>&1
+  grep "$PKG" /tmp/jobs1.txt | head -20 > shots/08-jobs-before.txt
+  cat shots/08-jobs-before.txt
+  jobid=$(grep "$PKG" /tmp/jobs1.txt | grep -o '/[0-9]*: ' | head -1 | tr -dc '0-9')
+  echo "PROOF8 jobid=[$jobid]"
+  adb shell logcat -c > /dev/null 2>&1
+  if [ -n "$jobid" ]; then adb shell cmd jobscheduler run -f $PKG $jobid > shots/08-run1.txt 2>&1; cat shots/08-run1.txt; else echo "NO JOB SCHEDULED" | tee shots/08-run1.txt; fi
+  r3=0; r7=0; r11=0
+  for w in $(seq 1 45); do
+    sleep 8
+    r3=$(file_size $f3); r7=$(file_size $f7); r11=$(file_size $f11)
+    echo "PROOF8 poll $w 003=$r3 007=$r7 011=$r11"
+    if [ "${r3:-0}" -gt 100000 ] && [ "${r7:-0}" -gt 100000 ] && [ "${r11:-0}" -gt 100000 ]; then echo "PROOF8 REPAIRED at poll $w"; break; fi
+  done
+  echo "PROOF8 after 003=$r3 007=$r7 011=$r11" | tee -a shots/08-before.txt
+  adb shell "ls -l $f3 $f7 $f11" > shots/08-after.txt 2>&1; cat shots/08-after.txt
+  adb shell logcat -d -t 1500 > shots/08-logcat1.txt 2>&1
+  grep -a -iE "repair|إصلاح|quran2" shots/08-logcat1.txt | tail -20
+
+  echo "=== PROOF8 second pass"
+  adb shell dumpsys jobscheduler > /tmp/jobs2.txt 2>&1
+  grep "$PKG" /tmp/jobs2.txt | head -20 > shots/08-jobs-mid.txt; cat shots/08-jobs-mid.txt
+  jobid2=$(grep "$PKG" /tmp/jobs2.txt | grep -o '/[0-9]*: ' | head -1 | tr -dc '0-9')
+  echo "PROOF8 jobid2=[$jobid2]"
+  if [ -n "$jobid2" ]; then adb shell cmd jobscheduler run -f $PKG $jobid2 > shots/08-run2.txt 2>&1; cat shots/08-run2.txt; fi
+  sleep 40
+  adb shell dumpsys jobscheduler > /tmp/jobs3.txt 2>&1
+  grep "$PKG" /tmp/jobs3.txt | head -20 > shots/08-jobs-after.txt; cat shots/08-jobs-after.txt
+  adb shell logcat -d -t 1200 > shots/08-logcat2.txt 2>&1
+  grep -a -iE "repair|إصلاح|quran2" shots/08-logcat2.txt | tail -15
+  s3=$(file_size $f3); s7=$(file_size $f7); s11=$(file_size $f11)
+  echo "PROOF8 sizes after second pass 003=$s3 007=$s7 011=$s11"
+  open_player
+  tap_text "إصلاح"; sleep 8; uitxt 08-repair-dialog; shot 08-repair-dialog
+  echo "--- repair dialog texts"; alltext
+  open_player
+  dump; grep -o 'text="إصلاح[^"]*"' /tmp/ui.xml | head -3 > shots/08-status.txt; cat shots/08-status.txt
+  push_shots "proof8"
+
+  echo "=== PROOF 9: startup self-check"
+  f20=$LIB/$REC/020.enc; f25=$LIB/$REC/025.enc
+  b20=$(file_size $f20); b25=$(file_size $f25)
+  echo "PROOF9 before 020=$b20 025=$b25" | tee shots/09-before.txt
+  adb shell "cp $f20 /sdcard/20.bak; dd if=/dev/zero of=$f20 bs=1 count=40 conv=notrunc"
+  adb shell "cp $f25 /sdcard/25.bak; dd if=/dev/zero of=$f25 bs=1 count=64 conv=notrunc"
+  echo "PROOF9 corrupted 020=$(file_size $f20) 025=$(file_size $f25)" | tee -a shots/09-before.txt
+  UID9=$(adb shell stat -c %u /data/data/$PKG 2>/dev/null | tr -dc '0-9')
+  echo "PROOF9 uid=$UID9"
+  adb shell am force-stop $PKG > /dev/null 2>&1; sleep 3
+  adb shell "ls -la /data/data/$PKG/shared_prefs" > shots/09-prefs-before.txt 2>&1; cat shots/09-prefs-before.txt
+  printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" "<map>" "    <int name=\"attempts\" value=\"2\" />" "</map>" > /tmp/selfcheck.xml
+  adb push /tmp/selfcheck.xml /data/data/$PKG/shared_prefs/selfcheck.xml > shots/09-push.txt 2>&1; cat shots/09-push.txt
+  adb shell "chown $UID9:$UID9 /data/data/$PKG/shared_prefs/selfcheck.xml; chmod 660 /data/data/$PKG/shared_prefs/selfcheck.xml" 2>&1
+  adb shell "cat /data/data/$PKG/shared_prefs/selfcheck.xml" > shots/09-marker.txt 2>&1; cat shots/09-marker.txt
+  adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+  sleep 16
+  open_player
+  tap_text "تشخيص"; sleep 8; uitxt 09-selfcheck-dialog; shot 09-selfcheck-dialog
+  echo "--- selfcheck dialog texts"; alltext
+  grep -o 'text="[^"]*"' /tmp/ui.xml | grep -E "الفحص|حُذف|أُصلح|وضع نظيف|مفتاح|الأحاديث|تالفة|سليمة" > shots/09-selfcheck.txt
+  cat shots/09-selfcheck.txt
+  adb shell "cat /data/data/$PKG/shared_prefs/selfcheck.xml" > shots/09-prefs-after.xml 2>&1
+  cat shots/09-prefs-after.xml
+  adb shell "ls -la /data/data/$PKG/shared_prefs" > shots/09-prefs-dir-after.txt 2>&1
+  a20=$(file_size $f20); a25=$(file_size $f25)
+  [ -z "$a20" ] && a20=GONE; [ -z "$a25" ] && a25=GONE
+  echo "PROOF9 after 020=$a20 025=$a25"
+  adb shell "ls -l $f20 $f25" > shots/09-after.txt 2>&1; cat shots/09-after.txt
+  adb shell logcat -d -t 800 > shots/09-logcat.txt 2>&1
+  grep -a -iE "selfcheck|self-check|الفحص|quran2" shots/09-logcat.txt | tail -20
+  adb shell am force-stop $PKG > /dev/null 2>&1
+  push_shots "proof9"
+  echo "DONE-REPAIR"
+  exit 0
+fi
+
+# ================= sweep: 114 surahs, one row each, measured from the player =================
+if [ "$MODE" = "sweep-fares" ]; then REC=fares; RNAME="فارس عباد"; fi
+if [ "$MODE" = "sweep-basit" ]; then REC=basit; RNAME="عبد الباسط عبد الصمد"; fi
+if [ -n "$REC" ]; then
+  echo "=== SWEEP $REC ($RNAME)"
+  pick_reciter "$RNAME" || { echo "reciter not set, continuing with whatever is selected"; }
+  open_player; dump; grep -o 'text="[^"]*عباد[^"]*"\|text="[^"]*الباسط[^"]*"' /tmp/ui.xml | head -3
+  download_all $REC || { echo "download could not start"; push_shots "sweep-nodl-$REC"; exit 1; }
+  wait_library $REC 114 220 || { echo "library never completed for $REC"; push_shots "sweep-partial-$REC"; exit 1; }
+  adb shell "ls -l $LIB/$REC" > shots/b3-library-$REC.txt 2>&1
+  push_shots "sweep-library-$REC"
+
+  echo "surah,measured_surah,surah_name,artist,state,pos1,pos2,result" > shots/results-$REC.csv
+  : > shots/rows-$REC-raw.txt
+  pass=0; fail=0; fails=""
+  for k in $(seq 1 114); do
+    launch_surah $k
+    s1=""; s2=""
+    for w in $(seq 1 12); do
+      sleep 2
+      s1=$(st)
+      [ "$s1" = "3" ] && break
+      [ "$s1" = "2" ] && adb shell cmd media_session dispatch play > /dev/null 2>&1
+    done
+    p1=$(pos); name=$(meta_name); artist=$(meta_artist); raw=$(meta_line)
+    sleep 6
+    s2=$(st); p2=$(pos)
+    if [ "${p2:-0}" -le "${p1:-0}" ] 2>/dev/null; then sleep 8; s2=$(st); p2=$(pos); fi
+    num=$(surah_num "$name")
+    res=FAIL; why=""
+    if [ -z "$s1" ] && [ -z "$name" ]; then why=NOSESSION
+    elif [ "$s1" != "3" ]; then why="STATE_START_$s1"
+    elif [ "$s2" != "3" ]; then why="STATE_END_$s2"
+    elif [ "$num" = "?" ]; then why="UNMAPPED"
+    elif [ "$num" != "$k" ]; then why="WRONG_SURAH"
+    elif [ -z "$p2" ] || [ "${p2:-0}" -le "${p1:-0}" ]; then why=NOPROGRESS
+    else res=PASS; fi
+    echo "$k,${num:-?},${name:-none},${artist:-none},${s1:-none},${p1:-none},${p2:-none},$res${why:+:$why}" >> shots/results-$REC.csv
+    echo "row $k measured=${num:-?} name=${name:-none} state=$s1->$s2 pos=${p1:-?}->${p2:-?} $res${why:+ $why}" >> shots/rows-$REC-raw.txt
+    echo "row $k measured=${num:-?} name=${name:-none} state=$s1->$s2 pos=${p1:-?}->${p2:-?} $res${why:+ $why}"
+    if [ "$res" = "PASS" ]; then pass=$((pass+1)); else fail=$((fail+1)); fails="$fails $k"; fi
+    if [ "$k" -le 3 ] || [ $((k % 15)) = 0 ] || [ "$k" = "114" ] || [ "$res" = "FAIL" ]; then
+      shot row-$REC-$k
+      uitxt row-$REC-$k
+    fi
+    if [ $((k % 10)) = 0 ]; then push_shots "sweep-$REC-$k"; fi
+  done
+  echo "SWEEP $REC done: PASS=$pass FAIL=$fail failed_surahs=[$fails]"
+  echo "SWEEP $REC summary PASS=$pass FAIL=$fail failed=[$fails]" > shots/summary-$REC.txt
+  adb shell am force-stop $PKG > /dev/null 2>&1
+  push_shots "sweep-done-$REC"
+  echo "DONE-SWEEP-$REC"
+  exit 0
+fi
+
+echo "unknown mode $MODE"
+exit 1
