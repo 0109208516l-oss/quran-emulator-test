@@ -53,7 +53,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
@@ -76,6 +76,8 @@ jobs:
       - name: run
         run: |
           {
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
           adb devices
           adb shell getprop ro.build.version.sdk
@@ -89,6 +91,8 @@ jobs:
           adb exec-out screencap -p > shots/probe.png
           ls -l shots
           } 2>&1 | tee shots/run.log
+          test -s shots/probe.png
+          test -s shots/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -142,7 +146,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
@@ -165,6 +169,8 @@ jobs:
       - name: run
         run: |
           {
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
           cat > /tmp/tap.py <<'PY'
           import sys, re
@@ -253,6 +259,11 @@ jobs:
           adb shell dumpsys notification --noredact > shots/07-notification.txt || true
           adb shell cmd statusbar collapse || true
           } 2>&1 | tee shots/demo.log
+          test -s shots/01-open.png
+          test -s shots/03-play-while-downloading.png
+          test -s shots/04-offline-playback.png
+          test -s shots/06-timer-stopped.png
+          test -s shots/07-hadith-notification.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -310,7 +321,7 @@ jobs:
           if ! "$EMU" -list-avds | grep -qx t; then echo "AVD CREATE FAILED"; cat shots/avd.log; exit 1; fi
           if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then ACCEL="-accel on"; else ACCEL="-accel off"; fi
           echo "ACCEL=$ACCEL" >> shots/boot.log
-          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
+          nohup "$EMU" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -skin 1080x2400 -gpu swiftshader_indirect $ACCEL -camera-back none -camera-front none > shots/emu.log 2>&1 &
           adb start-server >> shots/boot.log 2>&1
           ok=0
           for i in $(seq 1 120); do
@@ -333,6 +344,8 @@ jobs:
       - name: run
         run: |
           {
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
           set -x
           cat > /tmp/tap.py <<'PY'
           import sys, re
