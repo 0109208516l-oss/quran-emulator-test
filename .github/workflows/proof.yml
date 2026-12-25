@@ -1,4 +1,4 @@
-# trigger 12 - mode selectable, harness committed in the repo
+# trigger 13 - mode selectable, harness committed in the repo
 name: proof
 
 on:
@@ -9,11 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe | repair | sweep-fares | sweep-basit"
+        description: "screens | probe | repair | sweep-fares | sweep-basit"
         required: true
-        default: "probe"
+        default: "screens"
         type: choice
         options:
+          - screens
           - probe
           - repair
           - sweep-fares
