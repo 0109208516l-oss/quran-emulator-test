@@ -27696,3 +27696,26 @@ NO MODE REQUESTED - exiting without touching the emulator
 START 2026-12-25T22:24:46Z
 job b516a507ac9d214133956bbea15df205 mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-25T22:25:23Z
+job b516a507ac9d214133956bbea15df205 mode=repair
+=== fetch apk
+using the apk committed in the repo
+a388b45eff9be89009631f821de7b42c  app.apk
+-rw-r--r-- 1 runner runner 29833 Dec 25 22:25 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 40s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+NOTFOUND القرآن
+LIST NOT REACHED
+SHOT err-list
+download could not start
+PUSHED repair-nodl
