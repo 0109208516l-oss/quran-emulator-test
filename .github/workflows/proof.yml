@@ -1,0 +1,249 @@
+name: proof
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APK_URL: "https://drive.usercontent.google.com/download?id=12unYUQKs2deI-sOi8V76MACMEZhmKhfu&export=download&confirm=t"
+  APK_MD5: "89a90f9a7a6e4c69aa286ba6077df83d"
+  PKG: com.instinct.quran2
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch apk
+        run: |
+          mkdir -p shots
+          curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
+          ls -l app.apk
+          echo "got: $(md5sum app.apk | cut -d' ' -f1)" | tee shots/apk.txt
+          test "$(md5sum app.apk | cut -d' ' -f1)" = "$APK_MD5"
+      - name: emulator demo
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            cat > /tmp/tap.py <<'PY'
+            import sys, re
+            needle = sys.argv[1]
+            xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+            for m in re.finditer(r'<node[^>]*>', xml):
+                s = m.group(0)
+                t = re.search(r'text="([^"]*)"', s)
+                b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+                if t and b and needle in t.group(1):
+                    x1, y1, x2, y2 = map(int, b.groups())
+                    print((x1 + x2) // 2, (y1 + y2) // 2)
+                    break
+            PY
+            dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
+            tap_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; adb shell input tap $c; sleep 1; }
+            hold_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; set -- $c; adb shell input swipe $1 $2 $1 $2 900; sleep 1; }
+            shot() { adb exec-out screencap -p > "shots/$1.png"; }
+            state() { adb shell dumpsys media_session | grep -o 'state=[0-9]*' | head -1; }
+            pos() { adb shell dumpsys media_session | grep -o 'position=[0-9]*' | head -1 | cut -d= -f2; }
+
+            adb install -r app.apk
+            adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+            adb shell am start -n $PKG/.MainActivity
+            sleep 8
+            shot 01-open
+            adb shell dumpsys window | grep -i mCurrentFocus > shots/01-focus.txt
+
+            shot 02-list-top
+            dump
+            python3 - <<'PY' > shots/02-list-text.txt
+            import re
+            xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+            for m in re.finditer(r'text="([^"]*)"', xml):
+                if m.group(1).strip():
+                    print(m.group(1))
+            PY
+
+            hold_text "2. البقرة"
+            tap_text "تنزيل"
+            sleep 5
+            tap_text "2. البقرة"
+            sleep 8
+            shot 03-play-while-downloading
+            adb shell dumpsys media_session | grep -E 'state=|position=' > shots/03-media.txt
+
+            hold_text "1. الفاتحة"
+            tap_text "تنزيل"
+            for i in $(seq 1 60); do
+              dump
+              if grep -q "الفاتحة — محفوظة" /tmp/ui.xml; then break; fi
+              sleep 5
+            done
+            adb shell cmd connectivity airplane-mode enable || true
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            sleep 3
+            adb shell am force-stop $PKG
+            adb shell am start -n $PKG/.MainActivity --ei surah 1
+            sleep 10
+            shot 04-offline-playback
+            adb shell dumpsys media_session | grep -E 'state=|position=' > shots/04-media.txt
+            adb shell settings get global airplane_mode_on > shots/04-airplane.txt
+
+            adb root || true
+            sleep 3
+            adb shell ls -l /data/data/$PKG/files/quran/ > shots/05-library.txt 2>&1 || true
+            adb shell ls -l /data/data/$PKG/files/quran/fares/ >> shots/05-library.txt 2>&1 || true
+            adb shell "head -c 4 /data/data/$PKG/files/quran/fares/001.enc | od -c | head -2" > shots/05-magic.txt 2>&1 || true
+            adb shell am start -a android.intent.action.VIEW -d "file:///data/data/$PKG/files/quran/fares/001.enc" -t audio/mpeg > shots/05-open-attempt.txt 2>&1 || true
+            sleep 4
+            shot 05-encrypted-cannot-open
+
+            adb shell cmd connectivity airplane-mode disable || true
+            adb shell svc wifi enable || true
+            sleep 5
+            adb shell am start -n $PKG/.MainActivity
+            sleep 4
+            tap_text "مؤقت النوم"
+            shot 06-timer-dialog
+            tap_text "دقيقة واحدة"
+            adb shell am start -n $PKG/.MainActivity --ei surah 1
+            sleep 85
+            shot 06-timer-stopped
+            adb shell dumpsys media_session | grep -E 'state=' > shots/06-media.txt
+
+            adb shell am start -n $PKG/.MainActivity
+            sleep 4
+            tap_text "الحديث"
+            tap_text "كل دقيقة"
+            sleep 75
+            adb shell cmd statusbar expand-notifications || true
+            sleep 3
+            shot 07-hadith-notification
+            adb shell dumpsys notification --noredact | grep -iE 'hadith|صحيح|البخاري|مسلم' > shots/07-notification.txt || true
+            adb shell cmd statusbar collapse || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-shots
+          path: shots
+      - name: commit shots
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          git add -A shots || true
+          git commit -m "demo shots" || true
+          git push || true
+
+  all-surahs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        reciter: [fares, basit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch apk
+        run: |
+          curl -sSL --retry 3 --max-time 300 -o app.apk "$APK_URL"
+          test "$(md5sum app.apk | cut -d' ' -f1)" = "$APK_MD5"
+      - name: emulator all surahs
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            mkdir -p shots
+            cat > /tmp/tap.py <<'PY'
+            import sys, re
+            needle = sys.argv[1]
+            xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+            for m in re.finditer(r'<node[^>]*>', xml):
+                s = m.group(0)
+                t = re.search(r'text="([^"]*)"', s)
+                b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
+                if t and b and needle in t.group(1):
+                    x1, y1, x2, y2 = map(int, b.groups())
+                    print((x1 + x2) // 2, (y1 + y2) // 2)
+                    break
+            PY
+            dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null; }
+            tap_text() { dump; local c; c=$(python3 /tmp/tap.py "$1"); if [ -z "$c" ]; then echo "NOTFOUND $1"; return 1; fi; adb shell input tap $c; sleep 1; }
+            shot() { adb exec-out screencap -p > "shots/$1.png"; }
+            state() { adb shell dumpsys media_session | grep -o 'state=[0-9]*' | head -1; }
+            pos() { adb shell dumpsys media_session | grep -o 'position=[0-9]*' | head -1 | cut -d= -f2; }
+
+            adb install -r app.apk
+            adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+            adb shell am start -n $PKG/.MainActivity
+            sleep 8
+            if [ "${{ matrix.reciter }}" = "basit" ]; then
+              adb shell input tap 540 480
+              sleep 2
+              tap_text "عبد الباسط عبد الصمد" || true
+              sleep 2
+            fi
+            shot 00-start
+            tap_text "تنزيل الكل"
+            sleep 2
+            tap_text "حسناً" || true
+            sleep 2
+            tap_text "تنزيل الكل"
+            sleep 2
+            tap_text "ابدأ" || true
+            for i in $(seq 1 400); do
+              dump
+              if grep -q "محفوظة 114 من 114" /tmp/ui.xml; then echo "ALL STORED at $i"; break; fi
+              sleep 15
+            done
+            shot 01-all-stored
+            adb shell dumpsys media_session > /dev/null 2>&1
+            echo "surah,state_before,pos1,pos2,state_after,result" > "shots/results-${{ matrix.reciter }}.csv"
+            for n in $(seq 1 114); do
+              adb shell am force-stop $PKG
+              adb shell am start -n $PKG/.MainActivity --ei surah $n > /dev/null
+              sleep 5
+              s1=$(state); p1=$(pos)
+              sleep 3
+              p2=$(pos)
+              adb shell input keyevent 127 > /dev/null 2>&1 || true
+              res="FAIL"
+              if [ "$s1" = "state=3" ] && [ -n "$p2" ] && [ -n "$p1" ] && [ "$p2" -gt "$p1" ]; then res="PASS"; fi
+              echo "$n,$s1,$p1,$p2,$res" >> "shots/results-${{ matrix.reciter }}.csv"
+              echo "$n $res $s1 $p1->$p2"
+            done
+            adb shell am force-stop $PKG
+            adb shell am start -n $PKG/.MainActivity --ei surah 2
+            sleep 10
+            shot "02-surah2-${{ matrix.reciter }}"
+            adb shell dumpsys media_session | grep -E 'state=|position=' > "shots/02-media-${{ matrix.reciter }}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-surahs-${{ matrix.reciter }}
+          path: shots
+      - name: commit results
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          git add -A shots || true
+          git commit -m "results ${{ matrix.reciter }}" || true
+          git push || true
