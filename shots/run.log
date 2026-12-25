@@ -28479,3 +28479,5 @@ ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or di
 12-25 23:35:34.860   555   976 D CoreBackPreview: Window{677a9b1 u0 Splash Screen com.instinct.quran2 EXITING}: Setting back callback null
 12-25 23:35:34.861   555   976 W InputManager-JNI: Input channel object '677a9b1 Splash Screen com.instinct.quran2 (client)' was disposed without first being removed with the input manager!
 12-25 23:35:34.906  5511  5516 I instinct.quran2: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+PUSHED proof9
+DONE-REPAIR
