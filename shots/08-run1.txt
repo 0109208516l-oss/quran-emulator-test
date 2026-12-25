@@ -1,1 +1,1 @@
-NO JOB SCHEDULED
+adb: device offline
