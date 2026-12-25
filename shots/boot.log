@@ -1,6 +1,6 @@
 sdk=/usr/local/lib/android/sdk
--rwxr-xr-x 1 runner runner 10144992 Dec 25 07:56 /usr/local/lib/android/sdk/emulator/emulator
--rwxrwxrwx 1 root   root   11114880 Dec 14 21:35 /usr/local/lib/android/sdk/platform-tools/adb
+-rwxr-xr-x 1 runner runner 10144992 Dec 25 08:20 /usr/local/lib/android/sdk/emulator/emulator
+-rwxrwxrwx 1 root   root   11114880 Dec 14 21:39 /usr/local/lib/android/sdk/platform-tools/adb
 ACCEL=-accel on
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
