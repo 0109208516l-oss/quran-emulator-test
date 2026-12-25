@@ -28411,3 +28411,71 @@ SHOT 08-repair-dialog
 NOTFOUND المشغل
 PLAYER via relaunch
 text="إصلاح: متوقف"
+PUSHED proof8
+=== PROOF 9: startup self-check
+PROOF9 before 005=59152260 009=52558420
+40+0 records in
+40+0 records out
+40 bytes (40 B) copied, 0.001 s, 39 K/s
+64+0 records in
+64+0 records out
+64 bytes (64 B) copied, 0.001 s, 63 K/s
+PROOF9 corrupted 005=59152260 009=52558420
+PROOF9 uid=10209
+total 32
+drwxrwx--x 2 u0_a209 u0_a209 4096 2026-12-25 23:35 .
+drwx------ 6 u0_a209 u0_a209 4096 2026-12-25 23:26 ..
+-rw-rw---- 1 u0_a209 u0_a209  147 2026-12-25 23:26 quran.xml
+-rw-rw---- 1 u0_a209 u0_a209  198 2026-12-25 23:35 selfcheck.xml
+/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 1.7 MB/s (108 bytes in 0.000s)
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="attempts" value="2" />
+</map>
+PLAYER already
+NOTFOUND تشخيص
+UIDUMP 09-selfcheck-dialog
+SHOT 09-selfcheck-dialog
+--- selfcheck dialog texts
+القرآن الكريم
+مؤقت النوم
+﷽
+الفاتحة
+فارس عباد
+0:00
+◀
+▶
+▶
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+text="الأحاديث"
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="selfCheckReport">الفحص الذاتي: أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين · حُذف fares/005 · حُذف fares/009</string>
+    <int name="attempts" value="0" />
+</map>
+PROOF9 after 005=GONE 009=GONE
+ls: /data/data/com.instinct.quran2/files/quran/fares/005.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or directory
+12-25 23:35:32.927  5511  5511 W instinct.quran2: Unexpected CPU variant for x86: x86_64.
+12-25 23:35:32.927  5511  5511 W instinct.quran2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-25 23:35:33.061   555   577 V WindowManager: Sent Transition (#30) createdAt=12-25 23:35:32.862 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.instinct.quran2/.MainActivity } baseActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} topActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} origActivity=null realActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} numActivities=1 lastActiveTime=622535 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{da5299c Task{7ee55be #10 type=standard A=10209:com.instinct.quran2}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ca86fa5 com.instinct.quran2.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 30 }
+12-25 23:35:33.061   555   577 V WindowManager:         {WCT{RemoteToken{da5299c Task{7ee55be #10 type=standard A=10209:com.instinct.quran2}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xc39aa6e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-25 23:35:33.255  5511  5511 W ziparchive: Unable to open '/data/app/~~F8TcGffrCu5hNwhDT_WW8g==/com.instinct.quran2-WVm513Smz4wpTkby0gzNDA==/base.dm': No such file or directory
+12-25 23:35:33.255  5511  5511 W ziparchive: Unable to open '/data/app/~~F8TcGffrCu5hNwhDT_WW8g==/com.instinct.quran2-WVm513Smz4wpTkby0gzNDA==/base.dm': No such file or directory
+12-25 23:35:33.257  5511  5511 D nativeloader: Configuring clns-7 for other apk /data/app/~~F8TcGffrCu5hNwhDT_WW8g==/com.instinct.quran2-WVm513Smz4wpTkby0gzNDA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~F8TcGffrCu5hNwhDT_WW8g==/com.instinct.quran2-WVm513Smz4wpTkby0gzNDA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.instinct.quran2
+12-25 23:35:33.352   555  2557 I MediaSessionStack: addSession to bottom of stack | record: com.instinct.quran2/quran/9 (userId=0)
+12-25 23:35:33.372   555   971 D MediaSessionService: onSessionActiveStateChanged: record=com.instinct.quran2/quran/9 (userId=0) playbackState=null
+12-25 23:35:33.781   555   971 D CoreBackPreview: Window{4f89eb8 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dbfdff6, mPriority=0, mIsAnimationCallback=false}
+12-25 23:35:34.176  5511  5516 I instinct.quran2: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-25 23:35:34.294   555   577 W ziparchive: Unable to open '/data/app/~~F8TcGffrCu5hNwhDT_WW8g==/com.instinct.quran2-WVm513Smz4wpTkby0gzNDA==/base.dm': No such file or directory
+12-25 23:35:34.295   555   577 I ActivityTaskManager: Displayed com.instinct.quran2/.MainActivity for user 0: +1s435ms
+12-25 23:35:34.366   555   674 I ImeTracker: com.instinct.quran2:4cceea9c: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-25 23:35:34.370   555   674 I ImeTracker: com.instinct.quran2:4cceea9c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 23:35:34.407  1318  1318 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.instinct.quran2, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-25 23:35:34.439   555   572 W PackageConfigPersister: App-specific configuration not found for packageName: com.instinct.quran2 and userId: 0
+12-25 23:35:34.860   555   976 D CoreBackPreview: Window{677a9b1 u0 Splash Screen com.instinct.quran2 EXITING}: Setting back callback null
+12-25 23:35:34.861   555   976 W InputManager-JNI: Input channel object '677a9b1 Splash Screen com.instinct.quran2 (client)' was disposed without first being removed with the input manager!
+12-25 23:35:34.906  5511  5516 I instinct.quran2: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
