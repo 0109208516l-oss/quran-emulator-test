@@ -1835,12 +1835,12 @@ PROOF0 screen-off: before=9902(quran/13) after=871522(quran/13) state=3
 + echo DONE
 DONE
 ++ date -u +%H:%M:%S
-+ echo 'START 12:33:01'
-START 12:33:01
++ echo 'START 12:40:51'
+START 12:40:51
 ++ md5sum job.sh
 ++ cut '-d ' -f1
-+ H=645adb7026746792f37f0f0884cb21f1
-+ '[' -f shots/ran-645adb7026746792f37f0f0884cb21f1 ']'
++ H=18084326552aa9b6ee38253075e18923
++ '[' -f shots/ran-18084326552aa9b6ee38253075e18923 ']'
 + APK_URL='https://drive.usercontent.google.com/download?id=1MNex3f5vtHH5yN5Vvgh8BNO5fICy_v1C&export=download&confirm=t'
 + APK_MD5=c1b67d987fc7fc620691af160aae0a84
 + PKG=com.instinct.quran2
@@ -1858,8 +1858,8 @@ START 12:33:01
 ++ command -v avdmanager
 + AVDMAN=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager
 + EMU=/usr/local/lib/android/sdk/emulator/emulator
-+ echo 'job 645adb7026746792f37f0f0884cb21f1'
-job 645adb7026746792f37f0f0884cb21f1
++ echo 'job 18084326552aa9b6ee38253075e18923'
+job 18084326552aa9b6ee38253075e18923
 + curl -sSL --retry 3 --max-time 300 -o app.apk 'https://drive.usercontent.google.com/download?id=1MNex3f5vtHH5yN5Vvgh8BNO5fICy_v1C&export=download&confirm=t'
 + tee shots/apk.txt
 ++ md5sum app.apk
@@ -1897,8 +1897,12 @@ ACCEL=-accel on
 + grep -q 1
 + sleep 5
 + for i in $(seq 1 120)
-+ grep -q 1
 + adb shell getprop sys.boot_completed
++ grep -q 1
++ sleep 5
++ for i in $(seq 1 120)
++ adb shell getprop sys.boot_completed
++ grep -q 1
 + sleep 5
 + for i in $(seq 1 120)
 + adb shell getprop sys.boot_completed
@@ -1916,9 +1920,9 @@ ACCEL=-accel on
 + adb shell getprop sys.boot_completed
 + grep -q 1
 + ok=1
-+ echo 'BOOTED at 35s'
 + tee -a shots/boot.log
-BOOTED at 35s
++ echo 'BOOTED at 40s'
+BOOTED at 40s
 + break
 + '[' 1 '!=' 1 ']'
 + adb root
@@ -1997,15 +2001,15 @@ Status: ok
 LaunchState: UNKNOWN (0)
 Activity: com.instinct.quran2/.MainActivity
 TotalTime: 0
-WaitTime: 8
+WaitTime: 4
 Complete
 + sleep 14
 + shot 01-open
 + adb exec-out screencap -p
 + echo 'SHOT 01-open'
 SHOT 01-open
-+ grep -i mCurrentFocus
 + adb shell dumpsys window
++ grep -i mCurrentFocus
 + dump
 + adb shell uiautomator dump /sdcard/ui.xml
 + adb shell cat /sdcard/ui.xml
@@ -2027,17 +2031,17 @@ PROOF1 install+launch: 1
 + echo 'staging at 25s'
 staging at 25s
 + adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
-total 109112
--rwxrwx--- 1 u0_a209 ext_data_rw   3018350 2026-12-25 12:36 fares-002.m4a
--rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 12:36 fares-002.mp3
+total 108868
+-rwxrwx--- 1 u0_a209 ext_data_rw   2776222 2026-12-25 12:44 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 12:43 fares-002.mp3
 + adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 2
 + sleep 15
 ++ st
-++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
 ++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ head -1
 + S1=3
 ++ pos
 ++ adb shell dumpsys media_session
@@ -2045,60 +2049,60 @@ total 109112
 ++ grep -o 'position=[0-9][0-9]*'
 ++ head -1
 ++ cut -d= -f2
-+ P1=9949
++ P1=9954
 + echo 'staging while playing'
 staging while playing
 + adb shell ls -l /sdcard/Android/data/com.instinct.quran2/files/Music/staging
-total 111720
--rwxrwx--- 1 u0_a209 ext_data_rw   5590723 2026-12-25 12:36 fares-002.m4a
--rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 12:36 fares-002.mp3
+total 111352
+-rwxrwx--- 1 u0_a209 ext_data_rw   5227034 2026-12-25 12:44 fares-002.m4a
+-rwxrws--- 1 u0_a209 ext_data_rw 108583769 2026-12-25 12:43 fares-002.mp3
 + sleep 12
 ++ st
 ++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
 + S2=3
 ++ pos
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ adb shell dumpsys media_session
-++ grep -o 'position=[0-9][0-9]*'
 ++ cut -d= -f2
-+ P2=24953
+++ grep -o 'position=[0-9][0-9]*'
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ head -1
++ P2=24957
 + adb shell dumpsys media_session
 + adb logcat -d
 + echo LOG3
 LOG3
-+ grep -a -v ApkAssets
 + grep -a -E 'quran2|AndroidRuntime|MediaPlayer' shots/logcat-3.txt
 + tail -25
-12-25 12:36:20.931   553  1930 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.instinct.quran2/quran/8 (userId=0)
-12-25 12:36:20.931   553  1930 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=151397, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:20.933  1050  1050 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
-12-25 12:36:20.936  1050  1050 I MediaPlayerList: Adding wrapped media player: com.instinct.quran2 at key: 2
-12-25 12:36:20.936  1050  1050 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.instinct.quran2
-12-25 12:36:20.942   553  1445 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.instinct.quran2 reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
-12-25 12:36:20.958  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:20.964  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:20.970  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:21.150   896   896 D MediaResumeListener: Checking for service component for com.instinct.quran2
-12-25 12:36:25.923   553  1930 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=4949, buffered position=0, speed=1.0, updated=156389, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:25.926  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:25.926  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:30.924   553  1096 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=9949, buffered position=0, speed=1.0, updated=161390, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:30.927  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:30.929  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:35.925   553   956 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=14950, buffered position=0, speed=1.0, updated=166391, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:35.932  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:35.962  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:40.926   553  1096 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=19951, buffered position=0, speed=1.0, updated=171392, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:40.927  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:40.928  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:45.928   553  1945 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=24953, buffered position=0, speed=1.0, updated=176394, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:36:45.929  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-25 12:36:45.932  1050  1050 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
++ grep -a -v ApkAssets
+12-25 12:44:12.210  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:12.213  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:12.229   552  1742 I MediaSessionStack: removeSession | record: com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
+12-25 12:44:12.229   552  1742 D MediaSessionService: destroySessionLocked: record=com.google.android.googlequicksearchbox/AssistantMediaPlayer: AMP-auto-session-identifier/6 (userId=0)
+12-25 12:44:12.236  3842  3842 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 12:44:12.260  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:12.267  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:12.360   896   896 D MediaResumeListener: Checking for service component for com.instinct.quran2
+12-25 12:44:17.145   552  1489 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=4951, buffered position=0, speed=1.0, updated=162874, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:44:17.148  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:17.151  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:17.925  4912  4917 I instinct.quran2: Background concurrent mark compact GC freed 2506KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2413KB/4827KB, paused 125us,473us total 134.484ms
+12-25 12:44:22.147   552  2154 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=9954, buffered position=0, speed=1.0, updated=167876, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:44:22.155  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:22.164  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:27.148   552  1420 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=14955, buffered position=0, speed=1.0, updated=172878, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:44:27.151  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:27.152  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:32.150   552  1550 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=19956, buffered position=0, speed=1.0, updated=177879, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:44:32.152  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:32.155  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:35.598  4912  4917 I instinct.quran2: Background concurrent mark compact GC freed 2334KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2498KB/4996KB, paused 63us,3.563ms total 113.042ms
+12-25 12:44:37.150   552  1550 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=24957, buffered position=0, speed=1.0, updated=182880, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:44:37.152  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 12:44:37.157  1055  1055 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
 + trace
 job.sh: line 125: trace: command not found
 + shot 03-play-while-downloading
@@ -2106,10 +2110,10 @@ job.sh: line 125: trace: command not found
 + echo 'SHOT 03-play-while-downloading'
 SHOT 03-play-while-downloading
 + adb shell dumpsys media_session
-+ say 'PROOF3 play-while-downloading: state=3 pos1=9949 pos2=24953'
++ say 'PROOF3 play-while-downloading: state=3 pos1=9954 pos2=24957'
++ echo 'PROOF3 play-while-downloading: state=3 pos1=9954 pos2=24957'
 + tee -a /tmp/proof.txt
-+ echo 'PROOF3 play-while-downloading: state=3 pos1=9949 pos2=24953'
-PROOF3 play-while-downloading: state=3 pos1=9949 pos2=24953
+PROOF3 play-while-downloading: state=3 pos1=9954 pos2=24957
 + echo '=== PROOF 4 offline playback of a stored surah'
 === PROOF 4 offline playback of a stored surah
 + adb shell am force-stop com.instinct.quran2
@@ -2136,34 +2140,34 @@ PROOF4a surah1 stored: 1
 + adb shell am start -W -n com.instinct.quran2/.MainActivity --ei surah 1
 + sleep 12
 ++ st
-++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
 ++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
 + O1=3
 ++ pos
 ++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'position=[0-9][0-9]*'
 ++ cut -d= -f2
-+ OP1=9552
++ OP1=9549
 + sleep 8
 ++ st
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ adb shell dumpsys media_session
-++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
+++ adb shell dumpsys media_session
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
 + O2=3
 ++ pos
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ head -1
 ++ adb shell dumpsys media_session
 ++ grep -o 'position=[0-9][0-9]*'
-++ head -1
 ++ cut -d= -f2
-+ OP2=14554
++ OP2=14550
 + shot 04-offline-playback
 + adb exec-out screencap -p
 + echo 'SHOT 04-offline-playback'
@@ -2171,10 +2175,10 @@ SHOT 04-offline-playback
 + adb shell dumpsys media_session
 + adb shell settings get global airplane_mode_on
 ++ cat shots/04-airplane.txt
-+ say 'PROOF4 offline: state=3 pos1=9552 pos2=14554 airplane=1'
-+ echo 'PROOF4 offline: state=3 pos1=9552 pos2=14554 airplane=1'
++ say 'PROOF4 offline: state=3 pos1=9549 pos2=14550 airplane=1'
++ echo 'PROOF4 offline: state=3 pos1=9549 pos2=14550 airplane=1'
 + tee -a /tmp/proof.txt
-PROOF4 offline: state=3 pos1=9552 pos2=14554 airplane=1
+PROOF4 offline: state=3 pos1=9549 pos2=14550 airplane=1
 + echo '=== PROOF 5 encrypted file unusable outside the app'
 === PROOF 5 encrypted file unusable outside the app
 + adb shell 'head -c 4 /data/data/com.instinct.quran2/files/quran/fares/001.enc | od -c | head -2'
@@ -2190,8 +2194,8 @@ SHOT 05-encrypted-cannot-open
 ++ cut -c1-40
 ++ cat shots/05-filetype.txt
 + say 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
-+ echo 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
 + tee -a /tmp/proof.txt
++ echo 'PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data'
 PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data
 + echo '=== PROOF 6 sleep timer'
 === PROOF 6 sleep timer
@@ -2204,8 +2208,8 @@ PROOF5 magic=0000000   Q   R   N   10000004 type=shots/05-head.bin: data
 + sleep 12
 ++ st
 ++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
 + T0=3
@@ -2241,18 +2245,18 @@ SHOT 06-timer-dialog
 + sleep 2
 + sleep 75
 ++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ head -1
 + T1=
 ++ pos
-++ grep -o 'position=[0-9][0-9]*'
-++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ head -1
+++ grep -o 'position=[0-9][0-9]*'
 ++ cut -d= -f2
+++ adb shell dumpsys media_session
 + TP=
 + shot 06-timer-stopped
 + adb exec-out screencap -p
@@ -2263,23 +2267,23 @@ SHOT 06-timer-stopped
 + echo LOG6
 LOG6
 + grep -a -E 'quran2|AndroidRuntime' shots/logcat-6.txt
-+ grep -a -v ApkAssets
 + tail -15
-12-25 12:38:34.236   553  1266 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=64517, buffered position=0, speed=1.0, updated=284702, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:39.237   553  1266 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=69518, buffered position=0, speed=1.0, updated=289703, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:44.239   553  1266 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=74520, buffered position=0, speed=1.0, updated=294704, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:49.240   553  1266 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=79521, buffered position=0, speed=1.0, updated=299706, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:54.241   553   955 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=84522, buffered position=0, speed=1.0, updated=304707, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:54.244   553  1922 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=304710, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:54.251   553   800 D MediaSessionService: onSessionActiveStateChanged: record=com.instinct.quran2/quran/13 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=304710, actions=567, custom actions=[], active item id=-1, error=null}
-12-25 12:38:54.251   553   800 I MediaSessionStack: removeSession | record: com.instinct.quran2/quran/13 (userId=0)
-12-25 12:38:54.251   553   800 D MediaSessionService: destroySessionLocked: record=com.instinct.quran2/quran/13 (userId=0)
-12-25 12:38:54.264   896   896 D MediaDataManager: session destroyed for 0|com.instinct.quran2|7|null|10209
-12-25 12:38:54.264  5117  5117 W AudioMediaPlayerWrapper: The session was destroyed com.instinct.quran2
-12-25 12:38:54.264   896   896 D MediaDataManager: Removing still-active player 0|com.instinct.quran2|7|null|10209
-12-25 12:38:54.264  5117  5117 W AudioMediaPlayerWrapper: The session was destroyed com.instinct.quran2
-12-25 12:38:54.282   896   896 D NotificationMediaManager: Not dismissing 0|com.instinct.quran2|7|null|10209 because it was removed by the system
-12-25 12:38:54.451   553   553 I NotificationService: Cannot find enqueued record for key: 0|com.instinct.quran2|7|null|10209
++ grep -a -v ApkAssets
+12-25 12:46:35.413   552  1729 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=74529, buffered position=0, speed=1.0, updated=301142, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:46:40.414   552  1729 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=79530, buffered position=0, speed=1.0, updated=306144, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:46:45.416   552  1729 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=84532, buffered position=0, speed=1.0, updated=311145, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:46:45.420   552  1730 D MediaSessionService: onSessionPlaybackStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=311148, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:46:45.425   552  1711 D MediaSessionService: onSessionActiveStateChanged: record=com.instinct.quran2/quran/14 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=311148, actions=567, custom actions=[], active item id=-1, error=null}
+12-25 12:46:45.426   552  1422 I MediaSessionStack: removeSession | record: com.instinct.quran2/quran/14 (userId=0)
+12-25 12:46:45.427   552  1422 D MediaSessionService: destroySessionLocked: record=com.instinct.quran2/quran/14 (userId=0)
+12-25 12:46:45.435   896   896 D MediaDataManager: session destroyed for 0|com.instinct.quran2|7|null|10209
+12-25 12:46:45.436   896   896 D MediaDataManager: Removing still-active player 0|com.instinct.quran2|7|null|10209
+12-25 12:46:45.437  5532  5532 W AudioMediaPlayerWrapper: onMetadataChanged(): com.instinct.quran2 tried to update with no new data
+12-25 12:46:45.439  5532  5532 W AudioMediaPlayerWrapper: onMetadataChanged(): com.instinct.quran2 tried to update with no new data
+12-25 12:46:45.439  5532  5532 W AudioMediaPlayerWrapper: The session was destroyed com.instinct.quran2
+12-25 12:46:45.454  5532  5532 W AudioMediaPlayerWrapper: The session was destroyed com.instinct.quran2
+12-25 12:46:45.462   896   896 D NotificationMediaManager: Not dismissing 0|com.instinct.quran2|7|null|10209 because it was removed by the system
+12-25 12:46:45.623   552   552 I NotificationService: Cannot find enqueued record for key: 0|com.instinct.quran2|7|null|10209
 + say 'PROOF6 sleep timer: before=3 after= pos='
 + echo 'PROOF6 sleep timer: before=3 after= pos='
 + tee -a /tmp/proof.txt
@@ -2342,15 +2346,15 @@ PROOF7 hadith notification: hadith_lines=0
 + sleep 12
 ++ pos
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
 ++ adb shell dumpsys media_session
-++ cut -d= -f2
 ++ grep -o 'position=[0-9][0-9]*'
-+ P_BEFORE=9553
+++ head -1
+++ cut -d= -f2
++ P_BEFORE=9551
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ SU_BEFORE=quran/14
++ SU_BEFORE=quran/15
 + adb shell input keyevent 26
 + sleep 5
 + adb shell dumpsys battery unplug
@@ -2361,198 +2365,46 @@ PROOF7 hadith notification: hadith_lines=0
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ adb shell dumpsys media_session
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
 ++ pos
+++ grep -o 'position=[0-9][0-9]*'
+++ cut -d= -f2
 ++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
 ++ head -1
-++ cut -d= -f2
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't1min state=3 pos=74541 surah=quran/14'
-t1min state=3 pos=74541 surah=quran/14
++ echo 't1min state=3 pos=74589 surah=quran/15'
+t1min state=3 pos=74589 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ adb shell dumpsys media_session
-++ head -1
 ++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
 ++ pos
+++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ head -1
-++ adb shell dumpsys media_session
 ++ grep -o 'position=[0-9][0-9]*'
 ++ cut -d= -f2
 ++ adb shell dumpsys media_session
-++ head -1
 ++ grep -o 'quran/[0-9]*'
-+ echo 't2min state=3 pos=134589 surah=quran/14'
-t2min state=3 pos=134589 surah=quran/14
+++ head -1
++ echo 't2min state=3 pos=134636 surah=quran/15'
+t2min state=3 pos=134636 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
 ++ adb shell dumpsys media_session
-++ head -1
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'position=[0-9][0-9]*'
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't3min state=3 pos=194644 surah=quran/14'
-t3min state=3 pos=194644 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't4min state=3 pos=254704 surah=quran/14'
-t4min state=3 pos=254704 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ pos
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't5min state=3 pos=314773 surah=quran/14'
-t5min state=3 pos=314773 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'position=[0-9][0-9]*'
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't6min state=3 pos=374838 surah=quran/14'
-t6min state=3 pos=374838 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ adb shell dumpsys media_session
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't7min state=3 pos=434894 surah=quran/14'
-t7min state=3 pos=434894 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ pos
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ head -1
-++ grep -o 'position=[0-9][0-9]*'
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't8min state=3 pos=494962 surah=quran/14'
-t8min state=3 pos=494962 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ pos
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ grep -o 'position=[0-9][0-9]*'
-++ adb shell dumpsys media_session
-++ head -1
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't9min state=3 pos=555026 surah=quran/14'
-t9min state=3 pos=555026 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ grep -o 'state=[A-Z]*([0-9]*)'
-++ head -1
-++ pos
-++ adb shell dumpsys media_session
-++ grep -o 'position=[0-9][0-9]*'
-++ head -1
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ cut -d= -f2
-++ adb shell dumpsys media_session
-++ grep -o 'quran/[0-9]*'
-++ head -1
-+ echo 't10min state=3 pos=615086 surah=quran/14'
-t10min state=3 pos=615086 surah=quran/14
-+ for i in $(seq 1 15)
-+ sleep 60
-++ st
-++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ grep -o 'state=[A-Z]*([0-9]*)'
 ++ head -1
 ++ sed 's/.*(\([0-9]*\)).*/\1/'
@@ -2565,8 +2417,8 @@ t10min state=3 pos=615086 surah=quran/14
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't11min state=3 pos=675150 surah=quran/14'
-t11min state=3 pos=675150 surah=quran/14
++ echo 't3min state=3 pos=194694 surah=quran/15'
+t3min state=3 pos=194694 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
@@ -2584,8 +2436,8 @@ t11min state=3 pos=675150 surah=quran/14
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't12min state=3 pos=735210 surah=quran/14'
-t12min state=3 pos=735210 surah=quran/14
++ echo 't4min state=3 pos=254751 surah=quran/15'
+t4min state=3 pos=254751 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
@@ -2603,8 +2455,27 @@ t12min state=3 pos=735210 surah=quran/14
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't13min state=3 pos=795279 surah=quran/14'
-t13min state=3 pos=795279 surah=quran/14
++ echo 't5min state=3 pos=314808 surah=quran/15'
+t5min state=3 pos=314808 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't6min state=3 pos=374874 surah=quran/15'
+t6min state=3 pos=374874 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
@@ -2622,8 +2493,141 @@ t13min state=3 pos=795279 surah=quran/14
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't14min state=3 pos=855345 surah=quran/14'
-t14min state=3 pos=855345 surah=quran/14
++ echo 't7min state=3 pos=434939 surah=quran/15'
+t7min state=3 pos=434939 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ adb shell dumpsys media_session
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't8min state=3 pos=494998 surah=quran/15'
+t8min state=3 pos=494998 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't9min state=3 pos=555056 surah=quran/15'
+t9min state=3 pos=555056 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ head -1
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't10min state=3 pos=615119 surah=quran/15'
+t10min state=3 pos=615119 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't11min state=3 pos=675175 surah=quran/15'
+t11min state=3 pos=675175 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ adb shell dumpsys media_session
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't12min state=3 pos=735237 surah=quran/15'
+t12min state=3 pos=735237 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ head -1
+++ adb shell dumpsys media_session
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ cut -d= -f2
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't13min state=3 pos=795300 surah=quran/15'
+t13min state=3 pos=795300 surah=quran/15
++ for i in $(seq 1 15)
++ sleep 60
+++ st
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'state=[A-Z]*([0-9]*)'
+++ adb shell dumpsys media_session
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
+++ pos
+++ adb shell dumpsys media_session
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
+++ grep -o 'position=[0-9][0-9]*'
+++ head -1
+++ cut -d= -f2
+++ adb shell dumpsys media_session
+++ grep -o 'quran/[0-9]*'
+++ head -1
++ echo 't14min state=3 pos=855362 surah=quran/15'
+t14min state=3 pos=855362 surah=quran/15
 + for i in $(seq 1 15)
 + sleep 60
 ++ st
@@ -2635,25 +2639,25 @@ t14min state=3 pos=855345 surah=quran/14
 ++ pos
 ++ grep -o 'position=[0-9][0-9]*'
 ++ adb shell dumpsys media_session
-++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ head -1
+++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ cut -d= -f2
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ echo 't15min state=3 pos=915401 surah=quran/14'
-t15min state=3 pos=915401 surah=quran/14
++ echo 't15min state=3 pos=915429 surah=quran/15'
+t15min state=3 pos=915429 surah=quran/15
 ++ pos
-++ grep -o 'position=[0-9][0-9]*'
 ++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
 ++ head -1
 ++ cut -d= -f2
-+ P_AFTER=915401
+++ grep -o 'position=[0-9][0-9]*'
++ P_AFTER=915429
 ++ adb shell dumpsys media_session
 ++ grep -o 'quran/[0-9]*'
 ++ head -1
-+ SU_AFTER=quran/14
++ SU_AFTER=quran/15
 + adb shell dumpsys deviceidle unforce
 + adb shell dumpsys battery reset
 + adb shell input keyevent 26
@@ -2664,21 +2668,21 @@ t15min state=3 pos=915401 surah=quran/14
 SHOT 00-screen-off
 + adb shell dumpsys media_session
 ++ st
-++ adb shell dumpsys media_session
 ++ sed -n '/quran com.instinct.quran2/,/^$/p'
-++ sed 's/.*(\([0-9]*\)).*/\1/'
-++ head -1
+++ adb shell dumpsys media_session
 ++ grep -o 'state=[A-Z]*([0-9]*)'
-+ say 'PROOF0 screen-off: before=9553(quran/14) after=915401(quran/14) state=3'
-+ echo 'PROOF0 screen-off: before=9553(quran/14) after=915401(quran/14) state=3'
+++ head -1
+++ sed 's/.*(\([0-9]*\)).*/\1/'
++ say 'PROOF0 screen-off: before=9551(quran/15) after=915429(quran/15) state=3'
 + tee -a /tmp/proof.txt
-PROOF0 screen-off: before=9553(quran/14) after=915401(quran/14) state=3
++ echo 'PROOF0 screen-off: before=9551(quran/15) after=915429(quran/15) state=3'
+PROOF0 screen-off: before=9551(quran/15) after=915429(quran/15) state=3
 + cp /tmp/proof.txt shots/PROOF-A.txt
 + grep -q PROOF0 shots/PROOF-A.txt
 + '[' c1b67d987fc7fc620691af160aae0a84 = c1b67d987fc7fc620691af160aae0a84 ']'
 + echo 'UI build: proofs only, no sweep'
 UI build: proofs only, no sweep
-+ touch shots/ran-645adb7026746792f37f0f0884cb21f1
++ touch shots/ran-18084326552aa9b6ee38253075e18923
 + echo DONE
 DONE
 + exit 0
