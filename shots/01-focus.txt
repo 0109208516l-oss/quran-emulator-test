@@ -1,1 +1,1 @@
-  mCurrentFocus=Window{476b315 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
+  mCurrentFocus=Window{4d2539d u0 com.instinct.quran2/com.instinct.quran2.MainActivity}
