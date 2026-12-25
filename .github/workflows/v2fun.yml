@@ -33,6 +33,15 @@ jobs:
         working-directory: v2fun
         run: gradle --no-daemon :app:assembleDebug
 
+      - name: Verify packaged network permissions
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          AAPT="$(find "$SDK_ROOT/build-tools" -type f -name aapt -print -quit)"
+          test -n "$AAPT" && test -x "$AAPT"
+          "$AAPT" dump permissions v2fun/app/build/outputs/apk/debug/app-debug.apk | tee v2fun/shots/manifest-permissions.txt
+          grep -F 'android.permission.INTERNET' v2fun/shots/manifest-permissions.txt
+          grep -F 'android.permission.ACCESS_NETWORK_STATE' v2fun/shots/manifest-permissions.txt
+
       - name: Enable emulator acceleration or software fallback
         run: |
           mkdir -p v2fun/shots

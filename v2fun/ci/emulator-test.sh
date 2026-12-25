@@ -15,11 +15,15 @@ APK=v2fun/app/build/outputs/apk/debug/app-debug.apk
 test -s "$APK"
 adb shell wm size 390x844
 adb install -r "$APK"
+adb shell ping -c 1 -W 5 v2fun.ai > v2fun/shots/emulator-network-ping.txt 2>&1 || true
+adb shell dumpsys connectivity > v2fun/shots/emulator-connectivity.txt
+adb logcat -c
 adb shell am start -n com.instinct.v2fun/.MainActivity
 sleep 40
 adb shell uiautomator dump /sdcard/v2fun-home.xml >/dev/null 2>&1
 adb shell cat /sdcard/v2fun-home.xml > v2fun/shots/home-ui.xml
 adb exec-out screencap -p > v2fun/shots/01-home.png
+adb logcat -d -s V2FUNWebView:E > v2fun/shots/webview-error.log
 
 # Open the site's login dialog, take evidence, and close it without entering credentials.
 adb shell input tap 284 104
@@ -55,7 +59,8 @@ adb shell settings put system user_rotation 1
 sleep 8
 adb shell pidof com.instinct.v2fun > v2fun/shots/process-after-rotation.txt
 test -s v2fun/shots/process-after-rotation.txt
-adb shell dumpsys activity activities | grep -F 'com.instinct.v2fun/.MainActivity' > v2fun/shots/activity.txt
+adb shell dumpsys window | grep -F 'com.instinct.v2fun' > v2fun/shots/activity.txt
+test -s v2fun/shots/activity.txt
 adb exec-out screencap -p > v2fun/shots/06-rotation.png
 adb shell settings put system user_rotation 0
 adb shell settings put system accelerometer_rotation 1

@@ -218,7 +218,10 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) showOfflineMessage();
+                if (request.isForMainFrame()) {
+                    android.util.Log.e("V2FUNWebView", "main-frame load error code=" + error.getErrorCode());
+                    showOfflineMessage();
+                }
             }
         });
 
