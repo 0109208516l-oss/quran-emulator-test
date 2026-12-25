@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  APK_URL: "https://drive.usercontent.google.com/download?id=1ZcZaiRta9p3D0gX5bXxFWThSvCXrpr4z&export=download&confirm=t"
-  APK_MD5: "d6442034e0dc8f8d840c8e4c031f29b7"
+  APK_URL: "https://drive.usercontent.google.com/download?id=1MOgvKPxqhJwnHz8xdWYB4vRoxhj-1_1r&export=download&confirm=t"
+  APK_MD5: "e303414045cdab5c94055ef80531ad6c"
   PKG: com.instinct.quran2
 
 jobs:
@@ -138,10 +138,14 @@ jobs:
           sleep 3
           dump; cp /tmp/ui.xml shots/02c-after-tap-ui.xml
           shot 02c-after-tap
-          sleep 25
+          sleep 40
           adb shell dumpsys download > shots/dl.txt 2>&1
           adb shell ls -lR /data/data/$PKG/files/quran > shots/files.txt 2>&1
           adb logcat -d > shots/logcat.txt 2>&1
+          adb shell ls -lR /sdcard/Android/data/$PKG/files > shots/extfiles.txt 2>&1
+          adb shell dumpsys activity services $PKG > shots/services.txt 2>&1
+          echo "EXTFILES"; head -20 shots/extfiles.txt
+          echo "SERVICES"; grep -c "$PKG" shots/services.txt
           adb shell content query --uri content://downloads/my_downloads > shots/downloads-db.txt 2>&1
           echo "DLDB"; head -20 shots/downloads-db.txt
           echo "DIAG screen"
