@@ -33,18 +33,38 @@ jobs:
         working-directory: v2fun
         run: gradle --no-daemon :app:assembleDebug
 
+      - name: Enable emulator acceleration or software fallback
+        run: |
+          mkdir -p v2fun/shots
+          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm || true; fi
+          if [ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ] && command -v emulator >/dev/null 2>&1 && emulator -accel-check; then
+            echo 'KVM device is openable and emulator acceleration is available.' | tee v2fun/shots/accel-check.txt
+          else
+            echo 'KVM is not usable; enable Android Emulator TCG software fallback.' | tee v2fun/shots/accel-check.txt
+            echo 'ANDROID_I_WANT_MY_TCG=yes' >> "$GITHUB_ENV"
+          fi
+
       - name: Run on Android 15 emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 1800
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot
           script: |
             set -euo pipefail
             mkdir -p v2fun/shots
+            exec > >(tee -a v2fun/shots/emulator.log) 2>&1
+            set -x
+            adb wait-for-device
+            for i in $(seq 1 60); do
+              if [ "$(adb shell getprop sys.boot_completed | tr -d '\\r')" = "1" ]; then break; fi
+              sleep 5
+            done
+            test "$(adb shell getprop sys.boot_completed | tr -d '\\r')" = "1"
             APK=v2fun/app/build/outputs/apk/debug/app-debug.apk
             test -s "$APK"
             adb install -r "$APK"
