@@ -1,1 +1,1 @@
-adb: device offline
+Could not find job 4207 in package com.instinct.quran2 / user 0
