@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  APK_URL: "https://drive.usercontent.google.com/download?id=1QUkEsgzhlP4P5ZyELIwA43szYZskg2Y4&export=download&confirm=t"
-  APK_MD5: "83564b736b106d4f7797b783512f2463"
+  APK_URL: "https://drive.usercontent.google.com/download?id=1ZcZaiRta9p3D0gX5bXxFWThSvCXrpr4z&export=download&confirm=t"
+  APK_MD5: "d6442034e0dc8f8d840c8e4c031f29b7"
   PKG: com.instinct.quran2
 
 jobs:
