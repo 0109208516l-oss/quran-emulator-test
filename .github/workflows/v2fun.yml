@@ -57,7 +57,8 @@ jobs:
           script: |
             set -euo pipefail
             mkdir -p v2fun/shots
-            exec > >(tee -a v2fun/shots/emulator.log) 2>&1
+            {
+            set -euo pipefail
             set -x
             adb wait-for-device
             for i in $(seq 1 60); do
@@ -122,6 +123,7 @@ jobs:
             adb shell dumpsys activity activities | grep -F 'com.instinct.v2fun/.MainActivity' > v2fun/shots/activity.txt
             stat -c 'APK bytes: %s' "$APK" | tee v2fun/shots/apk-size.txt
             sha256sum "$APK" | tee v2fun/shots/apk-sha256.txt
+            } 2>&1 | tee v2fun/shots/emulator.log
 
       - name: Upload APK and emulator proof
         if: always()
