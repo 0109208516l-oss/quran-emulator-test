@@ -1,0 +1,54 @@
++ trap 'echo "SCRIPT EXIT rc=$?"' EXIT
++ cat
++ adb install -r app.apk
+Performing Streamed Install
+Success
++ adb shell pm grant com.instinct.quran2 android.permission.POST_NOTIFICATIONS
++ adb shell am start -n com.instinct.quran2/.MainActivity
+Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
++ sleep 10
++ shot 01-open
++ adb exec-out screencap -p
++ adb shell dumpsys window
++ grep -i mCurrentFocus
++ shot 02-list-top
++ adb exec-out screencap -p
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ cp /tmp/ui.xml shots/02-ui.xml
++ hold_text '2. البقرة'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py '2. البقرة'
++ c='540 395'
++ '[' -z '540 395' ']'
++ set -- 540 395
++ adb shell input swipe 540 395 540 395 900
++ sleep 1
++ tap_text تنزيل
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py تنزيل
++ c='539 1184'
++ '[' -z '539 1184' ']'
++ adb shell input tap 539 1184
++ sleep 1
++ sleep 5
++ tap_text '2. البقرة'
++ dump
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb shell cat /sdcard/ui.xml
++ local c
+++ python3 /tmp/tap.py '2. البقرة'
++ c=
++ '[' -z '' ']'
++ echo 'NOTFOUND 2. البقرة'
+NOTFOUND 2. البقرة
++ return 1
+++ echo 'SCRIPT EXIT rc=1'
+SCRIPT EXIT rc=1
