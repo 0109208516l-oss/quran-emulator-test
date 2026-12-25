@@ -27108,3 +27108,6 @@ ACCEL=-accel on
 + adb shell getprop sys.boot_completed
 + grep -q 1
 + sleep 5
+START 2026-12-25T21:19:31Z
+job a497dab8745df964408cc504fa9be586 mode=none
+NO MODE REQUESTED - exiting without touching the emulator
