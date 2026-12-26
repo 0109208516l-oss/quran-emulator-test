@@ -38,3 +38,13 @@ row 37 measured=37 name=الصافات state=3->3 pos=956->6967 PASS
 row 38 measured=38 name=ص state=3->3 pos=1012->7026 PASS
 row 39 measured=39 name=الزمر state=3->3 pos=971->6986 PASS
 row 40 measured=40 name=غافر state=3->3 pos=982->6993 PASS
+row 41 measured=41 name=فصلت state=3->3 pos=962->6973 PASS
+row 42 measured=42 name=الشورى state=3->3 pos=931->6942 PASS
+row 43 measured=43 name=الزخرف state=3->3 pos=1003->7016 PASS
+row 44 measured=44 name=الدخان state=3->3 pos=933->6948 PASS
+row 45 measured=45 name=الجاثية state=3->3 pos=1009->7021 PASS
+row 46 measured=46 name=الأحقاف state=3->3 pos=1024->7035 PASS
+row 47 measured=47 name=محمد state=3->3 pos=994->7011 PASS
+row 48 measured=48 name=الفتح state=3->3 pos=902->6914 PASS
+row 49 measured=49 name=الحجرات state=3->3 pos=909->6923 PASS
+row 50 measured=50 name=ق state=3->3 pos=1049->7062 PASS
