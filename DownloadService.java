@@ -33,7 +33,7 @@ import java.util.Locale;
 public class DownloadService extends Service {
 
     static final int NOTIF = 12;
-    static final String CHANNEL = "downloads2";   // a fresh channel id so the importance is ours
+    static final String CHANNEL = "dl3";   // a fresh channel id: a new one cannot be blocked by an old setting
     static final String PREFS = "dl";
     static final String STOP = "stop";
     static final String ACTIVE = "queueActive";
@@ -121,7 +121,9 @@ public class DownloadService extends Service {
         if (Build.VERSION.SDK_INT >= 26) {
             // DEFAULT rather than LOW: a silent channel can be collapsed out of sight on some
             // ROMs, and he needs to see this one in the shade while it runs
-            NotificationChannel ch = new NotificationChannel(CHANNEL, "التنزيل", NotificationManager.IMPORTANCE_DEFAULT);
+            // HIGH so the start of a download is a heads-up he cannot miss, then quiet updates:
+            // onlyAlertOnce keeps the sound to the first post.
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "التنزيل", NotificationManager.IMPORTANCE_HIGH);
             ch.setShowBadge(false);
             ch.setSound(null, null);
             ch.enableVibration(false);
@@ -130,9 +132,9 @@ public class DownloadService extends Service {
         }
         try {
             if (Build.VERSION.SDK_INT >= 29) {
-                startForeground(NOTIF, note("جاري التنزيل", 0, 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+                startForeground(NOTIF, note("جاري التنزيل", 0, Surahs.COUNT), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
             } else {
-                startForeground(NOTIF, note("جاري التنزيل", 0, 0));
+                startForeground(NOTIF, note("جاري التنزيل", 0, Surahs.COUNT));
             }
         } catch (Exception e) {
             note(this, "تعذّر التشغيل");
@@ -141,7 +143,7 @@ public class DownloadService extends Service {
         }
         if (!running) {
             running = true;
-            note(this, "بدأت الخدمة");
+            note(this, "بدأ التنزيل");
             acquire();
             worker = new Thread(new Runnable() {
                 public void run() {
@@ -183,13 +185,25 @@ public class DownloadService extends Service {
         Notification.Builder nb = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(this, CHANNEL)
                 : new Notification.Builder(this);
-        nb.setContentTitle("القرآن +")
+        nb.setContentTitle("القرآن الكريم")
                 .setContentText(text)
                 .setSmallIcon(android.R.drawable.stat_sys_download)
+                .setCategory(Notification.CATEGORY_PROGRESS)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setShowWhen(false);
-        if (max > 0) nb.setProgress(max, cur, false);
+                .setAutoCancel(false)
+                .setShowWhen(false)
+                .setPriority(Notification.PRIORITY_HIGH);
+        if (Build.VERSION.SDK_INT >= 31) {
+            // without this the system may hold a foreground-service notification back for 10s
+            nb.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
+        }
+        if (max > 0) {
+            int pct = (int) Math.round(cur * 100.0 / max);
+            nb.setProgress(max, cur, false)
+              .setSubText(pct + "%")
+              .setContentText(text + " · " + cur + " من " + max);
+        }
         return nb.build();
     }
 
