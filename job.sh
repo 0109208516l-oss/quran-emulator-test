@@ -1089,6 +1089,56 @@ if [ "$MODE" = "read" ]; then
   uitxt r8-downloads
   echo "--- DOWNLOADS MANAGER:"; alltext
 
+  echo "--- 7) the reciter list, and choosing the other one"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei rec 1 >/dev/null 2>&1
+  sleep 14
+  shot f1-reciter-list
+  uitxt f1-reciter-list
+  echo "--- RECITER DIALOG:"; alltext | head -12
+  tap_text "عبد الباسط عبد الصمد" || echo "reciter row not tapped"
+  sleep 4
+  shot f2-reciter-picked
+  uitxt f2-reciter-picked
+  echo "--- AFTER PICK:"; alltext | head -10
+  echo "--- reciter pref: $(adb shell run-as $PKG cat /data/data/$PKG/shared_prefs/quran.xml 2>/dev/null | tr -d '\n')"
+
+  echo "--- 8) reopen where he stopped: walk to page 5, kill the app, come back"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei read 1 >/dev/null 2>&1
+  sleep 15
+  tap_text "سورة"
+  sleep 3
+  for i in 1 2 3 4; do tap_text "التالي"; sleep 2; done
+  shot f3-page-before-close
+  uitxt f3-page-before-close
+  echo "--- BEFORE CLOSE:"; alltext | head -3
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 3
+  adb shell am start -W -n $ACT --ei read 1 >/dev/null 2>&1
+  sleep 16
+  shot f4-reopened
+  uitxt f4-reopened
+  echo "--- AFTER REOPEN:"; alltext | head -8
+  echo "--- read prefs: $(adb shell run-as $PKG cat /data/data/$PKG/shared_prefs/read.xml 2>/dev/null | tr -d '\n')"
+
+  echo "--- 9) audio with the screen off"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
+  for w in $(seq 1 15); do sleep 2; s=$(st); [ "$s" = "3" ] && break; done
+  p1=$(pos); echo "screen on: state=$s pos1=$p1 surah=[$(meta_name)]"
+  adb shell input keyevent 26 >/dev/null 2>&1
+  sleep 6
+  shot f5-screen-off
+  sleep 22
+  p2=$(pos); s2=$(st)
+  echo "screen off: state=$s2 pos2=$p2"
+  adb shell dumpsys media_session > shots/f5-media.txt 2>&1
+  grep -o 'state=[A-Z]*([0-9]*)' shots/f5-media.txt | head -2
+  grep -o 'position=[0-9]*' shots/f5-media.txt | head -2
+  adb shell input keyevent 26 >/dev/null 2>&1; sleep 3
+  shot f6-screen-back-on
+  echo "--- player after the screen came back:"; alltext | head -10
+
   push_shots "read"
   exit 0
 fi

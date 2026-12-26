@@ -143,6 +143,17 @@ public class MainActivity extends Activity {
             ui.postDelayed(() -> runSearch(q), 900);
             return;
         }
+        if (it.getIntExtra("rec", 0) == 1) {
+            ui.postDelayed(this::pickReciter, 500);
+            return;
+        }
+        int setrec = it.getIntExtra("setrec", -1);
+        if (setrec >= 0 && setrec < REC_ID.length) {
+            reciter = setrec;
+            getSharedPreferences("quran", MODE_PRIVATE).edit().putInt("reciter", reciter).apply();
+            ui.postDelayed(() -> { refreshHome(); if (onList) refreshRows(); }, 400);
+            return;
+        }
         int rs = it.getIntExtra("rsura", 0);
         if (rs >= 1 && rs <= Surahs.COUNT) {
             openReader();
