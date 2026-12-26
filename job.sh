@@ -638,6 +638,45 @@ if [ "$MODE" = "repair" ]; then
   exit 0
 fi
 
+# ================= background / download / kill probes =================
+if [ "$MODE" = "probe-bg" ]; then
+  REC=fares
+  echo "=== PROBE-BG: playing while downloading, playback in the background, reminders after a kill"
+  download_all $REC || echo "download could not start"
+  sleep 5
+  launch_surah 3
+  sleep 6
+  s=$(st); p1=$(pos); name=$(meta_name); raw=$(meta_line)
+  sleep 12
+  p2=$(pos); n1=$(lib_count $REC)
+  echo "DLPLAY surah3 state=$s name=$name pos=$p1->$p2 stored=$n1 raw=[$raw]"
+  echo "DLPLAY queue still running: $(dump 2>/dev/null; grep -o 'text="جاري التحميل[^"]*"' /tmp/ui.xml | head -2)"
+  adb shell input keyevent 3; sleep 3
+  b1=$(pos); bs1=$(st); sleep 20; b2=$(pos); bs2=$(st)
+  echo "BG home state=$bs1->$bs2 pos=$b1->$b2"
+  adb shell input keyevent 26; sleep 3
+  c1=$(pos); cs1=$(st); sleep 30; c2=$(pos); cs2=$(st)
+  echo "BG screenoff state=$cs1->$cs2 pos=$c1->$c2"
+  adb shell input keyevent 26; sleep 2
+  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 6
+  d1=$(pos); ds1=$(st)
+  echo "BG back state=$ds1 pos=$d1"
+  adb shell dumpsys media_session > shots/bg-session.txt 2>&1
+  grep -a -A6 "$PKG" shots/bg-session.txt | head -25
+  adb shell "cat /data/data/$PKG/shared_prefs/hadith.xml" > shots/hadith-prefs.txt 2>&1
+  echo "--- hadith prefs before the kill"; cat shots/hadith-prefs.txt
+  adb shell "dumpsys alarm" > shots/alarms-before-kill.txt 2>&1
+  echo "HADITH alarms before kill: $(grep -c "$PKG" shots/alarms-before-kill.txt)"
+  adb shell am force-stop $PKG; sleep 4
+  adb shell "dumpsys alarm" > shots/alarms-after-kill.txt 2>&1
+  echo "HADITH alarms after kill: $(grep -c "$PKG" shots/alarms-after-kill.txt)"
+  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 8
+  adb shell "dumpsys alarm" > shots/alarms-relaunch.txt 2>&1
+  echo "HADITH alarms after relaunch: $(grep -c "$PKG" shots/alarms-relaunch.txt)"
+  push_shots "probe-bg"
+  exit 0
+fi
+
 # ================= sweep: 114 surahs, one row each, measured from the player =================
 if [ "$MODE" = "sweep-fares" ]; then REC=fares; RNAME="فارس عباد"; fi
 if [ "$MODE" = "sweep-basit" ]; then REC=basit; RNAME="عبد الباسط عبد الصمد"; fi
