@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit; do
+  for m in probe repair sweep-fares sweep-basit icon; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -766,6 +766,28 @@ if [ -n "$REC" ]; then
   adb shell am force-stop $PKG > /dev/null 2>&1
   push_shots "sweep-done-$REC"
   echo "DONE-SWEEP-$REC"
+  exit 0
+fi
+
+# ================= icon: the launcher entry as the system itself draws it =================
+if [ "$MODE" = "icon" ]; then
+  echo "=== ICON: what the system shows for the app"
+  adb shell "dumpsys package $PKG | grep -iE 'versionName|versionCode|firstInstallTime'" > shots/icon-package.txt 2>&1
+  cat shots/icon-package.txt
+  adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG > shots/icon-resolve.txt 2>&1
+  cat shots/icon-resolve.txt
+  adb shell "pm dump $PKG | grep -iE 'icon|label' | head -20" > shots/icon-pmdump.txt 2>&1
+  cat shots/icon-pmdump.txt
+  adb shell input keyevent KEYCODE_HOME
+  sleep 4
+  shot icon-home
+  adb shell input swipe 540 2100 540 500 250
+  sleep 5
+  shot icon-drawer
+  uitxt icon-drawer
+  echo "--- drawer texts"; alltext
+  echo "--- entries mentioning the app label:"; grep -c "القرآن" /tmp/ui.xml
+  push_shots "icon"
   exit 0
 fi
 
