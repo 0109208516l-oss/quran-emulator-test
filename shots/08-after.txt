@@ -1,3 +1,3 @@
--rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 00:44 /data/data/com.instinct.quran2/files/quran/fares/003.enc
--rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 00:44 /data/data/com.instinct.quran2/files/quran/fares/007.enc
--rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 00:44 /data/data/com.instinct.quran2/files/quran/fares/011.enc
+-rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/003.enc
+-rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/007.enc
+-rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/011.enc

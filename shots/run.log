@@ -31405,8 +31405,8 @@ UIDUMP probe-player
 8
 PUSHED probe
 DONE-PROBE
-START 2026-12-26T09:51:19Z
-job 8b13dddd351ce6fdef8ff97c160c98fd mode=probe
+START 2026-12-26T09:51:43Z
+job 8b13dddd351ce6fdef8ff97c160c98fd mode=repair
 === fetch apk
 using the apk committed in the repo
 d8a5400ce237727e5d326f4ee8f64844  app.apk
@@ -31416,37 +31416,195 @@ yes: standard output: Broken pipe
 === kvm
 ACCEL=-accel on
 === boot emulator (guest internet needs the dns flag)
-BOOTED at 45s
+BOOTED at 40s
 === guest net check
 ping rc=1
 === install
 install rc=0
 Performing Streamed Install
 Success
-=== PROBE app state
---- version
-    versionCode=80 minSdk=24 targetSdk=34
-    versionName=8.0
-      firstInstallTime=2026-12-26 09:52:54
---- data dir
-total 44
-drwx------   4 u0_a209 u0_a209        4096 2026-12-26 09:52 .
-drwxrwx--x 244 system  system        16384 2026-12-26 09:52 ..
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:52 cache
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:52 code_cache
---- files
-ls: /data/data/com.instinct.quran2/files: No such file or directory
---- files/quran
-ls: /data/data/com.instinct.quran2/files/quran: No such file or directory
---- shared_prefs
-ls: /data/data/com.instinct.quran2/shared_prefs: No such file or directory
---- jobscheduler
---- staging
-ls: /sdcard/Android/data/com.instinct.quran2/files/Music/staging: No such file or directory
-=== PROBE screens
-UIDUMP p1-home
-SHOT p1-home
---- HOME TEXTS
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+prep 1 stored=3
+prep 2 stored=5
+prep 3 stored=8
+prep 4 stored=11
+prep 5 stored=17
+prep stopped with 20 stored
+--- repair prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798278844315" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="1" />
+    <int name="missing" value="113" />
+    <int name="checked" value="1" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
+    <int name="unrepaired" value="0" />
+</map>
+--- jobscheduler grep:
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: ce09116 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{ce09116 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m49s326ms:+23h58m49s326ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64888757
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 51054 (108384ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m10s668ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m10s513ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PUSHED repair-library-ready
+=== PROOF 8: scheduled 12h repair
+PROOF8 before 003=74384260 007=69741252 011=47312516
+8+0 records in
+8+0 records out
+8192 bytes (8.0 K) copied, 0.001 s, 7.8 M/s
+4+0 records in
+4+0 records out
+4 bytes (4 B) copied, 0.001 s, 3.9 K/s
+PROOF8 corrupted 003=30000 007=69741252 011=47312516
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: ce09116 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{ce09116 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m47s666ms:+23h58m47s666ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64888757
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 51054 (110041ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m12s325ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m12s170ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid=[4207]
+Running job [FORCED]
+PROOF8 poll 1 003=74384260 007=69741252 011=47312516
+PROOF8 REPAIRED at poll 1
+PROOF8 after 003=74384260 007=69741252 011=47312516
+-rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/003.enc
+-rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/007.enc
+-rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/011.enc
+--- repair prefs after the first pass
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798278844315" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="1" />
+    <int name="missing" value="113" />
+    <int name="checked" value="1" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
+    <int name="unrepaired" value="0" />
+</map>
+12-26 09:55:16.670   557  2349 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+=== PROOF8 second pass
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: ce09116 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{ce09116 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m38s717ms:+23h58m38s717ms NET PERIODIC READY}: 64888757
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 51054 (119016ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m21s300ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m21s145ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid2=[4207]
+Running job [FORCED]
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: b1725b4 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{b1725b4 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+23h57m58s281ms:+1d11h57m58s281ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 108088757
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 51054 (159425ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -2m01s709ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -2m01s554ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+12-26 09:55:25.443  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 6192KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4445KB/8891KB, paused 150us,6.369ms total 75.510ms
+12-26 09:55:25.582   557  1704 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 09:55:25.698  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 5724KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5061KB/10123KB, paused 2.326ms,10.794ms total 115.042ms
+12-26 09:55:25.920  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 6540KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5301KB/10MB, paused 848us,7.881ms total 71.821ms
+12-26 09:55:26.401  2939  2948 W instinct.quran2: Suspending all threads took: 6.232ms
+12-26 09:55:26.419  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 8136KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4445KB/8891KB, paused 6.452ms,2.746ms total 76.089ms
+12-26 09:55:26.644  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 6536KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5081KB/10163KB, paused 79us,5.966ms total 109.268ms
+12-26 09:55:26.827  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 6092KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4733KB/9467KB, paused 5.047ms,2.628ms total 54.523ms
+12-26 09:55:26.959  1500  1508 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/base.apk' with 1 weak references
+12-26 09:55:27.190  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 6556KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4509KB/9019KB, paused 160us,6.039ms total 43.853ms
+12-26 09:55:27.339  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 5520KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4573KB/9147KB, paused 379us,8.689ms total 50.603ms
+12-26 09:55:27.509  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 5992KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5085KB/10171KB, paused 901us,5.401ms total 61.963ms
+12-26 09:55:28.035  2939  2948 I instinct.quran2: Background concurrent mark compact GC freed 5856KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4693KB/9387KB, paused 145us,7.703ms total 58.094ms
+12-26 09:55:30.636  2939  2973 I instinct.quran2: Waiting for a blocking GC ProfileSaver
+12-26 09:55:30.659  2939  2973 I instinct.quran2: WaitForGcToComplete blocked ProfileSaver on Background for 24.221ms
+--- repair prefs after the second pass
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="3" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798278932844" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="17" />
+    <int name="missing" value="94" />
+    <int name="checked" value="20" />
+    <int name="fixed" value="3" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 20 · سليمة: 17 · تالفة: 3 · أُصلح: 3 · ناقصة: 94&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
+    <int name="unrepaired" value="0" />
+</map>
+PROOF8 sizes after second pass 003=74384260 007=69741252 011=47312516
+PLAYER via المشغل
+UIDUMP 08-repair-dialog
+SHOT 08-repair-dialog
+--- repair dialog texts
 القرآن الكريم
 إصلاح: متوقف
 ﷽
@@ -31458,89 +31616,76 @@ SHOT p1-home
 القرآن
 الأحاديث
 إصلاح: متوقف
-=== tap القارئ from the player home
-UIDUMP p3-reciter
-SHOT p3-reciter
---- p3-reciter TEXTS
-اختر القارئ
-فارس عباد
-عبد الباسط عبد الصمد
-back on player home
-=== tap الأحاديث from the player home
-UIDUMP p4-hadith
-SHOT p4-hadith
---- p4-hadith TEXTS
-الأحاديث
-كل دقيقة
-كل 5 دقائق
-كل 10 دقائق
-كل 15 دقيقة
-كل 30 دقيقة
-كل ساعة
-back on player home
-=== tap إصلاح from the player home
-UIDUMP p5-repair
-SHOT p5-repair
---- p5-repair TEXTS
-القرآن الكريم
-إصلاح: متوقف
-﷽
-الفاتحة
-فارس عباد
-0:00
-0:00
-القارئ
-القرآن
-الأحاديث
-إصلاح: متوقف
-back on player home
-=== tap تشخيص from the player home
+PLAYER already
+text="إصلاح: متوقف"
+text="إصلاح: متوقف"
+PUSHED proof8
+=== PROOF 9: startup self-check
+PROOF9 before 005=59152260 009=52558420
+40+0 records in
+40+0 records out
+40 bytes (40 B) copied, 0.001 s, 39 K/s
+64+0 records in
+64+0 records out
+64 bytes (64 B) copied, 0.001 s, 63 K/s
+PROOF9 corrupted 005=59152260 009=52558420
+PROOF9 uid=10209
+total 48
+drwxrwx--x 2 u0_a209 u0_a209 4096 2026-12-26 09:55 .
+drwx------ 6 u0_a209 u0_a209 4096 2026-12-26 09:53 ..
+-rw-rw---- 1 u0_a209 u0_a209 3149 2026-12-26 09:55 lib.xml
+-rw-rw---- 1 u0_a209 u0_a209  147 2026-12-26 09:54 quran.xml
+-rw-rw---- 1 u0_a209 u0_a209  702 2026-12-26 09:55 repair.xml
+-rw-rw---- 1 u0_a209 u0_a209  198 2026-12-26 09:53 selfcheck.xml
+/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 2.1 MB/s (108 bytes in 0.000s)
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="attempts" value="2" />
+</map>
+PLAYER already
 NOTFOUND تشخيص
-تشخيص NOT FOUND on the player home
-UIDUMP err-p6-diag
-=== tap القرآن -> the list screen
-UIDUMP p2-list
-SHOT p2-list
---- LIST TEXTS
-Slow-swipe up to show the Taskbar
-list surah rows in the hierarchy: 0
-NOTFOUND المشغل
-=== PROBE one-surah download
-NOTFOUND القرآن
-NOTFOUND القرآن
-no list yet - relaunching the app once
-LIST via relaunch
-tapped تنزيل
-stored now: 1
-dl poll 1 stored=1
-total 876
--rw------- 1 u0_a209 u0_a209 889316 2026-12-26 09:55 001.enc
-=== PROBE playback of surah 1
-t1 state=3 pos=1750 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t2 state=3 pos=4756 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t3 state=3 pos=7766 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t4 state=3 pos=10774 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t5 state=3 pos=13782 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t6 state=3 pos=16789 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t7 state=3 pos=19798 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t8 state=3 pos=22806 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-    quran com.instinct.quran2/quran/10 (userId=0)
-      ownerPid=4901, ownerUid=10209, userId=0
-      package=com.instinct.quran2
-      launchIntent=null
-      mediaButtonReceiver=null
-      active=true
-      flags=0
-      rating type=0
-      controllers: 4
-      state=PlaybackState {state=PLAYING(3), position=22806, buffered position=0, speed=1.0, updated=263235, actions=566, custom actions=[], active item id=-1, error=null}
-      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
-      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
-      metadata: size=2, description=الفاتحة, فارس عباد, null
-      queueTitle=null, size=0
-    BluetoothMediaBrowserService com.google.android.bluetooth/BluetoothMediaBrowserService/2 (userId=0)
-SHOT probe-player
-UIDUMP probe-player
-8
-PUSHED probe
-DONE-PROBE
+UIDUMP 09-selfcheck-dialog
+SHOT 09-selfcheck-dialog
+--- selfcheck dialog texts
+القرآن الكريم
+إصلاح: متوقف
+﷽
+الفاتحة
+فارس عباد
+0:00
+0:00
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+text="الأحاديث"
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="selfCheckReport">الفحص الذاتي: أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين · حُذف fares/005 · حُذف fares/009</string>
+    <int name="attempts" value="0" />
+</map>
+PROOF9 after 005=GONE 009=GONE
+ls: /data/data/com.instinct.quran2/files/quran/fares/005.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or directory
+12-26 09:56:39.379  4935  4935 W instinct.quran2: Unexpected CPU variant for x86: x86_64.
+12-26 09:56:39.379  4935  4935 W instinct.quran2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-26 09:56:39.511   557   576 V WindowManager: Sent Transition (#21) createdAt=12-26 09:56:39.256 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.instinct.quran2/.MainActivity } baseActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} topActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} origActivity=null realActivity=ComponentInfo{com.instinct.quran2/com.instinct.quran2.MainActivity} numActivities=1 lastActiveTime=243863 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b3bb0f2 Task{1baea78 #9 type=standard A=10209:com.instinct.quran2}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5804343 com.instinct.quran2.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 21 }
+12-26 09:56:39.511   557   576 V WindowManager:         {WCT{RemoteToken{b3bb0f2 Task{1baea78 #9 type=standard A=10209:com.instinct.quran2}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x6f9e1a8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-26 09:56:40.208  4935  4935 W ziparchive: Unable to open '/data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/base.dm': No such file or directory
+12-26 09:56:40.213  4935  4935 W ziparchive: Unable to open '/data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/base.dm': No such file or directory
+12-26 09:56:40.217  4935  4935 D nativeloader: Configuring clns-7 for other apk /data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.instinct.quran2
+12-26 09:56:40.298   557  2118 I MediaSessionStack: addSession to bottom of stack | record: com.instinct.quran2/quran/8 (userId=0)
+12-26 09:56:40.300   557  2088 D MediaSessionService: onSessionActiveStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=null
+12-26 09:56:40.439   557  2118 D CoreBackPreview: Window{44b321c u0 com.instinct.quran2/com.instinct.quran2.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@907bfa, mPriority=0, mIsAnimationCallback=false}
+12-26 09:56:41.109  4935  4940 I instinct.quran2: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-26 09:56:41.314  4935  4940 I instinct.quran2: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-26 09:56:41.553   557   576 W ziparchive: Unable to open '/data/app/~~FTE2RNR5WRYcVTiYNCdwUQ==/com.instinct.quran2-dx8hd0KJ0lRAbyBr130Aig==/base.dm': No such file or directory
+12-26 09:56:41.575   557   576 I ActivityTaskManager: Displayed com.instinct.quran2/.MainActivity for user 0: +2s260ms
+12-26 09:56:41.636   557   675 I ImeTracker: com.instinct.quran2:790694ac: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 09:56:41.689  1354  1354 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.instinct.quran2, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 09:56:41.691   557  2118 W PackageConfigPersister: App-specific configuration not found for packageName: com.instinct.quran2 and userId: 0
+12-26 09:56:41.698  1168  1168 I ImeTracker: com.instinct.quran2:790694ac: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 09:56:42.190   557  2088 W InputManager-JNI: Input channel object '430df53 Splash Screen com.instinct.quran2 (client)' was disposed without first being removed with the input manager!
+12-26 09:56:42.191   557  2344 D CoreBackPreview: Window{430df53 u0 Splash Screen com.instinct.quran2 EXITING}: Setting back callback null
+PUSHED proof9
+DONE-REPAIR
