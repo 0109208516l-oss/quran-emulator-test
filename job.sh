@@ -564,6 +564,8 @@ if [ "$MODE" = "repair" ]; then
   done
   echo "PROOF8 after 003=$r3 007=$r7 011=$r11" | tee -a shots/08-before.txt
   adb shell "ls -l $f3 $f7 $f11" > shots/08-after.txt 2>&1; cat shots/08-after.txt
+  adb shell "cat /data/data/$PKG/shared_prefs/repair.xml" > shots/08-schedule-after.txt 2>&1
+  echo "--- repair prefs after the first pass"; cat shots/08-schedule-after.txt
   adb shell logcat -d -t 1500 > shots/08-logcat1.txt 2>&1
   grep -a -iE "repair|إصلاح|quran2" shots/08-logcat1.txt | tail -20
 
@@ -578,6 +580,8 @@ if [ "$MODE" = "repair" ]; then
   grep "$PKG" /tmp/jobs3.txt | head -20 > shots/08-jobs-after.txt; cat shots/08-jobs-after.txt
   adb shell logcat -d -t 1200 > shots/08-logcat2.txt 2>&1
   grep -a -iE "repair|إصلاح|quran2" shots/08-logcat2.txt | tail -15
+  adb shell "cat /data/data/$PKG/shared_prefs/repair.xml" > shots/08-schedule-after2.txt 2>&1
+  echo "--- repair prefs after the second pass"; cat shots/08-schedule-after2.txt
   s3=$(file_size $f3); s7=$(file_size $f7); s11=$(file_size $f11)
   echo "PROOF8 sizes after second pass 003=$s3 007=$s7 011=$s11"
   open_player
