@@ -1,1 +1,1 @@
-/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 2.2 MB/s (108 bytes in 0.000s)
+/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 2.3 MB/s (108 bytes in 0.000s)
