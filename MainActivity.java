@@ -94,6 +94,8 @@ public class MainActivity extends Activity {
         startSelfCheck();
         reciter = Math.max(0, Math.min(REC_ID.length - 1,
                 getSharedPreferences("quran", MODE_PRIVATE).getInt("reciter", 0)));
+        long every = getSharedPreferences("quran", MODE_PRIVATE).getLong("hadithEvery", 0L);
+        if (every > 0) HadithAlarm.arm(this, every); // keep the reminder armed after a restart
         if (Lib.countStored(this, 0) > 0 || Lib.countStored(this, 1) > 0) RepairJob.schedule(this);
         showHome();
         handleIntent(getIntent());
@@ -574,10 +576,9 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("الأحاديث")
                 .setItems(HADITH_EVERY, (d, which) -> {
-                    getSharedPreferences("quran", MODE_PRIVATE).edit()
-                            .putLong("hadithEvery", HADITH_MS[which]).apply();
+                    // the reminder is an alarm with the system, so it survives the app being killed
+                    HadithAlarm.arm(this, HADITH_MS[which]);
                     ui.removeCallbacks(hadith);
-                    ui.postDelayed(hadith, HADITH_MS[which]);
                     Toast.makeText(this, "سيصلك حديث " + HADITH_EVERY[which], Toast.LENGTH_SHORT).show();
                 })
                 .show();
