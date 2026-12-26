@@ -23,7 +23,7 @@ Loading package information...                                                  
 + echo sdk.dir=/usr/local/lib/android/sdk
 + curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 + ls -l /tmp/gradle.zip
--rw-r--r-- 1 runner runner 134184980 Dec 26 14:16 /tmp/gradle.zip
+-rw-r--r-- 1 runner runner 134184980 Dec 26 14:54 /tmp/gradle.zip
 + mkdir -p /home/runner/g
 + unzip -q /tmp/gradle.zip -d /home/runner/g
 + export PATH=/home/runner/g/gradle-8.7/bin:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
@@ -75,8 +75,8 @@ to this project's gradle.properties.
 > Task :preBuild UP-TO-DATE
 > Task :preDebugBuild UP-TO-DATE
 > Task :mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :checkDebugAarMetadata
 > Task :javaPreCompileDebug
+> Task :checkDebugAarMetadata
 > Task :generateDebugResValues
 > Task :mapDebugSourceSetPaths
 > Task :generateDebugResources
@@ -89,6 +89,7 @@ to this project's gradle.properties.
 > Task :processDebugManifest
 > Task :mergeDebugShaders
 > Task :compileDebugShaders NO-SOURCE
+> Task :processDebugManifestForPackage
 > Task :generateDebugAssets UP-TO-DATE
 > Task :mergeDebugAssets
 > Task :compressDebugAssets
@@ -97,12 +98,11 @@ to this project's gradle.properties.
 > Task :mergeDebugStartupProfile
 > Task :checkDebugDuplicateClasses
 > Task :mergeDebugJniLibFolders
-> Task :processDebugManifestForPackage
 > Task :mergeExtDexDebug
-> Task :mergeDebugJavaResource
 > Task :mergeDebugNativeLibs NO-SOURCE
-> Task :stripDebugDebugSymbols NO-SOURCE
 > Task :mergeLibDexDebug
+> Task :stripDebugDebugSymbols NO-SOURCE
+> Task :mergeDebugJavaResource
 > Task :processDebugResources
 > Task :validateSigningDebug
 
@@ -123,5 +123,5 @@ BUILD SUCCESSFUL in 33s
 33 actionable tasks: 33 executed
 + ls -l build/outputs/apk/debug/
 total 48
--rw-r--r-- 1 runner runner   404 Dec 26 14:17 output-metadata.json
--rw-r--r-- 1 runner runner 43944 Dec 26 14:17 quran-debug.apk
+-rw-r--r-- 1 runner runner   404 Dec 26 14:54 output-metadata.json
+-rw-r--r-- 1 runner runner 43936 Dec 26 14:54 quran-debug.apk
