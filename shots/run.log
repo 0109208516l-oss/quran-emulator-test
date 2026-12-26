@@ -31707,3 +31707,47 @@ raw files after the kill and restart: 10
 raw files a minute later: 28
 SHOT dlkeep-notification
 PUSHED dl-keep
+START 2026-12-26T13:41:44Z
+job 90830f3e8ba69faae6e84fa5433491ad mode=dl-keep
+=== fetch apk
+using the apk committed in the repo
+24703e07aa66f27716879547ee82de63  app.apk
+-rw-r--r-- 1 runner runner 40968 Dec 26 13:41 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== DL-KEEP: play while the queue is filling, then kill the process and watch it resume
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+LIST via القرآن
+dlkeep start 1 raw=2
+dlkeep start 2 raw=3
+dlkeep start 3 raw=4
+=== play surah 1 while the queue is still filling
+raw files at the moment playback starts: 4
+PLAY-WHILE-DOWNLOAD: state=3->3 pos=789->7831 name=[الفاتحة] artist=[فارس عباد] raw=4->6
+SHOT dlkeep-playing
+UIDUMP dlkeep-playing
+=== backgrounding, then killing the process outright
+pid before kill: [4276]
+pid after am crash: [none]
+SHOT dlkeep-after-kill
+--- did any file shrink across the kill (a restart from zero would show it):
+files smaller after the restart than before: 0
+pid 25s later: [4704]
+raw files after the kill and restart: 23
+=== 60 more seconds with the app still off screen
+raw files a minute later: 0
+SHOT dlkeep-notification
+PUSHED dl-keep
