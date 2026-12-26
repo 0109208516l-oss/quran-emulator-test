@@ -30053,3 +30053,11 @@ row 107 measured=107 name=الماعون state=3->3 pos=880->6893 PASS
 row 108 measured=108 name=الكوثر state=3->3 pos=797->6812 PASS
 row 109 measured=109 name=الكافرون state=3->3 pos=970->6989 PASS
 row 110 measured=110 name=النصر state=3->3 pos=595->6616 PASS
+PUSHED sweep-fares-110
+row 111 measured=111 name=المسد state=3->3 pos=910->6926 PASS
+row 112 measured=112 name=الإخلاص state=3->3 pos=722->6737 PASS
+row 113 measured=113 name=الفلق state=3->3 pos=1033->7048 PASS
+row 114 measured=114 name=الناس state=3->3 pos=939->6950 PASS
+SHOT row-fares-114
+UIDUMP row-fares-114
+SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
