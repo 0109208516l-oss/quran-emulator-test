@@ -1174,21 +1174,34 @@ if [ "$MODE" = "notif2" ]; then
   adb shell cmd statusbar collapse >/dev/null 2>&1
   sleep 2
 
-  echo "=== playback with the screen off"
+  echo "=== playback with the screen off: one surah first, then state before and after"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  for w in $(seq 1 30); do
+    sz=$(adb shell "stat -c %s $LIB/fares/001.raw 2>/dev/null" | tr -dc '0-9')
+    echo "001.raw bytes: ${sz:-0}"
+    [ "${sz:-0}" -gt 300000 ] && break
+    sleep 6
+  done
   adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
-  for w in $(seq 1 15); do sleep 2; s=$(st); [ "$s" = "3" ] && break; done
-  p1=$(pos); echo "screen on: state=$s pos=$p1 surah=[$(meta_name)]"
+  sleep 9
+  shot n3-player
+  adb shell dumpsys media_session > shots/n3-media-on.txt 2>&1
+  s=$(st); p1=$(pos)
+  echo "--- media, screen on:"; grep -aE "state=PlaybackState|position=|description=" shots/n3-media-on.txt | head -6
+  echo "screen on: state=$s pos=$p1"
   adb shell input keyevent 26 >/dev/null 2>&1
-  sleep 8
-  shot n3-screen-off
-  sleep 22
-  p2=$(pos); s2=$(st); echo "screen off: state=$s2 pos=$p2"
-  adb shell dumpsys media_session > shots/n3-media.txt 2>&1
-  adb shell dumpsys notification --noredact > shots/n3-notif.txt 2>&1
-  echo "--- player notification while the screen was off:"; grep -a -A8 "pkg=$PKG" shots/n3-notif.txt | grep -aiE "android.title|android.text" | head -4
-  adb shell input keyevent 26 >/dev/null 2>&1; sleep 3
-  shot n4-screen-on
+  sleep 6
+  shot n4-screen-off
+  sleep 24
+  s2=$(st); p2=$(pos)
+  adb shell dumpsys media_session > shots/n4-media-off.txt 2>&1
+  echo "--- media, screen off:"; grep -aE "state=PlaybackState|position=|description=" shots/n4-media-off.txt | head -6
+  echo "screen off: state=$s2 pos=$p2"
+  adb shell dumpsys notification --noredact > shots/n4-notif.txt 2>&1
+  echo "--- notification while the screen was off:"; grep -a -A6 "pkg=$PKG" shots/n4-notif.txt | grep -aiE "android.title|android.text" | head -4
+  adb shell input keyevent 26 >/dev/null 2>&1
+  sleep 3
+  shot n5-screen-on
   push_shots "notif2"
   exit 0
 fi

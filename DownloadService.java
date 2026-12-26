@@ -200,9 +200,8 @@ public class DownloadService extends Service {
         }
         if (max > 0) {
             int pct = (int) Math.round(cur * 100.0 / max);
-            nb.setProgress(max, cur, false)
-              .setSubText(pct + "%")
-              .setContentText(text + " · " + cur + " من " + max);
+            // the text already says "N من 114"; the percentage is what the collapsed line shows
+            nb.setProgress(max, cur, false).setSubText(pct + "%");
         }
         return nb.build();
     }
