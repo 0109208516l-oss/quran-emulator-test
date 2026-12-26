@@ -160,4 +160,97 @@ public final class Lib {
         p.edit().putLong("l:" + key(rec, n), out.length())
                 .putString("h:" + key(rec, n), hex(md.digest())).apply();
     }
+
+    // ---------------- two-phase library: download plain first, encrypt in one pass at the end ----------------
+
+    public static File raw(Context c, int rec, int n) {
+        return new File(dir(c, rec), Surahs.three(n) + ".raw");
+    }
+
+    static String dkey(int rec, int n) {
+        return "rd:" + key(rec, n);
+    }
+
+    /** Complete on disk, whether it is still plain or already encrypted. */
+    public static boolean downloaded(Context c, int rec, int n) {
+        if (stored(c, rec, n)) return true;
+        File r = raw(c, rec, n);
+        if (r.length() <= MIN_BYTES) return false;
+        return c.getSharedPreferences("dl", Context.MODE_PRIVATE).getBoolean(dkey(rec, n), false);
+    }
+
+    /** The plain file is complete and the encryption pass has not touched it yet. */
+    public static boolean awaitingEncryption(Context c, int rec, int n) {
+        return !stored(c, rec, n) && downloaded(c, rec, n);
+    }
+
+    public static int countDownloaded(Context c, int rec) {
+        int k = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) if (downloaded(c, rec, n)) k++;
+        return k;
+    }
+
+    /** Downloads one surah to NNN.raw and resumes from whatever is already on disk. */
+    public static void download(Context c, int rec, int n) throws Exception {
+        File out = raw(c, rec, n);
+        long have = out.exists() ? out.length() : 0L;
+        URL u = new URL(base(rec) + Surahs.three(n) + ".mp3");
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        conn.setConnectTimeout(20000);
+        conn.setReadTimeout(60000);
+        conn.setRequestProperty("User-Agent", "quran-app/8.0");
+        if (have > 0) conn.setRequestProperty("Range", "bytes=" + have + "-");
+        int code = conn.getResponseCode();
+        if (code == 416) { out.delete(); throw new IOException("range 416"); }
+        if (code != 200 && code != 206) throw new IOException("http " + code);
+        if (code == 200) have = 0L;                    // server ignored the range, so start over
+        long remaining = conn.getContentLengthLong();
+        FileOutputStream fos = new FileOutputStream(out, have > 0);
+        InputStream in = conn.getInputStream();
+        byte[] buf = new byte[65536];
+        int r;
+        long got = have;
+        while ((r = in.read(buf)) > 0) { fos.write(buf, 0, r); got += r; }
+        fos.flush(); fos.close(); in.close(); conn.disconnect();
+        boolean complete = remaining < 0 || got == have + remaining;
+        if (out.length() <= MIN_BYTES) { out.delete(); throw new IOException("short download"); }
+        if (complete) {
+            c.getSharedPreferences("dl", Context.MODE_PRIVATE).edit().putBoolean(dkey(rec, n), true).apply();
+        }
+    }
+
+    /** One encryption pass for one surah: NNN.raw becomes a QRN1 container and the plain file goes. */
+    public static boolean encrypt(Context c, int rec, int n) {
+        File src = raw(c, rec, n);
+        if (!src.exists() || src.length() <= MIN_BYTES) return false;
+        try {
+            byte[] iv = new byte[16];
+            new SecureRandom().nextBytes(iv);
+            Cipher ci = Cipher.getInstance("AES/CBC/PKCS5Padding");
+            ci.init(Cipher.ENCRYPT_MODE, key(c), new IvParameterSpec(iv));
+            File tmp = part(c, rec, n);
+            FileOutputStream fos = new FileOutputStream(tmp);
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            java.security.DigestOutputStream dos = new java.security.DigestOutputStream(fos, md);
+            dos.write("QRN1".getBytes("US-ASCII"));
+            dos.write(iv);
+            CipherOutputStream cos = new CipherOutputStream(dos, ci);
+            FileInputStream in = new FileInputStream(src);
+            byte[] buf = new byte[65536];
+            int r;
+            while ((r = in.read(buf)) > 0) cos.write(buf, 0, r);
+            cos.flush(); cos.close(); in.close();
+            File out = enc(c, rec, n);
+            if (out.exists()) out.delete();
+            if (!tmp.renameTo(out)) return false;
+            SharedPreferences p = c.getSharedPreferences("lib", Context.MODE_PRIVATE);
+            p.edit().putLong("l:" + key(rec, n), out.length())
+                    .putString("h:" + key(rec, n), hex(md.digest())).apply();
+            src.delete();
+            c.getSharedPreferences("dl", Context.MODE_PRIVATE).edit().remove(dkey(rec, n)).apply();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

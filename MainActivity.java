@@ -357,7 +357,7 @@ public class MainActivity extends Activity {
     void refreshRows() {
         if (rowsBox == null) return;
         for (int n = 1; n <= Surahs.COUNT && n <= rowLabel.size(); n++) {
-            boolean have = stored(reciter, n);
+            boolean have = Lib.downloaded(this, reciter, n);
             rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n) + (have ? " — محفوظة" : " — غير محمّلة"));
             rowLabel.get(n - 1).setTextColor(have ? GOLD : TXT);
             rowButton.get(n - 1).setVisibility(have ? View.GONE : View.VISIBLE);
@@ -366,9 +366,11 @@ public class MainActivity extends Activity {
 
     void updateStatus() {
         if (statusView == null) return;
-        int have = countStored(reciter);
-        if (downloading) {
-            statusView.setText("جاري التحميل… " + have + " من " + Surahs.COUNT);
+        int have = Lib.countDownloaded(this, reciter);
+        if (DownloadService.isRunning()) {
+            String st = DownloadService.status;
+            statusView.setText(st == null || st.length() == 0
+                    ? "جاري التنزيل: " + have + " من " + Surahs.COUNT : st);
             statusView.setTextColor(GOLD);
         } else {
             statusView.setText("محفوظة " + have + " من " + Surahs.COUNT);
@@ -390,31 +392,24 @@ public class MainActivity extends Activity {
 
     String base(int rec) { return Lib.base(rec); }
 
+    /** The whole set is fetched by a foreground service, so it keeps going when the app is not
+     *  on screen; the activity only watches its progress. */
     void downloadAll() {
-        if (downloading) return;
+        if (downloading || DownloadService.isRunning()) return;
         downloading = true;
+        DownloadService.start(this, reciter);
         updateStatus();
-        final int rec = reciter;
-        pool.execute(() -> {
-            for (int n = 1; n <= Surahs.COUNT && downloading; n++) {
-                if (stored(rec, n)) continue;
-                try { Lib.fetch(MainActivity.this, rec, n); } catch (Exception e) { }
-                // the library changed, so arm the 12-hour repair now rather than waiting for the queue
-                if (stored(rec, n)) {
-                    android.util.Log.i("quran", "library changed, arming repair after surah " + n);
-                    RepairJob.schedule(MainActivity.this);
-                }
-                final int nn = n;
-                ui.post(() -> { if (onList) { refreshRows(); updateStatus(); } });
-            }
-            downloading = false;
-            ui.post(() -> {
-                if (onList) { refreshRows(); updateStatus(); }
-                // the library changed, so the 12-hour repair is armed again
-                if (countStored(reciter) > 0) RepairJob.schedule(MainActivity.this);
-            });
-        });
+        ui.postDelayed(tick, 800);
     }
+
+    final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            if (onList) { refreshRows(); updateStatus(); }
+            if (DownloadService.isRunning()) ui.postDelayed(this, 800);
+            else downloading = false;
+        }
+    };
 
     void downloadOne(int n) {
         final int rec = reciter;
@@ -422,7 +417,8 @@ public class MainActivity extends Activity {
         downloading = true;
         updateStatus();
         pool.execute(() -> {
-            try { Lib.fetch(MainActivity.this, rec, num); } catch (Exception e) { }
+            try { Lib.download(MainActivity.this, rec, num); } catch (Exception e) { }
+            if (Lib.awaitingEncryption(MainActivity.this, rec, num)) Lib.encrypt(MainActivity.this, rec, num);
             if (stored(rec, num)) RepairJob.schedule(MainActivity.this);
             downloading = false;
             ui.post(() -> {
@@ -433,6 +429,7 @@ public class MainActivity extends Activity {
     }
 
     void stopDownload() {
+        DownloadService.stop(this);
         downloading = false;
         updateStatus();
     }
@@ -442,6 +439,9 @@ public class MainActivity extends Activity {
     File playable(int n) {
         File e = enc(reciter, n);
         File p = Lib.part(this, reciter, n);
+        File rawf = Lib.raw(this, reciter, n);
+        // a plain file that has not been through the encryption pass yet plays as it is
+        if (e.length() <= Lib.MIN_BYTES && rawf.length() > 400000) return rawf;
         File src = null;
         if (e.length() > Lib.MIN_BYTES) src = e;
         else if (p.length() > 400000) src = p;

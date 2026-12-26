@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -788,6 +788,80 @@ if [ "$MODE" = "icon" ]; then
   echo "--- drawer texts"; alltext
   echo "--- entries mentioning the app label:"; grep -c "القرآن" /tmp/ui.xml
   push_shots "icon"
+  exit 0
+fi
+
+# ================= dl-bg: the whole set in the background, then one encryption pass =================
+if [ "$MODE" = "dl-bg" ]; then
+  echo "=== DL-BG: the whole set downloaded while the app is not on screen, then one encryption pass"
+  pick_reciter "فارس عباد" || { echo "reciter not set - stopping"; push_shots "dlbg-noreciter"; exit 1; }
+  adb shell "rm -rf $LIB/fares" > /dev/null 2>&1
+  sleep 2
+  open_list || { echo "list not reached"; push_shots "dlbg-nolist"; exit 1; }
+  shot dlbg-00-list
+  echo "library before: [$(adb shell "ls -1 $LIB/fares 2>/dev/null | wc -l" | tr -dc '0-9')] files"
+  tap_text "تنزيل الكل" || { echo "NO DOWNLOAD BUTTON"; push_shots "dlbg-nobutton"; exit 1; }
+  echo "=== waiting for the first files to land"
+  for w in $(seq 1 40); do
+    raw=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+    echo "dlbg start $w raw=${raw:-0}"
+    [ "${raw:-0}" -ge 5 ] && break
+    sleep 5
+  done
+  shot dlbg-01-downloading
+  uitxt dlbg-downloading
+
+  echo "=== leaving the app: HOME, then the notification shade"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 4
+  shot dlbg-02-home
+  adb shell cmd statusbar expand-notifications > /dev/null 2>&1
+  sleep 4
+  shot dlbg-03-notification
+  uitxt dlbg-notification
+  adb shell cmd statusbar collapse > /dev/null 2>&1
+  sleep 2
+  raw_before=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "raw before the screen goes off: ${raw_before:-0}"
+
+  echo "=== screen off for 90 seconds, no app on screen"
+  adb shell input keyevent KEYCODE_SLEEP
+  sleep 90
+  adb shell input keyevent KEYCODE_WAKEUP
+  sleep 3
+  adb shell input keyevent KEYCODE_MENU > /dev/null 2>&1
+  adb shell input swipe 540 1900 540 700 200 > /dev/null 2>&1
+  sleep 3
+  raw_after=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "raw after 90s with the screen off: ${raw_after:-0}"
+
+  echo "=== polling until the whole set is on disk and encrypted"
+  : > shots/dlbg-polls.txt
+  peak_kb=0
+  for w in $(seq 1 200); do
+    raw=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+    enc=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.enc'" 2>/dev/null | tr -dc '0-9')
+    kb=$(adb shell "du -sk $LIB/fares 2>/dev/null" | tr -dc '0-9')
+    echo "$(date -u +%H:%M:%S) raw=${raw:-0} enc=${enc:-0} kb=${kb:-0}" >> shots/dlbg-polls.txt
+    echo "poll $w raw=${raw:-0} enc=${enc:-0} kb=${kb:-0}"
+    if [ "${raw:-0}" -ge 114 ] && [ "${enc:-0}" -lt 114 ]; then peak_kb=${kb:-0}; fi
+    [ "${enc:-0}" -ge 114 ] && break
+    sleep 5
+  done
+  echo "peak size while every file was still plain: ${peak_kb} KB"
+
+  adb shell "ls -l $LIB/fares" > shots/dlbg-final.txt 2>&1
+  adb shell "du -sk $LIB/fares" > shots/dlbg-size-final.txt 2>&1
+  cat shots/dlbg-size-final.txt
+  echo "--- final counts"
+  echo "raw=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" | tr -dc '0-9') enc=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.enc'" | tr -dc '0-9')"
+
+  adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+  sleep 8
+  open_list > /dev/null 2>&1
+  shot dlbg-04-after
+  uitxt dlbg-after
+  push_shots "dl-bg"
   exit 0
 fi
 
