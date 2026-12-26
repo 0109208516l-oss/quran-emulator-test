@@ -27,8 +27,8 @@ android {
         applicationId 'com.instinct.quran2'
         minSdk 24
         targetSdk 34
-        versionCode 82
-        versionName '8.2'
+        versionCode 83
+        versionName '8.3'
     }
 
     compileOptions {

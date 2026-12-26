@@ -131,39 +131,6 @@ public class MainActivity extends Activity {
         }
         if (it.hasExtra("download")) {
             ui.postDelayed(() -> { showList(); downloadAll(); }, 400);
-            return;
-        }
-        if (it.getIntExtra("dls", 0) == 1) {
-            ui.postDelayed(this::showDownloads, 400);
-            return;
-        }
-        String q = it.getStringExtra("search");
-        if (q != null && q.length() > 0) {
-            openReader();
-            ui.postDelayed(() -> runSearch(q), 900);
-            return;
-        }
-        if (it.getIntExtra("rec", 0) == 1) {
-            ui.postDelayed(this::pickReciter, 500);
-            return;
-        }
-        int setrec = it.getIntExtra("setrec", -1);
-        if (setrec >= 0 && setrec < REC_ID.length) {
-            reciter = setrec;
-            getSharedPreferences("quran", MODE_PRIVATE).edit().putInt("reciter", reciter).apply();
-            ui.postDelayed(() -> { refreshHome(); if (onList) refreshRows(); }, 400);
-            return;
-        }
-        int rs = it.getIntExtra("rsura", 0);
-        if (rs >= 1 && rs <= Surahs.COUNT) {
-            openReader();
-            readSura = rs;
-            readMode = 0;
-            ui.postDelayed(() -> { saveReaderPos(); showReader(); }, 500);
-            return;
-        }
-        if (it.getIntExtra("read", 0) == 1) {
-            ui.postDelayed(this::openReader, 300);
         }
     }
 
@@ -227,206 +194,16 @@ public class MainActivity extends Activity {
         setContentView(v);
     }
 
-    // ---------------- the mushaf: reading, pages, search ----------------
-
-    static final int PAPER_BG = 0xFFF6EFE2;
-    static final int PAPER_TXT = 0xFF241C14;
-    static final int PAPER_DIM = 0xFF6B5B45;
-
-    int readMode = 0;              // 0 = by surah, 1 = by page
-    int readSura = 1, readPage = 1;
-    int readSp = 22;
-    boolean paper = false;
-    TextView readerBody;
-    TextView readerTitle;
-    ScrollView readerScroll;
-
-    int rbg() { return paper ? PAPER_BG : BG; }
-    int rtx() { return paper ? PAPER_TXT : TXT; }
-    int rdim() { return paper ? PAPER_DIM : DIM; }
-    int raccent() { return paper ? 0xFF8A6A22 : GOLD; }
-
-    Button rbtn(String label, boolean filled) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setTextSize(12);
-        b.setAllCaps(false);
-        b.setTextColor(filled ? (paper ? 0xFFFFFFFF : 0xFF120D05) : rtx());
-        b.setBackground(box(filled ? raccent() : 0x00000000, raccent(), 14));
-        b.setPadding(4, 8, 4, 8);
-        return b;
-    }
-
-    void openReader() {
-        SharedPreferences p = getSharedPreferences("read", MODE_PRIVATE);
-        readMode = p.getInt("mode", 0);
-        readSura = p.getInt("sura", 1);
-        readPage = p.getInt("page", 1);
-        readSp = p.getInt("sp", 22);
-        paper = p.getBoolean("paper", false);
-        showReader();
-    }
-
-    void saveReaderPos() {
-        getSharedPreferences("read", MODE_PRIVATE).edit()
-                .putInt("mode", readMode).putInt("sura", readSura)
-                .putInt("page", readPage).putInt("sp", readSp)
-                .putBoolean("paper", paper).apply();
-    }
-
-    void showReader() {
-        QuranText.load(this);
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(rbg());
-        page.setPadding(12, 10, 12, 10);
-
-        readerTitle = tv("", 18, raccent(), true);
-        page.addView(readerTitle, lp(-1, -2));
-
-        LinearLayout r1 = row(4);
-        Button modeBtn = rbtn(readMode == 0 ? "سورة" : "صفحة", false);
-        Button search = rbtn("بحث", false);
-        Button night = rbtn(paper ? "ليلي" : "نهاري", false);
-        Button back = rbtn("رجوع", false);
-        modeBtn.setOnClickListener(v -> { readMode = 1 - readMode; showReader(); });
-        search.setOnClickListener(v -> readerSearch());
-        night.setOnClickListener(v -> { paper = !paper; saveReaderPos(); showReader(); });
-        back.setOnClickListener(v -> showHome());
-        r1.addView(modeBtn, lp(0, -2, 1));
-        r1.addView(search, lp(0, -2, 1));
-        r1.addView(night, lp(0, -2, 1));
-        r1.addView(back, lp(0, -2, 1));
-        page.addView(r1, lp(-1, -2));
-
-        LinearLayout r2 = row(4);
-        Button smaller = rbtn("أ-", false);
-        Button bigger = rbtn("أ+", false);
-        Button prev = rbtn("السابق", false);
-        Button next = rbtn("التالي", false);
-        smaller.setOnClickListener(v -> { readSp = Math.max(14, readSp - 2); renderReader(); });
-        bigger.setOnClickListener(v -> { readSp = Math.min(40, readSp + 2); renderReader(); });
-        prev.setOnClickListener(v -> { stepRead(-1); });
-        next.setOnClickListener(v -> { stepRead(1); });
-        r2.addView(smaller, lp(0, -2, 1));
-        r2.addView(bigger, lp(0, -2, 1));
-        r2.addView(prev, lp(0, -2, 1));
-        r2.addView(next, lp(0, -2, 1));
-        page.addView(r2, lp(-1, -2));
-
-        readerScroll = new ScrollView(this);
-        readerBody = new TextView(this);
-        readerBody.setTextDirection(View.TEXT_DIRECTION_RTL);
-        readerBody.setGravity(Gravity.RIGHT);
-        readerBody.setLineSpacing(dp(10), 1.0f);
-        readerBody.setPadding(dp(4), dp(8), dp(4), dp(8));
-        readerScroll.addView(readerBody);
-        page.addView(readerScroll, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        LinearLayout r3 = row(2);
-        Button listen = rbtn("اسمع السورة", true);
-        listen.setOnClickListener(v -> {
-            final int s = readSura;
-            showHome();
-            ui.postDelayed(() -> play(s), 300);
-        });
-        r3.addView(listen, lp(0, -2, 1));
-        page.addView(r3, lp(-1, -2));
-
-        TextView credit = tv("النص: مشروع تنزيل — tanzil.net", 10, rdim(), false);
-        page.addView(credit, lp(-1, -2));
-
-        setBody(page);
-        renderReader();
-    }
-
-    void stepRead(int dir) {
-        if (readMode == 0) {
-            readSura = Math.max(1, Math.min(114, readSura + dir));
-        } else {
-            readPage = Math.max(1, Math.min(QuranText.PAGES, readPage + dir));
-        }
-        renderReader();
-    }
-
-    void renderReader() {
-        QuranText.load(this);
-        if (readMode == 0) {
-            readSura = Math.max(1, Math.min(114, readSura));
-            readerTitle.setText("سورة " + Surahs.name(readSura));
-            readerBody.setText(QuranText.surahBody(readSura, true));
-        } else {
-            readPage = Math.max(1, Math.min(QuranText.PAGES, readPage));
-            readerTitle.setText("صفحة " + QuranText.arabicNum(readPage)
-                    + " من " + QuranText.arabicNum(QuranText.PAGES));
-            readerBody.setText(QuranText.pageBody(readPage));
-        }
-        readerBody.setTextSize(readSp);
-        readerBody.setTextColor(rtx());
-        saveReaderPos();
-        if (readerScroll != null) readerScroll.scrollTo(0, 0);
-    }
-
-    void readerSearch() {
-        android.widget.EditText in = new android.widget.EditText(this);
-        in.setHint("ابحث في القرآن");
-        in.setTextDirection(View.TEXT_DIRECTION_RTL);
-        in.setTextSize(16);
-        new AlertDialog.Builder(this)
-                .setTitle("بحث في المصحف")
-                .setView(in)
-                .setPositiveButton("ابحث", (d, w) -> runSearch(in.getText().toString()))
-                .setNegativeButton("إلغاء", null)
-                .show();
-    }
-
-    void runSearch(String query) {
-        final java.util.List<Integer> hits = QuranText.search(query, 60);
-        if (hits.isEmpty()) {
-            Toast.makeText(this, "لا نتائج", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        String[] items = new String[hits.size()];
-        for (int i = 0; i < hits.size(); i++) {
-            int idx = hits.get(i);
-            String t = QuranText.text(idx);
-            if (t.length() > 70) t = t.substring(0, 70) + "…";
-            items[i] = QuranText.arabicNum(QuranText.sura(idx)) + ":" + QuranText.arabicNum(QuranText.aya(idx))
-                    + " — " + t;
-        }
-        new AlertDialog.Builder(this)
-                .setTitle("نتائج البحث: " + hits.size())
-                .setItems(items, (d, which) -> {
-                    int idx = hits.get(which);
-                    readMode = 0;
-                    readSura = QuranText.sura(idx);
-                    saveReaderPos();
-                    showReader();
-                })
-                .show();
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (readerBody != null) {
-            showHome();
-            return;
-        }
-        super.onBackPressed();
-    }
-
     // ---------------- screens ----------------
 
     void showHome() {
         onList = false;
-        readerBody = null;
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setPadding(14, 14, 14, 14);
 
-        root.addView(tv("القرآن +", 22, GOLD, true), lp(-1, -2));
+        root.addView(tv("القرآن الكريم", 22, GOLD, true), lp(-1, -2));
         repairView = tv("إصلاح: " + repairStatus, 12, DIM, false);
         root.addView(repairView, lp(-1, -2));
 
@@ -479,22 +256,13 @@ public class MainActivity extends Activity {
         controls.addView(next, lp(0, dp(88), 1));
         root.addView(controls, lp(-1, -2));
 
-        LinearLayout g0 = row(1);
-        Button mushaf = btn("المصحف", true);
-        mushaf.setOnClickListener(v -> openReader());
-        g0.addView(mushaf, lp(0, -2, 1));
-        root.addView(g0, lp(-1, -2));
-
-        LinearLayout g1 = row(3);
+        LinearLayout g1 = row(2);
         Button rec = btn("القارئ", false);
         Button list = btn("القرآن", true);
-        Button dls = btn("التنزيلات", false);
         rec.setOnClickListener(v -> pickReciter());
         list.setOnClickListener(v -> showList());
-        dls.setOnClickListener(v -> showDownloads());
         g1.addView(rec, lp(0, -2, 1));
         g1.addView(list, lp(0, -2, 1));
-        g1.addView(dls, lp(0, -2, 1));
         root.addView(g1, lp(-1, -2));
 
         LinearLayout g2 = row(2);
@@ -517,7 +285,7 @@ public class MainActivity extends Activity {
         page.setBackgroundColor(BG);
         page.setPadding(14, 10, 14, 10);
 
-        page.addView(tv("القرآن +", 20, GOLD, true), lp(-1, -2));
+        page.addView(tv("القرآن الكريم", 20, GOLD, true), lp(-1, -2));
         reciterView = tv(REC_NAME[reciter], 14, DIM, false);
         page.addView(reciterView, lp(-1, -2));
         statusView = tv("", 12, DIM, false);
@@ -589,95 +357,6 @@ public class MainActivity extends Activity {
         updateStatus();
     }
 
-    // ---------------- downloads manager: what is on the phone, how big, and delete ----------------
-
-    void showDownloads() {
-        onList = false;
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(BG);
-        page.setPadding(14, 10, 14, 10);
-
-        page.addView(tv("التنزيلات", 20, GOLD, true), lp(-1, -2));
-        page.addView(tv(REC_NAME[reciter], 14, DIM, false), lp(-1, -2));
-
-        int have = Lib.countDownloaded(this, reciter);
-        long used = Lib.totalSize(this, reciter);
-        long free = Lib.freeBytes(this);
-        TextView sum = tv("على الهاتف " + have + " سورة · " + Lib.mb(used), 14, TXT, false);
-        page.addView(sum, lp(-1, -2));
-        TextView sum2 = tv("مساحة فارغة " + Lib.mb(free)
-                + " · كل السور الـ114: " + Lib.mb(Lib.totalOfReciter(reciter)), 12, DIM, false);
-        page.addView(sum2, lp(-1, -2));
-
-        LinearLayout r1 = row(2);
-        Button clear = btn("مسح الكل", false);
-        Button back = btn("رجوع", true);
-        clear.setOnClickListener(v -> confirmClear());
-        back.setOnClickListener(v -> showHome());
-        r1.addView(clear, lp(0, -2, 1));
-        r1.addView(back, lp(0, -2, 1));
-        page.addView(r1, lp(-1, -2));
-
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int shown = 0;
-        for (int n = 1; n <= Surahs.COUNT; n++) {
-            long sz = Lib.sizeOf(this, reciter, n);
-            if (sz <= 0) continue;
-            shown++;
-            final int num = n;
-            LinearLayout line = row(4);
-            TextView label = tv(n + ". " + Surahs.name(n) + " — " + Lib.mb(sz), 15, GOLD, false);
-            label.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-            Button del = btn("حذف", false);
-            del.setOnClickListener(v -> deleteOne(num));
-            label.setOnClickListener(v -> { showHome(); play(num); });
-            line.addView(del, lp(0, -2, 1));
-            line.addView(label, lp(0, -2, 3));
-            box.addView(line, lp(-1, -2));
-        }
-        if (shown == 0) {
-            box.addView(tv("لا شيء محمّل بعد.\nشغّل أي سورة وستُحفظ وحدها، أو اضغط «القرآن» ثم «تنزيل».", 14, DIM, false), lp(-1, -2));
-        }
-        ScrollView sc = new ScrollView(this);
-        sc.setFillViewport(true);
-        sc.addView(box, new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        page.addView(sc, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        setBody(page);
-    }
-
-    void deleteOne(int n) {
-        if (current == n) {
-            try { if (player != null) { player.stop(); player.release(); player = null; } } catch (Exception ignored) { }
-            playing = false;
-            KeepAliveService.stop(this);
-        }
-        Lib.deleteOne(this, reciter, n);
-        Toast.makeText(this, "حُذفت " + Surahs.name(n), Toast.LENGTH_SHORT).show();
-        showDownloads();
-    }
-
-    void confirmClear() {
-        final int have = Lib.countDownloaded(this, reciter);
-        new AlertDialog.Builder(this)
-                .setTitle("مسح كل التنزيلات")
-                .setMessage("سيُحذف " + have + " سورة (" + Lib.mb(Lib.totalSize(this, reciter))
-                        + ") لـ" + REC_NAME[reciter] + ". تُنزّل من جديد عند التشغيل.")
-                .setPositiveButton("امسح", (d, w) -> {
-                    try { if (player != null) { player.stop(); player.release(); player = null; } } catch (Exception ignored) { }
-                    playing = false;
-                    KeepAliveService.stop(this);
-                    int k = Lib.deleteAll(this, reciter);
-                    Toast.makeText(this, "حُذفت " + k + " سورة", Toast.LENGTH_SHORT).show();
-                    showDownloads();
-                })
-                .setNegativeButton("إلغاء", null)
-                .show();
-    }
-
     void refreshHome() {
         if (surahView != null) surahView.setText(Surahs.name(current));
         if (reciterView != null) reciterView.setText(REC_NAME[reciter]);
@@ -687,10 +366,7 @@ public class MainActivity extends Activity {
         if (rowsBox == null) return;
         for (int n = 1; n <= Surahs.COUNT && n <= rowLabel.size(); n++) {
             boolean have = Lib.downloaded(this, reciter, n);
-            long kb = Lib.sizeKb(reciter, n);
-            String size = kb > 0 ? Lib.mb(kb * 1024L) : "";
-            rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n)
-                    + (have ? " — محفوظة" : " — غير محمّلة") + (size.length() > 0 ? " · " + size : ""));
+            rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n) + (have ? " — محفوظة" : " — غير محمّلة"));
             rowLabel.get(n - 1).setTextColor(have ? GOLD : TXT);
             rowButton.get(n - 1).setVisibility(have ? View.GONE : View.VISIBLE);
         }
