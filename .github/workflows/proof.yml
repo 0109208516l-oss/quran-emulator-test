@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "screens | probe | repair | probe-bg | icon | dl-bg | dl-keep | dl-notif | sweep-fares | sweep-basit | read"
+        description: "screens | probe | repair | probe-bg | icon | dl-bg | dl-keep | dl-notif | sweep-fares | sweep-basit | read | notif2"
         required: true
         default: "screens"
         type: choice
@@ -23,6 +23,7 @@ on:
           - sweep-fares
           - sweep-basit
           - read
+          - notif2
 
 permissions:
   contents: write
