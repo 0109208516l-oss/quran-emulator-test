@@ -30859,3 +30859,82 @@ HADITH notification rows: 2
       numRemovedByApp=1,
 HADITH alarms after relaunch: 3
 PUSHED probe-bg
+START 2026-12-26T05:54:59Z
+job 4a45c39a26cff50c6c9a334bd8fe797f mode=probe-bg
+=== fetch apk
+using the apk committed in the repo
+d97cf211daad0ddfa65bfdd79314f0f0  app.apk
+-rw-r--r-- 1 runner runner 33085 Dec 26 05:54 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== PROBE-BG: playing while downloading, playback in the background, reminders after a kill
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+DLPLAY surah3 state= name= pos=->10599 stored=3 raw=[]
+DLPLAY queue still running: 
+BG home state=3->3 pos=16653->36711
+BG screenoff state=3->3 pos=39757->69828
+BG back state=3 pos=78866
+  Media button session is com.instinct.quran2/quran/8 (userId=0)
+  Sessions Stack - have 6 sessions:
+    quran com.instinct.quran2/quran/8 (userId=0)
+      ownerPid=4375, ownerUid=10209, userId=0
+      package=com.instinct.quran2
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 4
+--
+  uid=10209 packages=com.instinct.quran2 
+Media session config:
+  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]
+--- notification permission
+      android.permission.POST_NOTIFICATIONS
+      android.permission.FOREGROUND_SERVICE
+      android.permission.RECEIVE_BOOT_COMPLETED
+--
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+HADITH interval set to one minute
+HADITH alarms before kill: 3
+    RTC_WAKEUP #5: Alarm{ec446e9 type 0 origWhen 1798264852522 whenElapsed 305223 com.instinct.quran2}
+      tag=*walarm*:com.instinct.quran2.HADITH
+      type=RTC_WAKEUP origWhen=2026-12-26 06:00:52.522 window=+44s997ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+52s935ms app_standby=-7s61ms device_idle=-- battery_saver=-7s61ms
+      whenElapsed=+52s935ms maxWhenElapsed=+1m37s932ms
+      operation=PendingIntent{8635f6e: PendingIntentRecord{677560f com.instinct.quran2 broadcastIntent}}
+    ELAPSED_WAKEUP #6: Alarm{ba2669c type 2 origWhen 327828 whenElapsed 327828 android}
+      tag=*walarm*:*job.deadline*
+      type=ELAPSED_WAKEUP origWhen=+1m15s540ms window=+1m25s728ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+1m15s540ms app_standby=-38s765ms device_idle=-- battery_saver=--
+HADITH waiting 150s with the app alive
+HADITH alive notification rows: 2
+HADITH alarms after the alive fire: 6
+PID after kill: 
+HADITH alarms after kill: 6
+HADITH killed notification rows: 2
+12-26 06:03:22.622  4965  4965 I quran   : hadith alarm fired action=com.instinct.quran2.HADITH every=60000
+12-26 06:03:22.624  4965  4965 I quran   : hadith notification posted
+12-26 06:03:22.625  4965  4965 I quran   : hadith armed every=60000 at=1798265062624
+HADITH alarms at the end: 8

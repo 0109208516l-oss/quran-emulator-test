@@ -1,0 +1,486 @@
+--------- beginning of kernel
+12-26 06:02:30.045     0     0 I binder  : 554:2142 ioctl 400c620e 7810a7415fa4 returned -11
+--------- beginning of system
+12-26 06:02:29.888   554  2142 E ActivityManager: Unable to freeze binder for 4766: -11
+12-26 06:02:29.889   554  2142 I ActivityManager: Killing 4766:com.instinct.quran2/u0a209 (adj 900): kill background
+12-26 06:02:29.889   554   582 D DisplayManagerService: Drop pending events for gone uid 10209
+12-26 06:02:30.061     0     0 I binder  : 554:2142 ioctl 400c620e 7810a7415fa4 returned -11
+12-26 06:02:29.890   554  2142 D OomAdjuster: Not killing cached processes
+12-26 06:02:29.899   554   584 W ActivityManager: setHasOverlayUi called on unknown pid: 4766
+12-26 06:02:29.899   554   805 V ActivityManager: Got obituary of 4766:com.instinct.quran2
+--------- beginning of main
+12-26 06:02:29.900  1692  1692 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-26 06:02:29.901   356   356 I Zygote  : Process 4766 exited due to signal 9 (Killed)
+12-26 06:02:30.074     0     0 I binder  : undelivered transaction 438108, process died.
+12-26 06:02:29.903   355   393 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-26 06:02:29.906   554   593 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_4766
+12-26 06:02:30.012  1189  1686 D EGL_emulation: app_time_stats: avg=1000.90ms min=1000.90ms max=1000.90ms count=1
+12-26 06:02:32.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.36ms min=998.96ms max=999.77ms count=2
+12-26 06:02:33.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.99ms min=999.99ms max=999.99ms count=1
+12-26 06:02:35.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.01ms min=999.93ms max=1000.10ms count=2
+12-26 06:02:36.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.03ms min=1000.03ms max=1000.03ms count=1
+12-26 06:02:37.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.17ms min=1002.17ms max=1002.17ms count=1
+12-26 06:02:38.013  1189  1686 D EGL_emulation: app_time_stats: avg=1000.02ms min=1000.02ms max=1000.02ms count=1
+12-26 06:02:40.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.69ms min=997.56ms max=999.83ms count=2
+12-26 06:02:41.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.06ms min=1000.06ms max=1000.06ms count=1
+12-26 06:02:42.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.27ms min=1002.27ms max=1002.27ms count=1
+12-26 06:02:44.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.85ms min=997.57ms max=1000.13ms count=2
+12-26 06:02:46.013  1189  1686 D EGL_emulation: app_time_stats: avg=1001.07ms min=999.82ms max=1002.31ms count=2
+12-26 06:02:48.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.03ms min=998.24ms max=999.83ms count=2
+12-26 06:02:50.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.80ms min=999.68ms max=999.91ms count=2
+12-26 06:02:52.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.01ms min=999.89ms max=1000.13ms count=2
+12-26 06:02:53.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.06ms min=1002.06ms max=1002.06ms count=1
+12-26 06:02:55.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.81ms min=997.67ms max=999.94ms count=2
+12-26 06:02:57.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.18ms min=999.84ms max=1000.53ms count=2
+12-26 06:02:57.625     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-26 06:02:58.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.05ms min=1002.05ms max=1002.05ms count=1
+12-26 06:03:00.008  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:03:00.008  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:03:00.008  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:03:00.008  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.008  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.008  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:03:00.008  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:03:00.009  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:03:00.009  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:03:00.009  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.009  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.009  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:03:00.009  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:03:00.009  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 06:03:00.012  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-26 06:03:00.012  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.012  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.013  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.013  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-26 06:03:00.014  1189  1686 D EGL_emulation: app_time_stats: avg=1000.43ms min=997.33ms max=1003.53ms count=2
+12-26 06:03:00.032   901   901 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:03:00.038  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:03:00.038  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:03:00.038  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:03:00.038  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.039  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.039  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:03:00.039  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:03:00.039  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:03:00.039  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:03:00.039  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.039  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:03:00.039  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:03:00.044  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:03:00.044  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 06:03:00.044  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-26 06:03:00.044  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.044  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.044  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:03:00.044  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-26 06:03:00.045   901   901 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:03:00.063   901  1045 D EGL_emulation: app_time_stats: avg=54388.75ms min=54388.75ms max=54388.75ms count=1
+12-26 06:03:02.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.35ms min=997.17ms max=999.53ms count=2
+12-26 06:03:03.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.08ms min=1000.08ms max=1000.08ms count=1
+12-26 06:03:05.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.68ms min=999.55ms max=999.81ms count=2
+12-26 06:03:06.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.39ms min=1000.39ms max=1000.39ms count=1
+12-26 06:03:08.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.08ms min=999.77ms max=1000.39ms count=2
+12-26 06:03:10.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.74ms min=999.51ms max=999.97ms count=2
+12-26 06:03:12.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.00ms min=999.94ms max=1000.06ms count=2
+12-26 06:03:14.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.15ms min=999.76ms max=1000.55ms count=2
+12-26 06:03:15.933   554   591 D OomAdjuster: Not killing cached processes
+12-26 06:03:15.942  1215  4905 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 448 [CONTEXT service_id=218 ]
+12-26 06:03:15.942  1215  4884 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-26 06:03:15.942  1215  4884 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-26 06:03:15.942  1215  4884 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 06:03:15.944  1215  4884 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 4 uptime_millis: 4 exec_start_elapsed_seconds: 448 [CONTEXT service_id=218 ]
+12-26 06:03:16.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.78ms min=999.70ms max=999.86ms count=2
+12-26 06:03:17.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.11ms min=1000.11ms max=1000.11ms count=1
+12-26 06:03:18.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.11ms min=1000.11ms max=1000.11ms count=1
+12-26 06:03:20.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.65ms min=999.35ms max=999.94ms count=2
+12-26 06:03:21.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.54ms min=1000.54ms max=1000.54ms count=1
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259  1215  1224 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:03:22.259  1215  1224 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.259   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:22.261  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:03:22.261   554  1039 D OomAdjuster: Not killing cached processes
+12-26 06:03:22.262  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:03:22.263  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:03:22.543   554   591 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@1c47c66, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 06:03:22.549   356   356 D Zygote  : Forked child process 4965
+12-26 06:03:22.549   554   592 I ActivityManager: Start proc 4965:com.instinct.quran2/u0a209 for broadcast {com.instinct.quran2/com.instinct.quran2.HadithAlarm}
+12-26 06:03:22.559   355   393 I netd    : tetherGetStats() -> {[]} <0.40ms>
+12-26 06:03:22.568  4965  4965 I instinct.quran2: Late-enabling -Xcheck:jni
+12-26 06:03:22.581  4965  4965 I instinct.quran2: Using CollectorTypeCMC GC.
+12-26 06:03:22.581  4965  4965 W instinct.quran2: Unexpected CPU variant for x86: x86_64.
+12-26 06:03:22.581  4965  4965 W instinct.quran2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-26 06:03:22.584  1692  1702 I adbd    : jdwp connection from 4965
+12-26 06:03:22.589  4965  4965 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-26 06:03:22.601  4965  4965 D CompatChangeReporter: Compat change id reported: 242716250; UID 10209; state: ENABLED
+12-26 06:03:22.607  4965  4965 W ziparchive: Unable to open '/data/app/~~LU5CoGacvQPSQ6bIlGt4KQ==/com.instinct.quran2-mZ-0xU98AncJ4mUe38ZiCg==/base.dm': No such file or directory
+12-26 06:03:22.608  4965  4965 W ziparchive: Unable to open '/data/app/~~LU5CoGacvQPSQ6bIlGt4KQ==/com.instinct.quran2-mZ-0xU98AncJ4mUe38ZiCg==/base.dm': No such file or directory
+12-26 06:03:22.609  4965  4965 D nativeloader: Configuring clns-7 for other apk /data/app/~~LU5CoGacvQPSQ6bIlGt4KQ==/com.instinct.quran2-mZ-0xU98AncJ4mUe38ZiCg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~LU5CoGacvQPSQ6bIlGt4KQ==/com.instinct.quran2-mZ-0xU98AncJ4mUe38ZiCg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.instinct.quran2
+12-26 06:03:22.615  4965  4965 V GraphicsEnvironment: Currently set values for:
+12-26 06:03:22.615  4965  4965 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-26 06:03:22.615  4965  4965 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-26 06:03:22.615  4965  4965 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-26 06:03:22.615  4965  4965 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-26 06:03:22.622  4965  4965 I quran   : hadith alarm fired action=com.instinct.quran2.HADITH every=60000
+12-26 06:03:22.624  4965  4965 I quran   : hadith notification posted
+12-26 06:03:22.625  4965  4965 I quran   : hadith armed every=60000 at=1798265062624
+12-26 06:03:22.825   554   554 D FlashNotifController: requestStartFlashNotification
+12-26 06:03:22.825   554   554 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-26 06:03:22.826   554   554 D FlashNotifController: Flash notification is disabled
+12-26 06:03:22.826   554   554 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-26 06:03:22.830  1449  1685 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-26 06:03:22.830  1449  1685 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-26 06:03:22.832   487  2338 D NuPlayerDriver: NuPlayerDriver(0x76f6cb16a450) created, clientPid(901)
+12-26 06:03:22.832   145   145 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-26 06:03:22.832   487  2338 D MediaPlayerService: OMX service is not available
+12-26 06:03:22.835   487  4985 D GenericSource: FileSource remote
+12-26 06:03:22.838   554  1039 I MediaFocusControl: requestAudioFocus() from uid/pid 10181/901 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@9c0888f callingPack=com.android.systemui req=3 flags=0x0 sdk=35
+12-26 06:03:22.838   554  1039 I AS.FadeOutManager: unfadeOutUid() uid:10181
+12-26 06:03:22.860   901  2459 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 06:03:22.892  3329  4568 W okhttp.OkHttpClient: A connection to https://www.gstatic.com/ was leaked. Did you forget to close a response body? To see where this was allocated, set the OkHttpClient logger level to FINE: Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINE);
+12-26 06:03:22.892  3329  4568 W okhttp.OkHttpClient: A connection to https://www.gstatic.com/ was leaked. Did you forget to close a response body? To see where this was allocated, set the OkHttpClient logger level to FINE: Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINE);
+12-26 06:03:23.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.67ms min=999.29ms max=1000.05ms count=2
+12-26 06:03:23.338   487  4984 I GenericSource: start
+12-26 06:03:23.339   901   901 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-26 06:03:23.340   901   901 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-26 06:03:23.341   487  4989 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-26 06:03:23.342   487  4989 I CCodec  : setting up 'default' as default (vendor) store
+12-26 06:03:23.343   487  4922 D BufferPoolAccessor2.0: bufferpool2 0x76f81b17f7d8 : 0(0 size) total buffers - 0(0 size) used buffers - 95/103 (recycle/alloc) - 8/198 (fetch/transfer)
+12-26 06:03:23.343   487  4922 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x76f81b17f7d8 cached: 0/0M, 0/0% in use; allocs: 103, 92% recycled; transfers: 198, 96% unfetched
+12-26 06:03:23.343   487  4989 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-26 06:03:23.343   487  4989 D CCodecConfig: read media type: audio/vorbis
+12-26 06:03:23.344   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-26 06:03:23.345   487  4989 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-26 06:03:23.346   487  4989 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-26 06:03:23.346   487  4989 D CCodecConfig: c2 config diff is Dict {
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-26 06:03:23.346   487  4989 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-26 06:03:23.346   487  4989 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-26 06:03:23.346   487  4989 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-26 06:03:23.346   487  4989 D CCodecConfig: }
+12-26 06:03:23.347   487  4989 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-26 06:03:23.347   487  4989 D CCodecConfig: no c2 equivalents for durationUs
+12-26 06:03:23.347   487  4989 D CCodecConfig: no c2 equivalents for csd-1
+12-26 06:03:23.347   487  4989 D CCodecConfig: no c2 equivalents for flags
+12-26 06:03:23.347   487  4989 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-26 06:03:23.348   487  4989 W Codec2Client: query -- param skipped: index = 1107298332.
+12-26 06:03:23.348   487  4989 D CCodec  : encoding statistics level = 0
+12-26 06:03:23.348   487  4989 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t bitrate = 70000
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t channel-count = 1
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t max-input-size = 32768
+12-26 06:03:23.348   487  4989 D CCodec  :   string mime = "audio/vorbis"
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t sample-rate = 48000
+12-26 06:03:23.348   487  4989 D CCodec  : }
+12-26 06:03:23.348   487  4989 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t channel-count = 1
+12-26 06:03:23.348   487  4989 D CCodec  :   string mime = "audio/raw"
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t sample-rate = 48000
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t channel-mask = 1
+12-26 06:03:23.348   487  4989 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-26 06:03:23.348   487  4989 D CCodec  : }
+12-26 06:03:23.348   487  4989 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-26 06:03:23.348   487  4989 I MediaCodec: MediaCodec will operate in async mode
+12-26 06:03:23.348   487  4988 D MediaCodec: keep callback message for reclaim
+12-26 06:03:23.348   487  4989 W Codec2Client: query -- param skipped: index = 1342179345.
+12-26 06:03:23.348   487  4989 W Codec2Client: query -- param skipped: index = 2415921170.
+12-26 06:03:23.349   487  4989 D CCodecBufferChannel: [c2.android.vorbis.decoder#967] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-26 06:03:23.349   494   957 D BufferPoolAccessor2.0: bufferpool2 0x7c5bac65cc88 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-26 06:03:23.349   494   957 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7c5bac65cc88 cached: 0/0M, 0/0% in use; allocs: 97, 96% recycled; transfers: 96, 96% unfetched
+12-26 06:03:23.349   487  4989 I CCodecBufferChannel: [c2.android.vorbis.decoder#967] Created output block pool with allocatorID 16 => poolID 40 - OK
+12-26 06:03:23.350   487  4989 D CCodecBufferChannel: [c2.android.vorbis.decoder#967] Configured output block pool ids 40 => OK
+12-26 06:03:23.350   494   957 E Codec2-ComponentInterface: We have a failed config
+12-26 06:03:23.351   494  4990 D SimpleC2Component: Using output block pool with poolID 40 => got 40 - 0
+12-26 06:03:23.354   421   421 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-26 06:03:23.356   421   421 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-26 06:03:23.370   487  4987 D AudioTrack: getTimestamp_l(18): device stall time corrected using current time 456072170744
+12-26 06:03:23.425   421   533 D AudioFlinger: mixer(0x776c48e8c8e0) throttle end: throttle time(22)
+12-26 06:03:24.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.67ms min=1000.67ms max=1000.67ms count=1
+12-26 06:03:24.702   487  4989 D CCodecBufferChannel: [c2.android.vorbis.decoder#967] buffers after EOS ignored (0 us)
+12-26 06:03:24.702   487  4989 D CCodecBufferChannel: [c2.android.vorbis.decoder#967] buffers after EOS ignored (0 us)
+12-26 06:03:24.702   487  4989 D CCodecBufferChannel: [c2.android.vorbis.decoder#967] buffers after EOS ignored (0 us)
+12-26 06:03:24.703   487  4987 D AudioTrack: stop(18): called with 82980 frames delivered
+12-26 06:03:25.131   554  1039 I MediaFocusControl: abandonAudioFocus() from uid/pid 10181/901 clientId=android.media.AudioManager@9c0888f
+12-26 06:03:25.132   901  4982 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 06:03:25.132   901  4982 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 06:03:25.132   487  2338 D NuPlayerDriver: reset(0x76f6cb16a450) at state 6
+12-26 06:03:25.133   487  4989 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-26 06:03:25.133   494   957 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-26 06:03:25.133   494   957 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-26 06:03:25.134   494   957 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7c5bac65a788 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-26 06:03:25.135   487  4984 D NuPlayerDriver: notifyResetComplete(0x76f6cb16a450)
+12-26 06:03:25.135   487  2338 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-26 06:03:25.193   421   533 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-26 06:03:25.205   421   533 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-26 06:03:26.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.79ms min=999.58ms max=1000.01ms count=2
+12-26 06:03:27.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.32ms min=1000.32ms max=1000.32ms count=1
+12-26 06:03:27.639   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 06:03:27.640   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 06:03:27.640   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 1ms
+12-26 06:03:27.640   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 06:03:27.640   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 06:03:27.640   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 0ms
+12-26 06:03:28.060   364  3804 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 4988480
+12-26 06:03:28.289   554   590 D OomAdjuster: Not killing cached processes
+12-26 06:03:28.344   487  4517 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-26 06:03:28.477  1465  1917 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-26 06:03:29.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.72ms min=999.23ms max=1000.20ms count=2
+12-26 06:03:29.343   494   899 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-26 06:03:30.343   494   899 D BufferPoolAccessor2.0: bufferpool2 0x7c5bac65cc88 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-26 06:03:30.343   494   899 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-26 06:03:30.344   487  4517 D BufferPoolAccessor2.0: bufferpool2 0x76f81b183ae8 : 0(0 size) total buffers - 0(0 size) used buffers - 96/104 (recycle/alloc) - 8/198 (fetch/transfer)
+12-26 06:03:30.344   487  4517 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-26 06:03:31.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.03ms min=999.36ms max=1000.70ms count=2
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.273   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.274   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.274   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:03:31.275  1215  1783 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:03:31.275  1215  1783 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:03:31.275  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:03:31.275  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:03:31.277  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:03:32.672   554   656 D ActivityManager: freezing 4965 com.instinct.quran2
+12-26 06:03:32.673   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 06:03:32.674   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 06:03:32.674   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 1ms
+12-26 06:03:33.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.90ms min=999.77ms max=1000.04ms count=2
+12-26 06:03:35.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.77ms min=999.54ms max=1000.01ms count=2
+12-26 06:03:37.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.85ms min=999.80ms max=999.90ms count=2
+12-26 06:03:37.289   554   590 D OomAdjuster: Not killing cached processes
+12-26 06:03:38.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.32ms min=1000.32ms max=1000.32ms count=1
+12-26 06:03:39.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.98ms min=999.98ms max=999.98ms count=1
+12-26 06:03:40.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.92ms min=999.92ms max=999.92ms count=1
+12-26 06:03:42.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.12ms min=999.87ms max=1000.37ms count=2
+12-26 06:03:44.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.77ms min=999.77ms max=999.78ms count=2
+12-26 06:03:45.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.13ms min=1000.13ms max=1000.13ms count=1
+12-26 06:03:45.675   901  1045 D EGL_emulation: app_time_stats: avg=45611.75ms min=45611.75ms max=45611.75ms count=1
+12-26 06:03:46.014  1189  1686 D EGL_emulation: app_time_stats: avg=1002.82ms min=1002.82ms max=1002.82ms count=1
+12-26 06:03:48.014  1189  1686 D EGL_emulation: app_time_stats: avg=999.98ms min=997.05ms max=1002.91ms count=2
+12-26 06:03:50.010  1189  1686 D EGL_emulation: app_time_stats: avg=998.41ms min=996.93ms max=999.89ms count=2
+12-26 06:03:51.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.00ms min=1000.00ms max=1000.00ms count=1
+12-26 06:03:52.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.03ms min=1002.03ms max=1002.03ms count=1
+12-26 06:03:54.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.09ms min=997.93ms max=1000.25ms count=2
+12-26 06:03:56.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.81ms min=999.65ms max=999.97ms count=2
+12-26 06:03:57.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.05ms min=1000.05ms max=1000.05ms count=1
+12-26 06:03:57.625     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-26 06:03:58.014  1189  1686 D EGL_emulation: app_time_stats: avg=1002.88ms min=1002.88ms max=1002.88ms count=1
+12-26 06:04:00.014  1189  1686 D EGL_emulation: app_time_stats: avg=1000.28ms min=997.01ms max=1003.56ms count=2
+12-26 06:04:00.037  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:04:00.037  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:04:00.037  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:04:00.037  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:04:00.037  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:04:00.037  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:04:00.043  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:04:00.043  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:04:00.043  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:04:00.043  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:04:00.043  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:04:00.043  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:04:00.051  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:04:00.051  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 06:04:00.051  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-26 06:04:00.052  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:04:00.052  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:04:00.052  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:04:00.052  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-26 06:04:00.052   901   901 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:04:00.100   901  1045 D EGL_emulation: app_time_stats: avg=14424.63ms min=14424.63ms max=14424.63ms count=1
+12-26 06:04:02.011  1189  1686 D EGL_emulation: app_time_stats: avg=665.45ms min=51.15ms max=997.00ms count=3
+12-26 06:04:04.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.98ms min=999.77ms max=1000.18ms count=2
+12-26 06:04:05.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.12ms min=1000.12ms max=1000.12ms count=1
+12-26 06:04:06.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.17ms min=1000.17ms max=1000.17ms count=1
+12-26 06:04:07.323   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.323   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.323   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.323   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.324   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.324   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.324   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.324   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.324   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:07.326  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:04:07.327  1215  1783 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:04:07.327  1215  1783 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:04:07.327  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:04:07.328   554  2020 D OomAdjuster: Not killing cached processes
+12-26 06:04:07.332  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:04:08.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.65ms min=999.39ms max=999.90ms count=2
+12-26 06:04:09.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.40ms min=1000.40ms max=1000.40ms count=1
+12-26 06:04:10.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.94ms min=999.94ms max=999.94ms count=1
+12-26 06:04:10.325   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.325   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.326   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:10.328  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:04:10.328  1215  1783 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:04:10.328  1215  1783 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:04:10.328  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:04:10.330  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:04:11.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.19ms min=1000.19ms max=1000.19ms count=1
+12-26 06:04:11.208  1215  4884 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1063909]
+12-26 06:04:11.208  1215  4884 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1063910]
+12-26 06:04:12.013  1189  1686 D EGL_emulation: app_time_stats: avg=1001.69ms min=1001.69ms max=1001.69ms count=1
+12-26 06:04:13.354   554   590 D OomAdjuster: Not killing cached processes
+12-26 06:04:13.411   554   574 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+12-26 06:04:14.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.91ms min=997.78ms max=1000.04ms count=2
+12-26 06:04:15.012  1189  1686 D EGL_emulation: app_time_stats: avg=1000.69ms min=1000.69ms max=1000.69ms count=1
+12-26 06:04:15.675   901  1045 D EGL_emulation: app_time_stats: avg=15575.42ms min=15575.42ms max=15575.42ms count=1
+12-26 06:04:15.775   554  2020 D WifiNl80211Manager: Scan result ready event
+12-26 06:04:15.775   554  2020 D WifiNative: Scan result ready event
+12-26 06:04:15.777   554   812 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 06:04:16.333   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334  1215  2071 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334  1215  2071 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.334   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:16.336  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:04:16.336  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:04:16.338  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:04:17.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.63ms min=999.20ms max=1000.06ms count=2
+12-26 06:04:19.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.85ms min=999.84ms max=999.85ms count=2
+12-26 06:04:20.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.00ms min=1000.00ms max=1000.00ms count=1
+12-26 06:04:21.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.94ms min=999.94ms max=999.94ms count=1
+12-26 06:04:22.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.65ms min=1002.65ms max=1002.65ms count=1
+12-26 06:04:22.173  1061  1235 W BtGatt.ScanManager: Moving filtered scan client to downgraded scan (scannerId 1)
+12-26 06:04:22.173  1061  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer stopped
+12-26 06:04:22.173  1061  1164 I bluetooth: system/gd/hci/le_address_manager.cc:244 unregister_client: Client unregistered
+12-26 06:04:22.174  1061  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:361 SetScanParameters: in shim layer
+12-26 06:04:22.174  1061  1164 I bluetooth: system/gd/hci/le_address_manager.cc:248 unregister_client: Cancelled address rotation alarm
+12-26 06:04:22.174  1061  1235 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:179 Scan: in shim layer started
+12-26 06:04:22.174  1061  1164 I bluetooth: system/gd/hci/le_scanning_manager.cc:636 stop_scan: Scanning already stopped, return!
+12-26 06:04:22.174  1061  1164 I bluetooth: system/gd/hci/le_address_manager.cc:226 register_client: Scheduled address rotation for first client registered
+12-26 06:04:22.174  1061  1164 I bluetooth: system/gd/hci/le_address_manager.cc:229 register_client: Client registered
+12-26 06:04:22.362   554   590 D OomAdjuster: Not killing cached processes
+12-26 06:04:24.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.58ms min=996.99ms max=1000.17ms count=2
+12-26 06:04:25.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.26ms min=1000.26ms max=1000.26ms count=1
+12-26 06:04:26.013  1189  1686 D EGL_emulation: app_time_stats: avg=1002.38ms min=1002.38ms max=1002.38ms count=1
+12-26 06:04:28.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.87ms min=997.10ms max=1000.64ms count=2
+12-26 06:04:28.476  1465  1917 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-26 06:04:30.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.67ms min=999.26ms max=1000.07ms count=2
+12-26 06:04:32.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.83ms min=999.75ms max=999.90ms count=2
+12-26 06:04:33.010  1189  1686 D EGL_emulation: app_time_stats: avg=1000.01ms min=1000.01ms max=1000.01ms count=1
+12-26 06:04:34.010  1189  1686 D EGL_emulation: app_time_stats: avg=1000.00ms min=1000.00ms max=1000.00ms count=1
+12-26 06:04:35.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.07ms min=1000.07ms max=1000.07ms count=1
+12-26 06:04:37.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.85ms min=999.84ms max=999.86ms count=2
+12-26 06:04:38.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.26ms min=1000.26ms max=1000.26ms count=1
+12-26 06:04:39.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.00ms min=1000.00ms max=1000.00ms count=1
+12-26 06:04:41.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.86ms min=999.59ms max=1000.14ms count=2
+12-26 06:04:43.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.02ms min=999.85ms max=1000.18ms count=2
+12-26 06:04:44.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.13ms min=1000.13ms max=1000.13ms count=1
+12-26 06:04:46.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.19ms min=999.54ms max=1000.84ms count=2
+12-26 06:04:48.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.69ms min=999.26ms max=1000.13ms count=2
+12-26 06:04:49.380  1215  1783 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 06:04:49.380  1215  1783 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 06:04:49.381   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.381   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.381   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.381   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.381   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.382   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.382   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.382   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.382   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 06:04:49.383  3703  3856 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3ee42d98-588b]>Handler" thread_id=72 ]
+12-26 06:04:49.383  3703  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=63 ]
+12-26 06:04:49.384   554  1039 D OomAdjuster: Not killing cached processes
+12-26 06:04:49.385  3703  3856 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+12-26 06:04:50.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.95ms min=999.88ms max=1000.02ms count=2
+12-26 06:04:52.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.91ms min=999.84ms max=999.99ms count=2
+12-26 06:04:54.011  1189  1686 D EGL_emulation: app_time_stats: avg=999.96ms min=999.81ms max=1000.11ms count=2
+12-26 06:04:55.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.01ms min=1000.01ms max=1000.01ms count=1
+12-26 06:04:55.405   554   590 D OomAdjuster: Not killing cached processes
+12-26 06:04:56.011  1189  1686 D EGL_emulation: app_time_stats: avg=1000.23ms min=1000.23ms max=1000.23ms count=1
+12-26 06:04:57.625     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-26 06:04:58.010  1189  1686 D EGL_emulation: app_time_stats: avg=999.73ms min=999.52ms max=999.94ms count=2
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:05:00.002  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:05:00.002  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.002  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:05:00.003  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:05:00.003  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 06:05:00.010  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-26 06:05:00.011  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.011  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.011  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.011  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-26 06:05:00.014  1189  1686 D EGL_emulation: app_time_stats: avg=1001.84ms min=999.72ms max=1003.95ms count=2
+12-26 06:05:00.015   901   901 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:05:00.015  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:05:00.015  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:05:00.015  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:05:00.015  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.016  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.016  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:05:00.016  1449  1579 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-26 06:05:00.016  1449  1579 I AiAiEcho: EchoTargets: 
+12-26 06:05:00.016  1449  1579 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 06:05:00.016  1449  1579 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.016  1449  1579 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-26 06:05:00.017  1449  1579 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-26 06:05:00.017  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 06:05:00.017  1449  1579 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 06:05:00.028   901  1045 D EGL_emulation: app_time_stats: avg=44353.01ms min=44353.01ms max=44353.01ms count=1
+12-26 06:05:00.028   901   901 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 06:05:00.029  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-26 06:05:00.029  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.029  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.029  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-26 06:05:00.029  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-26 06:05:02.011  1189  1686 D EGL_emulation: app_time_stats: avg=998.20ms min=996.93ms max=999.47ms count=2
