@@ -31533,3 +31533,5 @@ ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or di
 12-26 09:39:48.040   556  1770 W PackageConfigPersister: App-specific configuration not found for packageName: com.instinct.quran2 and userId: 0
 12-26 09:39:48.319   556   879 W InputManager-JNI: Input channel object 'f03e0d5 Splash Screen com.instinct.quran2 (client)' was disposed without first being removed with the input manager!
 12-26 09:39:48.320   556  1770 D CoreBackPreview: Window{f03e0d5 u0 Splash Screen com.instinct.quran2 EXITING}: Setting back callback null
+PUSHED proof9
+DONE-REPAIR
