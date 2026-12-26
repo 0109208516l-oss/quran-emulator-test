@@ -11,9 +11,9 @@ import android.content.SharedPreferences;
 import java.io.File;
 
 /**
- * The 12-hour repair. It verifies every stored container for real (header, declared length,
- * minimum size), repairs what fails by fetching it again, and disarms itself after a pass
- * that found nothing to do. The library changing arms it again.
+ * The 12-hour repair. It verifies every stored container for real (header, minimum size, and
+ * the length and SHA-256 recorded at download), repairs what fails by fetching it again, and
+ * stays armed until the whole library is present and verified. Only then does it disarm.
  */
 public class RepairJob extends JobService {
 
@@ -56,14 +56,18 @@ public class RepairJob extends JobService {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                int checked = 0, sound = 0, broken = 0, fixed = 0;
+                int checked = 0, sound = 0, broken = 0, fixed = 0, missing = 0;
                 StringBuilder log = new StringBuilder();
                 for (int rec = 0; rec < Lib.REC_ID.length; rec++) {
+                    if (Lib.countStored(RepairJob.this, rec) == 0) continue; // reciter never used
                     for (int n = 1; n <= Surahs.COUNT; n++) {
                         File f = Lib.enc(RepairJob.this, rec, n);
-                        if (!f.exists()) continue;
+                        if (!f.exists()) {
+                            missing++;
+                            continue;
+                        }
                         checked++;
-                        if (Lib.ok(f)) {
+                        if (Lib.ok(RepairJob.this, rec, n)) {
                             sound++;
                             continue;
                         }
@@ -71,7 +75,7 @@ public class RepairJob extends JobService {
                         boolean done;
                         try {
                             Lib.fetch(RepairJob.this, rec, n);
-                            done = Lib.ok(Lib.enc(RepairJob.this, rec, n));
+                            done = Lib.ok(RepairJob.this, rec, n);
                         } catch (Exception e) {
                             done = false;
                         }
@@ -86,16 +90,24 @@ public class RepairJob extends JobService {
                     }
                 }
                 String report = "إصلاح تلقائي: فُحصت " + checked + " · سليمة: " + sound
-                        + " · تالفة: " + broken + " · أُصلح: " + fixed;
+                        + " · تالفة: " + broken + " · أُصلح: " + fixed
+                        + (missing > 0 ? " · ناقصة: " + missing : "");
                 if (log.length() > 0) report = report + "\n" + log.toString();
                 SharedPreferences p = getSharedPreferences("repair", MODE_PRIVATE);
                 p.edit().putString("lastReport", report)
                         .putLong("lastRun", System.currentTimeMillis())
                         .putInt("checked", checked).putInt("sound", sound)
-                        .putInt("broken", broken).putInt("fixed", fixed).apply();
-                if (broken == 0) {
+                        .putInt("broken", broken).putInt("fixed", fixed)
+                        .putInt("missing", missing).apply();
+                // Disarm only when every reciter in use holds all 114 containers and every one
+                // verified. A library that is still filling up, or damage that could not be
+                // repaired, keeps the 12-hour watch armed so the next pass can fix it.
+                boolean complete = missing == 0 && (broken - fixed) == 0;
+                if (complete) {
                     cancel(RepairJob.this);
                     p.edit().putBoolean("armed", false).apply();
+                } else {
+                    schedule(RepairJob.this);
                 }
                 jobFinished(params, false);
             }
