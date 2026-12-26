@@ -663,14 +663,29 @@ if [ "$MODE" = "probe-bg" ]; then
   echo "BG back state=$ds1 pos=$d1"
   adb shell dumpsys media_session > shots/bg-session.txt 2>&1
   grep -a -A6 "$PKG" shots/bg-session.txt | head -25
-  adb shell "cat /data/data/$PKG/shared_prefs/hadith.xml" > shots/hadith-prefs.txt 2>&1
-  echo "--- hadith prefs before the kill"; cat shots/hadith-prefs.txt
+  # 4. the hadith reminder must be a system alarm, not a Handler: set one, kill the app, watch it fire
+  launch_home
+  if tap_text "الأحاديث"; then
+    sleep 4
+    if tap_text "كل دقيقة"; then echo "HADITH interval set to one minute"; else echo "HADITH interval option NOT FOUND"; fi
+    sleep 3
+    adb shell input keyevent 4; sleep 2
+  else
+    echo "HADITH BUTTON NOT FOUND on the player home"
+  fi
+  adb shell "cat /data/data/$PKG/shared_prefs/quran.xml" > shots/hadith-prefs.txt 2>&1
+  echo "--- quran prefs after setting the reminder"; cat shots/hadith-prefs.txt
   adb shell "dumpsys alarm" > shots/alarms-before-kill.txt 2>&1
   echo "HADITH alarms before kill: $(grep -c "$PKG" shots/alarms-before-kill.txt)"
-  adb shell am force-stop $PKG; sleep 4
+  grep -a -B2 -A4 "$PKG" shots/alarms-before-kill.txt | head -14
+  adb shell am force-stop $PKG; sleep 3
   adb shell "dumpsys alarm" > shots/alarms-after-kill.txt 2>&1
   echo "HADITH alarms after kill: $(grep -c "$PKG" shots/alarms-after-kill.txt)"
-  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 8
+  sleep 75
+  adb shell "dumpsys notification --noredact" > shots/notif-after.txt 2>&1
+  echo "HADITH notification rows: $(grep -c "$PKG" shots/notif-after.txt)"
+  grep -a -A4 "$PKG" shots/notif-after.txt | head -16
+  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 6
   adb shell "dumpsys alarm" > shots/alarms-relaunch.txt 2>&1
   echo "HADITH alarms after relaunch: $(grep -c "$PKG" shots/alarms-relaunch.txt)"
   push_shots "probe-bg"
