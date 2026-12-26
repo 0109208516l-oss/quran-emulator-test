@@ -30063,3 +30063,273 @@ UIDUMP row-fares-114
 SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
 PUSHED sweep-done-fares
 DONE-SWEEP-fares
+START 2026-12-26T01:18:06Z
+job 28cca916718a0e5d2c8ade39d10049a2 mode=sweep-basit
+=== fetch apk
+using the apk committed in the repo
+0806c2d0bf266d2720fc5d305ee3a114  app.apk
+-rw-r--r-- 1 runner runner 31793 Dec 26 01:18 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 50s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SWEEP basit (عبد الباسط عبد الصمد)
+NOTFOUND المشغل
+PLAYER via المشغل
+NOTFOUND القارئ
+RECITER BUTTON MISSING
+reciter not set, continuing with whatever is selected
+PLAYER already
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for basit
+SHOT dl-started
+poll 1 stored=0/114
+poll 2 stored=0/114
+poll 3 stored=0/114
+poll 4 stored=0/114
+poll 5 stored=0/114
+poll 6 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 7 stored=0/114
+poll 8 stored=0/114
+poll 9 stored=0/114
+poll 10 stored=0/114
+poll 11 stored=0/114
+poll 12 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 13 stored=0/114
+poll 14 stored=0/114
+poll 15 stored=0/114
+poll 16 stored=0/114
+poll 17 stored=0/114
+poll 18 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 19 stored=0/114
+poll 20 stored=0/114
+poll 21 stored=0/114
+poll 22 stored=0/114
+poll 23 stored=0/114
+poll 24 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 25 stored=0/114
+poll 26 stored=0/114
+poll 27 stored=0/114
+poll 28 stored=0/114
+poll 29 stored=0/114
+poll 30 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 31 stored=0/114
+poll 32 stored=0/114
+poll 33 stored=0/114
+poll 34 stored=0/114
+poll 35 stored=0/114
+poll 36 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 37 stored=0/114
+poll 38 stored=0/114
+poll 39 stored=0/114
+poll 40 stored=0/114
+poll 41 stored=0/114
+poll 42 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 43 stored=0/114
+poll 44 stored=0/114
+poll 45 stored=0/114
+poll 46 stored=0/114
+poll 47 stored=0/114
+poll 48 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 49 stored=0/114
+poll 50 stored=0/114
+poll 51 stored=0/114
+poll 52 stored=0/114
+poll 53 stored=0/114
+poll 54 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 55 stored=0/114
+poll 56 stored=0/114
+poll 57 stored=0/114
+poll 58 stored=0/114
+poll 59 stored=0/114
+poll 60 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 61 stored=0/114
+poll 62 stored=0/114
+poll 63 stored=0/114
+poll 64 stored=0/114
+poll 65 stored=0/114
+poll 66 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 67 stored=0/114
+poll 68 stored=0/114
+poll 69 stored=0/114
+poll 70 stored=0/114
+poll 71 stored=0/114
+poll 72 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 73 stored=0/114
+poll 74 stored=0/114
+poll 75 stored=0/114
+poll 76 stored=0/114
+poll 77 stored=0/114
+poll 78 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 79 stored=0/114
+poll 80 stored=0/114
+poll 81 stored=0/114
+poll 82 stored=0/114
+poll 83 stored=0/114
+poll 84 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 85 stored=0/114
+poll 86 stored=0/114
+poll 87 stored=0/114
+poll 88 stored=0/114
+poll 89 stored=0/114
+poll 90 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 91 stored=0/114
+poll 92 stored=0/114
+poll 93 stored=0/114
+poll 94 stored=0/114
+poll 95 stored=0/114
+poll 96 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 97 stored=0/114
+poll 98 stored=0/114
+poll 99 stored=0/114
+poll 100 stored=0/114
+poll 101 stored=0/114
+poll 102 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 103 stored=0/114
+poll 104 stored=0/114
+poll 105 stored=0/114
+poll 106 stored=0/114
+poll 107 stored=0/114
+poll 108 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 109 stored=0/114
+poll 110 stored=0/114
+poll 111 stored=0/114
+poll 112 stored=0/114
+poll 113 stored=0/114
+poll 114 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 115 stored=0/114
+poll 116 stored=0/114
+poll 117 stored=0/114
+poll 118 stored=0/114
+poll 119 stored=0/114
+poll 120 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 121 stored=0/114
+poll 122 stored=0/114
+poll 123 stored=0/114
+poll 124 stored=0/114
+poll 125 stored=0/114
+poll 126 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 127 stored=0/114
+poll 128 stored=0/114
+poll 129 stored=0/114
+poll 130 stored=0/114
+poll 131 stored=0/114
+poll 132 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 133 stored=0/114
+poll 134 stored=0/114
+poll 135 stored=0/114
+poll 136 stored=0/114
+poll 137 stored=0/114
+poll 138 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 139 stored=0/114
+poll 140 stored=0/114
+poll 141 stored=0/114
+poll 142 stored=0/114
+poll 143 stored=0/114
+poll 144 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 145 stored=0/114
+poll 146 stored=0/114
+poll 147 stored=0/114
+poll 148 stored=0/114
+poll 149 stored=0/114
+poll 150 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 151 stored=0/114
+poll 152 stored=0/114
+poll 153 stored=0/114
+poll 154 stored=0/114
+poll 155 stored=0/114
+poll 156 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 157 stored=0/114
+poll 158 stored=0/114
+poll 159 stored=0/114
+poll 160 stored=0/114
+poll 161 stored=0/114
+poll 162 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 163 stored=0/114
+poll 164 stored=0/114
+poll 165 stored=0/114
+poll 166 stored=0/114
+poll 167 stored=0/114
+poll 168 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 169 stored=0/114
+poll 170 stored=0/114
+poll 171 stored=0/114
+poll 172 stored=0/114
+poll 173 stored=0/114
+poll 174 stored=0/114
+text="محفوظة 114 من 114"
+SHOT lib-basit
+poll 175 stored=0/114
+poll 176 stored=0/114
+poll 177 stored=0/114
+poll 178 stored=0/114
+poll 179 stored=0/114
