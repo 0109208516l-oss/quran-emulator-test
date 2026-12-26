@@ -31949,3 +31949,93 @@ Allow ‎‫القرآن الكريم‬‎ to send you notifications?
 Allow
 Don’t allow
 PUSHED dl-notif
+START 2026-12-26T15:03:23Z
+job 81d479d6bb2fd58cc68436ee3619c23e mode=dl-notif
+=== fetch apk
+using the apk committed in the repo
+e6b94cea4d2c53c11ae3f900e220b265  app.apk
+-rw-r--r-- 1 runner runner 44132 Dec 26 15:03 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== DL-NOTIF: POST_NOTIFICATIONS prompt, the progress notification, and the in-app line
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+=== taking the notification permission away first, so the prompt has to appear
+LIST via القرآن
+--- notification permission before the press:
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+SHOT dlnotif-00-list-before
+UIDUMP dlnotif-list-before
+SHOT dlnotif-01-prompt
+UIDUMP dlnotif-prompt
+--- what is on screen after the press:
+Allow ‎‫القرآن الكريم‬‎ to send you notifications?
+Allow
+Don’t allow
+=== allowing the permission
+--- second dialog (the battery one) if it is up:
+Allow ‎‫القرآن الكريم‬‎ to send you notifications?
+Allow
+Don’t allow
+UIDUMP dlnotif-after-permission
+text="القرآن الكريم"
+SHOT dlnotif-02-after-allow
+--- notification permission after the press:
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+=== the in-app line while it runs
+UIDUMP dlnotif-list-running
+text="1. الفاتحة — محفوظة"
+text="2. البقرة — محفوظة"
+text="3. آل عمران — محفوظة"
+=== the shade
+SHOT dlnotif-03-shade
+UIDUMP dlnotif-shade
+--- shade texts
+3:09
+Sat, Dec 26
+T-Mobile
+100%
+Internet, AndroidWifi
+Internet
+Bluetooth, On
+Bluetooth
+Flashlight, Camera in use
+Flashlight
+Do Not Disturb, Off
+Do Not Disturb
+Alarm, No alarm set
+Alarm
+Airplane mode, Off
+Airplane mode
+القرآن الكريم
+القرآن الكريم
+جاري التنزيل: 7 من 114
+Silent
+Android System
+2
+AT Translated Set 2 keyboard configured
+Keyboard layout set to English (US). Tap to change.
+Serial console enabled
+Performance is impacted. To disable, check bootloader.
+Manage
+=== the diagnostics screen
+SHOT dlnotif-04-diag
+UIDUMP dlnotif-diag
+--- diagnostics texts
+تشخيص
+الفحص الذاتي: كل شيء سليم&#10;إصلاح تلقائي: لم يعمل بعد&#10;الإصلاح التلقائي: غير مجدول&#10;المحفوظ: 0 من 114&#10;التنزيل: شغال الآن · الطابور مفتوح&#10;آخر حدث للخدمة: بدأت الخدمة 15:09:09&#10;استثناء البطارية: ممنوح&#10;التنبيهات: مسموح&#10;المجلد: /data/user/0/com.instinct.quran2/files/quran/fares&#10;الإصدار: 8.0&#10;الجهاز: Google sdk_gphone64_x86_64&#10;قاعدة الأحاديث: مقروءة
+إغلاق

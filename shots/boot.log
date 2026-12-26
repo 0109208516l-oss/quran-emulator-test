@@ -277,3 +277,9 @@ ACCEL=-accel on
 * daemon started successfully
 BOOTED at 45s
 Physical size: 1080x2400
+ACCEL=-accel on
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+BOOTED at 45s
+restarting adbd as root
+Physical size: 1080x2400
