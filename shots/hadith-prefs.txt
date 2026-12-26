@@ -1,1 +1,6 @@
-cat: /data/data/com.instinct.quran2/shared_prefs/hadith.xml: No such file or directory
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="hadithEvery" value="60000" />
+    <long name="hadithNext" value="1798261637940" />
+    <string name="aes">mtBM+HwOhZBY3/YTuApz3L2AcQREa5zQ+lL/P5qKHEI=</string>
+</map>

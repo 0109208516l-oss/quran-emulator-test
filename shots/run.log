@@ -30688,3 +30688,88 @@ HADITH alarms before kill: 0
 HADITH alarms after kill: 0
 HADITH alarms after relaunch: 0
 PUSHED probe-bg
+START 2026-12-26T05:01:46Z
+job 4f2634c168fafb62afc22962b48c1c54 mode=probe-bg
+=== fetch apk
+using the apk committed in the repo
+3146e4b285be4ea7883ac0236b6f7015  app.apk
+-rw-r--r-- 1 runner runner 32969 Dec 26 05:01 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== PROBE-BG: playing while downloading, playback in the background, reminders after a kill
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+DLPLAY surah3 state=3 name=آل عمران pos=3869->15894 stored=5 raw=[metadata: size=2, description=آل عمران, فارس عباد, null]
+DLPLAY queue still running: 
+BG home state=3->3 pos=20917->40971
+BG screenoff state=3->3 pos=44125->74187
+BG back state=3 pos=82484
+  Media button session is com.instinct.quran2/quran/8 (userId=0)
+  Sessions Stack - have 6 sessions:
+    quran com.instinct.quran2/quran/8 (userId=0)
+      ownerPid=4326, ownerUid=10209, userId=0
+      package=com.instinct.quran2
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 4
+--
+  uid=10209 packages=com.instinct.quran2 
+Media session config:
+  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]
+HADITH interval set to one minute
+--- quran prefs after setting the reminder
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="hadithEvery" value="60000" />
+    <long name="hadithNext" value="1798261637940" />
+    <string name="aes">mtBM+HwOhZBY3/YTuApz3L2AcQREa5zQ+lL/P5qKHEI=</string>
+</map>
+HADITH alarms before kill: 3
+      whenElapsed=+34s949ms maxWhenElapsed=+34s949ms
+      listener=com.android.server.alarm.AlarmManagerService$2@95ff54e
+    RTC_WAKEUP #2: Alarm{2ed666f type 0 origWhen 1798261637940 whenElapsed 278492 com.instinct.quran2}
+      tag=*walarm*:com.instinct.quran2.HADITH
+      type=RTC_WAKEUP origWhen=2026-12-26 05:07:17.940 window=+44s998ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+52s889ms app_standby=-7s109ms device_idle=-- battery_saver=-7s109ms
+      whenElapsed=+52s889ms maxWhenElapsed=+1m37s887ms
+      operation=PendingIntent{d249f7c: PendingIntentRecord{717e005 com.instinct.quran2 broadcastIntent}}
+    ELAPSED_WAKEUP #3: Alarm{44a185a type 2 origWhen 287543 whenElapsed 287543 android}
+      tag=*walarm*:*job.deadline*
+      type=ELAPSED_WAKEUP origWhen=+1m1s940ms window=+1m11s99ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+1m1s940ms app_standby=-32s859ms device_idle=-- battery_saver=--
+HADITH alarms after kill: 1
+HADITH notification rows: 2
+      AppSettings: com.instinct.quran2 (10209) importance=DEFAULT userSet=false
+        NotificationChannel{mId='hadith', mName=الأحاديث, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
+        NotificationChannel{mId='playback', mName=التشغيل, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=true, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
+      AppSettings: com.android.providers.downloads (10095) importance=DEFAULT userSet=false fixedImportance=true
+        NotificationChannel{mId='active', mName=In progress, mDescription=, mImportance=1, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=1, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
+--
+      key='com.instinct.quran2',
+      numEnqueuedByApp=1,
+      numPostedByApp=1,
+      numUpdatedByApp=0,
+      numRemovedByApp=0,
+HADITH alarms after relaunch: 4
+PUSHED probe-bg
