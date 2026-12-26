@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "screens | probe | repair | probe-bg | icon | sweep-fares | sweep-basit"
+        description: "screens | probe | repair | probe-bg | icon | dl-bg | sweep-fares | sweep-basit"
         required: true
         default: "screens"
         type: choice
@@ -17,6 +17,7 @@ on:
           - repair
           - probe-bg
           - icon
+          - dl-bg
           - sweep-fares
           - sweep-basit
 
