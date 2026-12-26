@@ -31595,3 +31595,47 @@ UIDUMP row-fares-114
 SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
 PUSHED sweep-done-fares
 DONE-SWEEP-fares
+START 2026-12-26T13:24:19Z
+job 6b08c92ef719133acf4a5346c4a9e3a6 mode=icon
+=== fetch apk
+using the apk committed in the repo
+c845586580b431b200b357c672677c51  app.apk
+-rw-r--r-- 1 runner runner 40980 Dec 26 13:24 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 40s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== ICON: what the system shows for the app
+    versionCode=80 minSdk=24 targetSdk=34
+    versionName=8.0
+      firstInstallTime=2026-12-26 13:25:52
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.instinct.quran2/.MainActivity
+Segmentation fault 
+SHOT icon-home
+SHOT icon-drawer
+UIDUMP icon-drawer
+--- drawer texts
+Sat, Dec 26
+Saturday, Dec 26, 1:26 PM
+Google
+Calendar
+Sign in to view your schedule
+Sign in
+Gmail
+Chrome
+YouTube
+Photos
+Messages
+القرآن الكريم
+--- entries mentioning the app label:
+1
+PUSHED icon
