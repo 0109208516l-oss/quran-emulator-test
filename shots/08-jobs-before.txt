@@ -2,19 +2,19 @@
     <0>com.instinct.quran2::.schedulePersisted():
     <0>com.instinct.quran2::anr:
     <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: cad6fae com.instinct.quran2/.RepairJob
+  JOB #u0a209/4207: 6c08719 com.instinct.quran2/.RepairJob
     u0a209 tag=*job*/com.instinct.quran2/.RepairJob
     Source: uid=u0a209 user=0 pkg=com.instinct.quran2
       Service: com.instinct.quran2/.RepairJob
-    JobStatus{cad6fae #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m46s184ms:+23h58m46s184ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64882517
+    JobStatus{6c08719 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h59m4s510ms:+23h59m4s510ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64884007
     10209:com.instinct.quran2=false
     ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
     ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 45772 (110565ms ago)
+    TopAppTimer{<0>com.instinct.quran2} started at 48379 (91122ms ago)
       com.instinct.quran2.MainActivity
       <0>com.instinct.quran2
   0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
   10209: {com.instinct.quran2}
   u0a209 / com.instinct.quran2:
-        -1m13s784ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -1m13s547ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+          -55s434ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -55s264ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished

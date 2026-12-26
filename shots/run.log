@@ -31331,3 +31331,137 @@ prep stopped with 114 stored
   u0a209 / com.instinct.quran2:
           -53s211ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
           -53s041ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PUSHED repair-library-ready
+=== PROOF 8: scheduled 12h repair
+PROOF8 before 003=74384260 007=69741252 011=47312516
+8+0 records in
+8+0 records out
+8192 bytes (8.0 K) copied, 0.001 s, 7.8 M/s
+4+0 records in
+4+0 records out
+4 bytes (4 B) copied, 0.001 s, 3.9 K/s
+PROOF8 corrupted 003=30000 007=69741252 011=47312516
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 6c08719 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{6c08719 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h59m4s510ms:+23h59m4s510ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64884007
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 48379 (91122ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -55s434ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -55s264ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid=[4207]
+Running job [FORCED]
+PROOF8 poll 1 003=74384260 007=69741252 011=47312516
+PROOF8 REPAIRED at poll 1
+PROOF8 after 003=74384260 007=69741252 011=47312516
+-rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 09:38 /data/data/com.instinct.quran2/files/quran/fares/003.enc
+-rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 09:38 /data/data/com.instinct.quran2/files/quran/fares/007.enc
+-rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 09:38 /data/data/com.instinct.quran2/files/quran/fares/011.enc
+--- repair prefs after the first pass
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798277847601" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="1" />
+    <int name="missing" value="113" />
+    <int name="checked" value="1" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
+    <int name="unrepaired" value="0" />
+</map>
+12-26 09:38:23.044   556  1782 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+=== PROOF8 second pass
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 6c08719 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{6c08719 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m56s124ms:+23h58m56s124ms NET PERIODIC READY}: 64884007
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 48379 (99512ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m03s824ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m03s654ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid2=[4207]
+Running job [FORCED]
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+    10209:com.instinct.quran2=false
+    TopAppTimer{<0>com.instinct.quran2} started at 48379 (139582ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m43s894ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m43s724ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+          -48s279ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -39s472ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+      6c08719 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+12-26 09:38:23.044   556  1782 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 09:38:31.291   556   579 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 09:38:31.829  2666  2666 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
+12-26 09:38:31.854   556   579 W JobScheduler: Job didn't exist in JobStore: 6c08719 #u0a209/4207 com.instinct.quran2/.RepairJob
+--- repair prefs after the second pass
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="3" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798277911852" />
+    <boolean name="armed" value="false" />
+    <int name="sound" value="111" />
+    <int name="missing" value="0" />
+    <int name="checked" value="114" />
+    <int name="fixed" value="3" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 114 · سليمة: 111 · تالفة: 3 · أُصلح: 3&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
+    <int name="unrepaired" value="0" />
+</map>
+PROOF8 sizes after second pass 003=74384260 007=69741252 011=47312516
+PLAYER via المشغل
+UIDUMP 08-repair-dialog
+SHOT 08-repair-dialog
+--- repair dialog texts
+القرآن الكريم
+إصلاح: متوقف
+﷽
+الفاتحة
+فارس عباد
+0:00
+0:00
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+PLAYER already
+text="إصلاح: متوقف"
+text="إصلاح: متوقف"

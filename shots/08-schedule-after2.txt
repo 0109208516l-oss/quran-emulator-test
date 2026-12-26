@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="3" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798277911852" />
+    <boolean name="armed" value="false" />
+    <int name="sound" value="111" />
+    <int name="missing" value="0" />
+    <int name="checked" value="114" />
+    <int name="fixed" value="3" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 114 · سليمة: 111 · تالفة: 3 · أُصلح: 3&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
+    <int name="unrepaired" value="0" />
+</map>
