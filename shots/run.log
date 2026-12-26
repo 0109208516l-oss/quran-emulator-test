@@ -30938,3 +30938,4 @@ HADITH killed notification rows: 2
 12-26 06:03:22.624  4965  4965 I quran   : hadith notification posted
 12-26 06:03:22.625  4965  4965 I quran   : hadith armed every=60000 at=1798265062624
 HADITH alarms at the end: 8
+PUSHED probe-bg
