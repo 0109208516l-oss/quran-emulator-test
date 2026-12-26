@@ -31692,3 +31692,67 @@ ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or di
 12-26 09:56:48.352  5027  5027 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
 PUSHED proof9
 DONE-REPAIR
+START 2026-12-26T10:00:39Z
+job 8b13dddd351ce6fdef8ff97c160c98fd mode=icon
+=== fetch apk
+using the apk committed in the repo
+d8a5400ce237727e5d326f4ee8f64844  app.apk
+-rw-r--r-- 1 runner runner 38356 Dec 26 10:00 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== ICON: what the system shows for the app
+    versionCode=80 minSdk=24 targetSdk=34
+    versionName=8.0
+      firstInstallTime=2026-12-26 10:02:10
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.instinct.quran2/.MainActivity
+Segmentation fault 
+SHOT icon-home
+SHOT icon-drawer
+UIDUMP icon-drawer
+--- drawer texts
+Calendar
+Camera
+Chrome
+Clock
+Contacts
+Drive
+Files
+Gmail
+Google
+Maps
+Messages
+Phone
+Photos
+Safety
+Settings
+TMoble
+YouTube
+YT Music
+القرآن الكريم
+Clock
+Contacts
+Calendar
+Maps
+Phone
+Settings
+Search web and more
+Gmail
+Chrome
+YouTube
+Photos
+القرآن الكريم
+Messages
+--- entries mentioning the app label:
+1
+PUSHED icon
