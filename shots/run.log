@@ -30470,6 +30470,111 @@ row 29 measured=29 name=العنكبوت state=3->3 pos=0->6002 PASS
 row 30 measured=30 name=الروم state=3->3 pos=0->5981 PASS
 SHOT row-basit-30
 UIDUMP row-basit-30
-START 2026-12-26T03:30:06Z
-job fdbf2ce84280bb7645a24fe6908efd1f mode=none
-NO MODE REQUESTED - exiting without touching the emulator
+PUSHED sweep-basit-30
+row 31 measured=31 name=لقمان state=3->3 pos=1035->7052 PASS
+row 32 measured=32 name=السجدة state=3->3 pos=912->6928 PASS
+row 33 measured=33 name=الأحزاب state=3->3 pos=0->6014 PASS
+row 34 measured=34 name=سبأ state=3->3 pos=0->6956 PASS
+row 35 measured=35 name=فاطر state=3->3 pos=902->6918 PASS
+row 36 measured=36 name=يس state=3->3 pos=932->6952 PASS
+row 37 measured=37 name=الصافات state=3->3 pos=981->7000 PASS
+row 38 measured=38 name=ص state=3->3 pos=988->7008 PASS
+row 39 measured=39 name=الزمر state=3->3 pos=0->6997 PASS
+row 40 measured=40 name=غافر state=3->3 pos=0->5979 PASS
+PUSHED sweep-basit-40
+row 41 measured=41 name=فصلت state=3->3 pos=997->7013 PASS
+row 42 measured=42 name=الشورى state=3->3 pos=0->6985 PASS
+row 43 measured=43 name=الزخرف state=3->3 pos=0->5994 PASS
+row 44 measured=44 name=الدخان state=3->3 pos=986->6998 PASS
+row 45 measured=45 name=الجاثية state=3->3 pos=993->7013 PASS
+SHOT row-basit-45
+UIDUMP row-basit-45
+row 46 measured=46 name=الأحقاف state=3->3 pos=987->7004 PASS
+row 47 measured=47 name=محمد state=3->3 pos=980->6997 PASS
+row 48 measured=48 name=الفتح state=3->3 pos=936->6954 PASS
+row 49 measured=49 name=الحجرات state=3->3 pos=875->6891 PASS
+row 50 measured=50 name=ق state=3->3 pos=927->6948 PASS
+PUSHED sweep-basit-50
+row 51 measured=51 name=الذاريات state=3->3 pos=878->6896 PASS
+row 52 measured=52 name=الطور state=3->3 pos=888->6909 PASS
+row 53 measured=53 name=النجم state=3->3 pos=868->6885 PASS
+row 54 measured=54 name=القمر state=3->3 pos=991->7009 PASS
+row 55 measured=55 name=الرحمن state=3->3 pos=936->6961 PASS
+row 56 measured=56 name=الواقعة state=3->3 pos=909->6928 PASS
+row 57 measured=57 name=الحديد state=3->3 pos=984->6999 PASS
+row 58 measured=58 name=المجادلة state=3->3 pos=895->6910 PASS
+row 59 measured=59 name=الحشر state=3->3 pos=970->6983 PASS
+row 60 measured=60 name=الممتحنة state=3->3 pos=965->6981 PASS
+SHOT row-basit-60
+UIDUMP row-basit-60
+PUSHED sweep-basit-60
+row 61 measured=61 name=الصف state=3->3 pos=955->6974 PASS
+row 62 measured=62 name=الجمعة state=3->3 pos=886->6900 PASS
+row 63 measured=63 name=المنافقون state=3->3 pos=862->6876 PASS
+row 64 measured=64 name=التغابن state=3->3 pos=954->6976 PASS
+row 65 measured=65 name=الطلاق state=3->3 pos=1029->7044 PASS
+row 66 measured=66 name=التحريم state=3->3 pos=885->6901 PASS
+row 67 measured=67 name=الملك state=3->3 pos=911->6926 PASS
+row 68 measured=68 name=القلم state=3->3 pos=1026->7045 PASS
+row 69 measured=69 name=الحاقة state=3->3 pos=1024->7038 PASS
+row 70 measured=70 name=المعارج state=3->3 pos=1024->7038 PASS
+PUSHED sweep-basit-70
+row 71 measured=71 name=نوح state=3->3 pos=981->6993 PASS
+row 72 measured=72 name=الجن state=3->3 pos=982->7001 PASS
+row 73 measured=73 name=المزمل state=3->3 pos=968->6989 PASS
+row 74 measured=74 name=المدثر state=3->3 pos=954->6968 PASS
+row 75 measured=75 name=القيامة state=3->3 pos=988->7007 PASS
+SHOT row-basit-75
+UIDUMP row-basit-75
+row 76 measured=76 name=الإنسان state=3->3 pos=912->6929 PASS
+row 77 measured=77 name=المرسلات state=3->3 pos=862->6874 PASS
+row 78 measured=78 name=النبأ state=3->3 pos=912->6931 PASS
+row 79 measured=79 name=النازعات state=3->3 pos=932->6947 PASS
+row 80 measured=80 name=عبس state=3->3 pos=944->6962 PASS
+PUSHED sweep-basit-80
+row 81 measured=81 name=التكوير state=3->3 pos=916->6930 PASS
+row 82 measured=82 name=الانفطار state=3->3 pos=940->6964 PASS
+row 83 measured=83 name=المطففين state=3->3 pos=941->6964 PASS
+row 84 measured=84 name=الانشقاق state=3->3 pos=930->6950 PASS
+row 85 measured=85 name=البروج state=3->3 pos=869->6885 PASS
+row 86 measured=86 name=الطارق state=3->3 pos=911->6927 PASS
+row 87 measured=87 name=الأعلى state=3->3 pos=1017->7034 PASS
+row 88 measured=88 name=الغاشية state=3->3 pos=991->7026 PASS
+row 89 measured=89 name=الفجر state=3->3 pos=751->6765 PASS
+row 90 measured=90 name=البلد state=3->3 pos=993->7009 PASS
+SHOT row-basit-90
+UIDUMP row-basit-90
+PUSHED sweep-basit-90
+row 91 measured=91 name=الشمس state=3->3 pos=729->6740 PASS
+row 92 measured=92 name=الليل state=3->3 pos=927->6947 PASS
+row 93 measured=93 name=الضحى state=3->3 pos=860->6884 PASS
+row 94 measured=94 name=الشرح state=3->3 pos=1007->7021 PASS
+row 95 measured=95 name=التين state=3->3 pos=895->6914 PASS
+row 96 measured=96 name=العلق state=3->3 pos=832->6848 PASS
+row 97 measured=97 name=القدر state=3->3 pos=814->6833 PASS
+row 98 measured=98 name=البينة state=3->3 pos=911->6937 PASS
+row 99 measured=99 name=الزلزلة state=3->3 pos=957->6973 PASS
+row 100 measured=100 name=العاديات state=3->3 pos=873->6888 PASS
+PUSHED sweep-basit-100
+row 101 measured=101 name=القارعة state=3->3 pos=868->6886 PASS
+row 102 measured=102 name=التكاثر state=3->3 pos=1013->7033 PASS
+row 103 measured=103 name=العصر state=3->3 pos=860->6880 PASS
+row 104 measured=104 name=الهمزة state=3->3 pos=966->6986 PASS
+row 105 measured=105 name=الفيل state=3->3 pos=924->6937 PASS
+SHOT row-basit-105
+UIDUMP row-basit-105
+row 106 measured=106 name=قريش state=3->3 pos=975->6988 PASS
+row 107 measured=107 name=الماعون state=3->3 pos=889->6915 PASS
+row 108 measured=108 name=الكوثر state=3->3 pos=917->6942 PASS
+row 109 measured=109 name=الكافرون state=3->3 pos=932->6949 PASS
+row 110 measured=110 name=النصر state=3->3 pos=826->6844 PASS
+PUSHED sweep-basit-110
+row 111 measured=111 name=المسد state=3->3 pos=772->6787 PASS
+row 112 measured=112 name=الإخلاص state=3->3 pos=1026->7042 PASS
+row 113 measured=113 name=الفلق state=3->3 pos=943->6956 PASS
+row 114 measured=114 name=الناس state=3->3 pos=888->6918 PASS
+SHOT row-basit-114
+UIDUMP row-basit-114
+SWEEP basit done: PASS=114 FAIL=0 failed_surahs=[]
+PUSHED sweep-done-basit
+DONE-SWEEP-basit
