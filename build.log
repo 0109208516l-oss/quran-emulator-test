@@ -23,7 +23,7 @@ Loading package information...                                                  
 + echo sdk.dir=/usr/local/lib/android/sdk
 + curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 + ls -l /tmp/gradle.zip
--rw-r--r-- 1 runner runner 134184980 Dec 26 16:14 /tmp/gradle.zip
+-rw-r--r-- 1 runner runner 134184980 Dec 26 16:24 /tmp/gradle.zip
 + mkdir -p /home/runner/g
 + unzip -q /tmp/gradle.zip -d /home/runner/g
 + python3 tools/build_quran_text.py
@@ -77,9 +77,9 @@ to this project's gradle.properties.
 > Task :preBuild UP-TO-DATE
 > Task :preDebugBuild UP-TO-DATE
 > Task :mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :javaPreCompileDebug
-> Task :checkDebugAarMetadata
 > Task :generateDebugResValues
+> Task :checkDebugAarMetadata
+> Task :javaPreCompileDebug
 > Task :mapDebugSourceSetPaths
 > Task :generateDebugResources
 > Task :packageDebugResources
@@ -96,10 +96,10 @@ to this project's gradle.properties.
 > Task :compressDebugAssets
 > Task :desugarDebugFileDependencies
 > Task :processDebugJavaRes NO-SOURCE
-> Task :checkDebugDuplicateClasses
 > Task :processDebugManifestForPackage
 > Task :mergeDebugJavaResource
 > Task :mergeDebugStartupProfile
+> Task :checkDebugDuplicateClasses
 > Task :mergeDebugJniLibFolders
 > Task :mergeDebugNativeLibs NO-SOURCE
 > Task :stripDebugDebugSymbols NO-SOURCE
@@ -121,9 +121,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :createDebugApkListingFileRedirect
 > Task :assembleDebug
 
-BUILD SUCCESSFUL in 31s
+BUILD SUCCESSFUL in 23s
 33 actionable tasks: 33 executed
 + ls -l build/outputs/apk/debug/
 total 60
--rw-r--r-- 1 runner runner   404 Dec 26 16:14 output-metadata.json
--rw-r--r-- 1 runner runner 55596 Dec 26 16:14 quran-debug.apk
+-rw-r--r-- 1 runner runner   404 Dec 26 16:24 output-metadata.json
+-rw-r--r-- 1 runner runner 55580 Dec 26 16:24 quran-debug.apk
