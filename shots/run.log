@@ -30939,3 +30939,97 @@ HADITH killed notification rows: 2
 12-26 06:03:22.625  4965  4965 I quran   : hadith armed every=60000 at=1798265062624
 HADITH alarms at the end: 8
 PUSHED probe-bg
+START 2026-12-26T08:55:39Z
+job d8e60030e065eac60ae985bd12472bce mode=screens
+=== fetch apk
+using the apk committed in the repo
+6709e9ccd19b17adf6ecb58722fa1dd4  app.apk
+-rw-r--r-- 1 runner runner 34305 Dec 26 08:55 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SCREENS: list top, list bottom, player playing, mid-download, reciter, hadith, repair
+wm size: Physical size: 1080x2400  density: Physical density: 160
+Override density: 480
+SHOT s1-home
+LIST via القرآن
+SHOT s2-list-top
+rows visible at top: 10
+SHOT s3-list-bottom
+rows visible at bottom: 10
+last rows on screen:
+text="111. المسد — غير محمّلة"
+text="112. الإخلاص — غير محمّلة"
+text="113. الفلق — غير محمّلة"
+text="114. الناس — غير محمّلة"
+PLAYER via المشغل
+SHOT s4-reciter
+UIDUMP s4-reciter
+--- RECITER:
+اختر القارئ
+فارس عباد
+عبد الباسط عبد الصمد
+PLAYER already
+SHOT s5-hadith
+UIDUMP s5-hadith
+--- HADITH:
+الأحاديث
+كل دقيقة
+كل 5 دقائق
+كل 10 دقائق
+كل 15 دقيقة
+كل 30 دقيقة
+كل ساعة
+PLAYER already
+SHOT s6-repair
+UIDUMP s6-repair
+--- REPAIR:
+إصلاح
+فُحصت 0 · سليمة: 0 · تالفة: 0&#10;كل الملفات سليمة
+إغلاق
+=== SCREENS: download-all, then catch it mid-download
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+SHOT s7-mid-download
+--- MID DOWNLOAD:
+text="القرآن الكريم"
+text="فارس عباد"
+text="جاري التحميل… 21 من 114"
+text="تنزيل الكل"
+text="إيقاف التنزيل"
+text="إصلاح"
+text="تشغيل"
+text="مؤقت النوم"
+dl 1 stored=22
+=== SCREENS: play a stored surah and show the clock moving
+SHOT s8-playing
+--- PLAYER:
+القرآن الكريم
+مؤقت النوم
+﷽
+الفاتحة
+فارس عباد
+0:10
+◀
+▶
+▶
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+SCREENS playback: state=3 pos1=826 pos2=8853 surah=[الفاتحة] reciter=[فارس عباد]
