@@ -30333,3 +30333,26 @@ poll 176 stored=0/114
 poll 177 stored=0/114
 poll 178 stored=0/114
 poll 179 stored=0/114
+START 2026-12-26T02:23:49Z
+job daedea1d7214e5d2ae0ef55bfc37e607 mode=sweep-basit
+=== fetch apk
+using the apk committed in the repo
+00b62fad1634982dc09269e35aada614  app.apk
+-rw-r--r-- 1 runner runner 31793 Dec 26 02:23 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SWEEP basit (عبد الباسط عبد الصمد)
+PLAYER already
+NOTFOUND القارئ
+RECITER BUTTON MISSING
+reciter not set - stopping so the sweep is not meaningless
