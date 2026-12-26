@@ -24,6 +24,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -82,6 +83,10 @@ public class MainActivity extends Activity {
     TextView reciterView;
     TextView statusView;
     TextView timeView;
+    TextView totalView;
+    SeekBar seekBar;
+    TransportView playView;
+    boolean dragging = false;
     TextView repairView;
     final List<TextView> rowLabel = new ArrayList<>();
     final List<Button> rowButton = new ArrayList<>();
@@ -175,6 +180,10 @@ public class MainActivity extends Activity {
         return p;
     }
 
+    int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
     void setBody(View v) {
         setContentView(v);
     }
@@ -192,30 +201,53 @@ public class MainActivity extends Activity {
         repairView = tv("مؤقت النوم", 12, DIM, false);
         root.addView(repairView, lp(-1, -2));
 
-        TextView med = tv("﷽", 30, GOLD, true);
-        med.setBackground(box(0x00000000, GOLD, 400));
+        // the medallion takes whatever height is left, so the player fills the screen
         LinearLayout medWrap = row(1);
         medWrap.setGravity(Gravity.CENTER);
-        medWrap.addView(med, lp(180, 180));
-        root.addView(medWrap, lp(-1, 200));
+        TextView med = tv("﷽", 40, GOLD, true);
+        med.setBackground(box(0x00000000, GOLD, 400));
+        med.setGravity(Gravity.CENTER);
+        medWrap.addView(med, new LinearLayout.LayoutParams(dp(230), dp(230)));
+        root.addView(medWrap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        surahView = tv(Surahs.name(current), 24, TXT, true);
+        surahView = tv(Surahs.name(current), 28, TXT, true);
+        surahView.setGravity(Gravity.CENTER);
         root.addView(surahView, lp(-1, -2));
-        reciterView = tv(REC_NAME[reciter], 14, DIM, false);
+        reciterView = tv(REC_NAME[reciter], 15, DIM, false);
+        reciterView.setGravity(Gravity.CENTER);
         root.addView(reciterView, lp(-1, -2));
+
+        seekBar = new SeekBar(this);
+        seekBar.setMax(1000);
+        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
+                if (fromUser && player != null) {
+                    try { player.seekTo((int) (player.getDuration() * (p / 1000.0))); } catch (Exception ignored) { }
+                }
+            }
+            public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
+            public void onStopTrackingTouch(SeekBar sb) { dragging = false; }
+        });
+        root.addView(seekBar, lp(-1, -2));
+
+        LinearLayout times = row(2);
         timeView = tv("0:00", 12, DIM, false);
-        root.addView(timeView, lp(-1, -2));
+        totalView = tv("0:00", 12, DIM, false);
+        totalView.setGravity(Gravity.END);
+        times.addView(timeView, lp(0, -2, 1));
+        times.addView(totalView, lp(0, -2, 1));
+        root.addView(times, lp(-1, -2));
 
         LinearLayout controls = row(3);
-        Button prev = btn("◀", false);
-        Button play = btn("▶", true);
-        Button next = btn("▶", false);
+        TransportView prev = new TransportView(this, TransportView.PREV);
+        playView = new TransportView(this, TransportView.PLAY);
+        TransportView next = new TransportView(this, TransportView.NEXT);
         prev.setOnClickListener(v -> step(-1));
         next.setOnClickListener(v -> step(1));
-        play.setOnClickListener(v -> toggle());
-        controls.addView(prev, lp(0, -2, 1));
-        controls.addView(play, lp(0, -2, 1));
-        controls.addView(next, lp(0, -2, 1));
+        playView.setOnClickListener(v -> toggle());
+        controls.addView(prev, lp(0, dp(88), 1));
+        controls.addView(playView, lp(0, dp(88), 1));
+        controls.addView(next, lp(0, dp(88), 1));
         root.addView(controls, lp(-1, -2));
 
         LinearLayout g1 = row(2);
@@ -306,7 +338,9 @@ public class MainActivity extends Activity {
             rowButton.add(dl);
         }
         ScrollView sc = new ScrollView(this);
-        sc.addView(rowsBox);
+        sc.setFillViewport(true);
+        sc.addView(rowsBox, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         page.addView(sc, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         setBody(page);
@@ -477,14 +511,22 @@ public class MainActivity extends Activity {
         @Override public void run() {
             if (playing) {
                 publish("PLAYING");
-                if (timeView != null && player != null) {
-                    int p = player.getCurrentPosition() / 1000;
-                    timeView.setText((p / 60) + ":" + (p % 60 < 10 ? "0" : "") + (p % 60));
+                if (player != null) {
+                    int ms = 0, dur = 0;
+                    try { ms = player.getCurrentPosition(); dur = player.getDuration(); } catch (Exception ignored) { }
+                    if (timeView != null) timeView.setText(clock(ms));
+                    if (totalView != null) totalView.setText(clock(dur));
+                    if (seekBar != null && !dragging && dur > 0) seekBar.setProgress((int) (1000L * ms / dur));
                 }
                 ui.postDelayed(this, 1000);
             }
         }
     };
+
+    static String clock(int ms) {
+        int s = ms / 1000;
+        return (s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+    }
 
     void toggle() {
         if (playing) { pause(); } else { play(current); }
@@ -492,6 +534,7 @@ public class MainActivity extends Activity {
 
     void pause() {
         playing = false;
+        if (playView != null) playView.setPlaying(false);
         try { if (player != null) player.pause(); } catch (Exception ignored) { }
         KeepAliveService.stop(this);
         publish("PAUSED");
@@ -524,6 +567,8 @@ public class MainActivity extends Activity {
             player.prepare();
             player.start();
             playing = true;
+            if (playView != null) playView.setPlaying(true);
+            if (seekBar != null) seekBar.setProgress(0);
             player.setOnCompletionListener(mp -> { if (current < Surahs.COUNT) play(current + 1); });
             KeepAliveService.start(this);
             publish("PLAYING");
