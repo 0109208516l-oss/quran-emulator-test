@@ -43,7 +43,7 @@ public class KeepAliveService extends Service {
         Notification.Builder nb = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(this, CHANNEL)
                 : new Notification.Builder(this);
-        nb.setContentTitle("القرآن الكريم")
+        nb.setContentTitle("القرآن +")
                 .setContentText("جاري التشغيل")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setOngoing(true);

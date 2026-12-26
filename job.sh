@@ -1051,6 +1051,16 @@ if [ "$MODE" = "read" ]; then
   uitxt r5-reader-page2
   echo "--- READER (page 2, bigger text):"; alltext
 
+  echo "--- 4b) a long surah, to see how a full page fills"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei rsura 2 >/dev/null 2>&1
+  sleep 15
+  shot r9-reader-baqara
+  uitxt r9-reader-baqara
+  echo "--- READER (al-Baqara, surah mode):"; alltext | head -14
+  adb shell input swipe 540 1800 540 700 300 >/dev/null 2>&1; sleep 3
+  shot r10-reader-baqara-scrolled
+
   echo "--- 5) search"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
   adb shell am start -W -n $ACT --es search "الرحمن" >/dev/null 2>&1

@@ -143,6 +143,14 @@ public class MainActivity extends Activity {
             ui.postDelayed(() -> runSearch(q), 900);
             return;
         }
+        int rs = it.getIntExtra("rsura", 0);
+        if (rs >= 1 && rs <= Surahs.COUNT) {
+            openReader();
+            readSura = rs;
+            readMode = 0;
+            ui.postDelayed(() -> { saveReaderPos(); showReader(); }, 500);
+            return;
+        }
         if (it.getIntExtra("read", 0) == 1) {
             ui.postDelayed(this::openReader, 300);
         }
@@ -407,7 +415,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(BG);
         root.setPadding(14, 14, 14, 14);
 
-        root.addView(tv("القرآن الكريم", 22, GOLD, true), lp(-1, -2));
+        root.addView(tv("القرآن +", 22, GOLD, true), lp(-1, -2));
         repairView = tv("إصلاح: " + repairStatus, 12, DIM, false);
         root.addView(repairView, lp(-1, -2));
 
@@ -498,7 +506,7 @@ public class MainActivity extends Activity {
         page.setBackgroundColor(BG);
         page.setPadding(14, 10, 14, 10);
 
-        page.addView(tv("القرآن الكريم", 20, GOLD, true), lp(-1, -2));
+        page.addView(tv("القرآن +", 20, GOLD, true), lp(-1, -2));
         reciterView = tv(REC_NAME[reciter], 14, DIM, false);
         page.addView(reciterView, lp(-1, -2));
         statusView = tv("", 12, DIM, false);
