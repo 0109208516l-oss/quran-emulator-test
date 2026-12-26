@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif read; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -1005,6 +1005,80 @@ if [ "$MODE" = "dl-notif" ]; then
   uitxt dlnotif-diag
   echo "--- diagnostics texts"; alltext
   push_shots "dl-notif"
+  exit 0
+fi
+
+# ================= read: the mushaf screens and the downloads manager =================
+if [ "$MODE" = "read" ]; then
+  echo "=== READ: mushaf by surah, day and night, page mode, search, downloads manager"
+  adb shell wm size 1080x2400
+  adb shell wm density 480
+  sleep 5
+  echo "wm size: $(adb shell wm size | tr -d '\r')  density: $(adb shell wm density | tr -d '\r')"
+
+  echo "--- 1) reading by surah, the app's night look (defaults: dark, surah mode, al-Fatiha)"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $PKG/.MainActivity --ei read 1 >/dev/null 2>&1
+  sleep 15
+  shot r1-reader-surah-night
+  uitxt r1-reader-surah-night
+  echo "--- READER (night):"; alltext
+
+  echo "--- 2) day paper"
+  tap_text "نهاري"
+  sleep 4
+  shot r2-reader-surah-day
+  uitxt r2-reader-surah-day
+  echo "--- READER (day):"; alltext
+
+  echo "--- 3) page mode"
+  tap_text "سورة"
+  sleep 4
+  shot r3-reader-page-day
+  uitxt r3-reader-page-day
+  echo "--- READER (page, day):"; alltext
+
+  echo "--- 4) bigger text, then the next page"
+  tap_text "أ+"
+  sleep 2
+  tap_text "أ+"
+  sleep 3
+  shot r4-reader-page-big
+  tap_text "التالي"
+  sleep 4
+  shot r5-reader-page2
+  uitxt r5-reader-page2
+  echo "--- READER (page 2, bigger text):"; alltext
+
+  echo "--- 5) search"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $PKG/.MainActivity --es search "الرحمن" >/dev/null 2>&1
+  sleep 18
+  shot r6-search
+  uitxt r6-search
+  echo "--- SEARCH:"; alltext
+  adb shell input keyevent 4 >/dev/null 2>&1; sleep 3
+
+  echo "--- 6) download one small surah through the app, then the downloads manager"
+  open_list
+  tap_text "تنزيل"
+  for w in $(seq 1 40); do
+    n=$(lib_count fares); echo "dl $w stored=$n"
+    [ "${n:-0}" -ge 1 ] && break
+    sleep 6
+  done
+  shot r7-list-sizes
+  uitxt r7-list-sizes
+  echo "--- LIST with sizes:"; alltext | head -24
+  echo "--- on disk: $(adb shell du -sh $LIB 2>/dev/null | tr -d '\r')"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $PKG/.MainActivity --ei dls 1 >/dev/null 2>&1
+  sleep 15
+  shot r8-downloads
+  uitxt r8-downloads
+  echo "--- DOWNLOADS MANAGER:"; alltext
+
+  push_shots "read"
   exit 0
 fi
 
