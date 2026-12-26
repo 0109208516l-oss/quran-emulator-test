@@ -1,3 +1,3 @@
 using the apk committed in the repo
-e6b94cea4d2c53c11ae3f900e220b265  app.apk
--rw-r--r-- 1 runner runner 44132 Dec 26 15:03 app.apk
+01db4a35f027b532770ee98bed39c05f  app.apk
+-rw-r--r-- 1 runner runner 513390 Dec 26 15:59 app.apk
