@@ -970,6 +970,12 @@ if [ "$MODE" = "dl-notif" ]; then
   echo "=== allowing the permission"
   tap_text "Allow" > /dev/null 2>&1 || tap_text "السماح" > /dev/null 2>&1 || tap_text "While using the app" > /dev/null 2>&1
   sleep 3
+  echo "--- second dialog (the battery one) if it is up:"
+  alltext | head -5
+  tap_text "Allow" > /dev/null 2>&1 || tap_text "السماح" > /dev/null 2>&1
+  sleep 3
+  uitxt dlnotif-after-permission
+  grep -o 'text="[^"]*القرآن الكريم[^"]*"' /tmp/ui.xml | head -2
   shot dlnotif-02-after-allow
   echo "--- notification permission after the press:"
   adb shell "dumpsys package $PKG | grep -i POST_NOTIFICATIONS" > shots/dlnotif-perm-after.txt 2>&1
