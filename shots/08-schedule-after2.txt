@@ -3,12 +3,12 @@
     <int name="broken" value="3" />
     <string name="scheduleError">none</string>
     <string name="scheduleResult">1</string>
-    <long name="lastRun" value="1798278932844" />
+    <long name="lastRun" value="1798278938170" />
     <boolean name="armed" value="true" />
-    <int name="sound" value="17" />
-    <int name="missing" value="94" />
-    <int name="checked" value="20" />
+    <int name="sound" value="15" />
+    <int name="missing" value="96" />
+    <int name="checked" value="18" />
     <int name="fixed" value="3" />
-    <string name="lastReport">إصلاح تلقائي: فُحصت 20 · سليمة: 17 · تالفة: 3 · أُصلح: 3 · ناقصة: 94&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
+    <string name="lastReport">إصلاح تلقائي: فُحصت 18 · سليمة: 15 · تالفة: 3 · أُصلح: 3 · ناقصة: 96&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
     <int name="unrepaired" value="0" />
 </map>
