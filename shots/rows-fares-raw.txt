@@ -8,3 +8,13 @@ row 7 measured=7 name=الأعراف state=3->3 pos=0->6000 PASS
 row 8 measured=8 name=الأنفال state=3->3 pos=910->6924 PASS
 row 9 measured=9 name=التوبة state=3->3 pos=0->5902 PASS
 row 10 measured=10 name=يونس state=3->3 pos=0->6003 PASS
+row 11 measured=11 name=هود state=3->3 pos=0->5989 PASS
+row 12 measured=12 name=يوسف state=3->3 pos=0->6993 PASS
+row 13 measured=13 name=الرعد state=3->3 pos=967->6982 PASS
+row 14 measured=14 name=إبراهيم state=3->3 pos=948->6967 PASS
+row 15 measured=15 name=الحجر state=3->3 pos=950->6969 PASS
+row 16 measured=16 name=النحل state=3->3 pos=0->6005 PASS
+row 17 measured=17 name=الإسراء state=3->3 pos=0->5986 PASS
+row 18 measured=18 name=الكهف state=3->3 pos=0->6997 PASS
+row 19 measured=19 name=مريم state=3->3 pos=971->6983 PASS
+row 20 measured=20 name=طه state=3->3 pos=0->6970 PASS
