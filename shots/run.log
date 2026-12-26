@@ -29459,3 +29459,101 @@ prep stopped with 27 stored
   u0a209 / com.instinct.quran2:
           -57s214ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
           -56s971ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PUSHED repair-library-ready
+=== PROOF 8: scheduled 12h repair
+PROOF8 before 003=74384260 007=69741252 011=47312516
+8+0 records in
+8+0 records out
+8192 bytes (8.0 K) copied, 0.001 s, 7.8 M/s
+4+0 records in
+4+0 records out
+4 bytes (4 B) copied, 0.001 s, 3.9 K/s
+PROOF8 corrupted 003=30000 007=69741252 011=47312516
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 2ef96f com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{2ef96f #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h59m0s455ms:+23h59m0s455ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64879240
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 44543 (94247ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -59s539ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -59s296ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid=[4207]
+Running job [FORCED]
+PROOF8 poll 1 003=74384260 007=69741252 011=47312516
+PROOF8 REPAIRED at poll 1
+PROOF8 after 003=74384260 007=69741252 011=47312516
+-rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 00:34 /data/data/com.instinct.quran2/files/quran/fares/003.enc
+-rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 00:34 /data/data/com.instinct.quran2/files/quran/fares/007.enc
+-rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 00:34 /data/data/com.instinct.quran2/files/quran/fares/011.enc
+12-26 00:34:38.233   553  2588 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 00:34:39.513  2696  2696 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
+=== PROOF8 second pass
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 2ef96f com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{2ef96f #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m52s62ms:+23h58m52s62ms NET PERIODIC READY}: 64879240
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 44543 (102639ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m07s931ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m07s688ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+PROOF8 jobid2=[4207]
+Running job [FORCED]
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: b341ca9 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{b341ca9 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+23h58m11s972ms:+1d11h58m11s972ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 108079240
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 44543 (142730ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+        -1m48s022ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+        -1m47s779ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+12-26 00:34:38.233   553  2588 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 00:34:39.513  2696  2696 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
+12-26 00:34:46.455  2696  2706 I instinct.quran2: Background concurrent mark compact GC freed 6304KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4520KB/9041KB, paused 101us,8.215ms total 38.862ms
+12-26 00:34:46.498   553  1741 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+PROOF8 sizes after second pass 003=74384260 007=69741252 011=47312516
+PLAYER via المشغل
+UIDUMP 08-repair-dialog
+SHOT 08-repair-dialog
+--- repair dialog texts
+إصلاح
+فُحصت 27 · سليمة: 27 · تالفة: 0&#10;كل الملفات سليمة
+إغلاق
+NOTFOUND المشغل
+PLAYER via relaunch
+text="إصلاح: متوقف"
