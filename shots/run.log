@@ -30444,3 +30444,16 @@ row 7 measured=7 name=الأعراف state=3->3 pos=989->7004 PASS
 row 8 measured=8 name=الأنفال state=3->3 pos=0->5980 PASS
 row 9 measured=9 name=التوبة state=3->3 pos=0->5979 PASS
 row 10 measured=10 name=يونس state=3->3 pos=0->6012 PASS
+PUSHED sweep-basit-10
+row 11 measured=11 name=هود state=3->3 pos=0->5962 PASS
+row 12 measured=12 name=يوسف state=3->3 pos=0->5938 PASS
+row 13 measured=13 name=الرعد state=3->3 pos=0->7004 PASS
+row 14 measured=14 name=إبراهيم state=3->3 pos=970->6988 PASS
+row 15 measured=15 name=الحجر state=3->3 pos=918->6932 PASS
+SHOT row-basit-15
+UIDUMP row-basit-15
+row 16 measured=16 name=النحل state=3->3 pos=0->5932 PASS
+row 17 measured=17 name=الإسراء state=3->3 pos=0->5974 PASS
+row 18 measured=18 name=الكهف state=3->3 pos=0->5968 PASS
+row 19 measured=19 name=مريم state=3->3 pos=13->7042 PASS
+row 20 measured=20 name=طه state=3->3 pos=0->6015 PASS
