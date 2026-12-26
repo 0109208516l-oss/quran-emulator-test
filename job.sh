@@ -333,27 +333,27 @@ lib_count() { adb shell "ls -1 $LIB/$1 2>/dev/null | grep -c '\.enc'" 2>/dev/nul
 lib_sizes() { adb shell "ls -l $LIB/$1 2>/dev/null" 2>/dev/null; }
 file_size() { adb shell "stat -c %s $1 2>/dev/null" 2>/dev/null | tr -dc '0-9'; }
 
-pick_reciter() { # $1 = reciter display name; verified against the player, not the tap
-  open_player || return 1
+pick_reciter() { # $1 = reciter display name; chosen from the HOME screen and verified there
+  launch_home
   tap_text "القارئ" || { echo "RECITER BUTTON MISSING"; return 1; }
   sleep 3
   uitxt reciter
   shot reciter
   tap_text "$1" || { echo "RECITER $1 NOT IN LIST"; return 1; }
   sleep 4
+  launch_home
   uitxt after-reciter
-  local got; got=$(meta_artist)
-  echo "RECITER now [$got] want [$1]"
-  if [ "$got" != "$1" ]; then
-    echo "RECITER SWITCH DID NOT TAKE - one retry"
-    tap_text "القارئ" >/dev/null 2>&1; sleep 3
-    tap_text "$1" >/dev/null 2>&1; sleep 4
-    got=$(meta_artist)
-    echo "RECITER after retry [$got]"
-    [ "$got" = "$1" ] || { echo "RECITER SWITCH FAILED"; return 1; }
+  if grep -q "$1" /tmp/ui.xml; then
+    echo "RECITER set $1 (home screen shows it)"
+    return 0
   fi
-  echo "RECITER set $1"
-  return 0
+  echo "RECITER SWITCH DID NOT TAKE - one retry"
+  tap_text "القارئ" >/dev/null 2>&1; sleep 3
+  tap_text "$1" >/dev/null 2>&1; sleep 4
+  launch_home; uitxt after-reciter2
+  if grep -q "$1" /tmp/ui.xml; then echo "RECITER set $1 on retry"; return 0; fi
+  echo "RECITER SWITCH FAILED"
+  return 1
 }
 
 download_all() { # $1 = rec id
