@@ -1,4 +1,20 @@
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
     10209:com.instinct.quran2=false
-    TopAppTimer{<0>com.instinct.quran2} started at 59244 (144598ms ago)
+    TopAppTimer{<0>com.instinct.quran2} started at 41791 (87863ms ago)
       com.instinct.quran2.MainActivity
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
   10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -45s674ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -45s556ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -41s910ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -41s806ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+          -38s507ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -38s435ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -35s672ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -35s608ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+          -32s722ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -32s638ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished

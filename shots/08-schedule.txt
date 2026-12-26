@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <string name="scheduleError">java.lang.SecurityException: android.permission.ACCESS_NETWORK_STATE required for jobs with a connectivity constraint</string>
-    <string name="scheduleResult">threw</string>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798242747364" />
+    <boolean name="armed" value="false" />
+    <int name="sound" value="23" />
+    <int name="checked" value="23" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 23 · سليمة: 23 · تالفة: 0 · أُصلح: 0</string>
 </map>
