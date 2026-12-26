@@ -399,10 +399,10 @@ public class MainActivity extends Activity {
         downloading = true;
         DownloadService.start(this, reciter);
         updateStatus();
-        ui.postDelayed(tick, 800);
+        ui.postDelayed(dlTick, 800);
     }
 
-    final Runnable tick = new Runnable() {
+    final Runnable dlTick = new Runnable() {
         @Override
         public void run() {
             if (onList) { refreshRows(); updateStatus(); }
