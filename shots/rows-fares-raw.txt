@@ -88,3 +88,13 @@ row 87 measured=87 name=الأعلى state=3->3 pos=839->6854 PASS
 row 88 measured=88 name=الغاشية state=3->3 pos=952->6965 PASS
 row 89 measured=89 name=الفجر state=3->3 pos=888->6902 PASS
 row 90 measured=90 name=البلد state=3->3 pos=838->6850 PASS
+row 91 measured=91 name=الشمس state=3->3 pos=763->6773 PASS
+row 92 measured=92 name=الليل state=3->3 pos=971->6982 PASS
+row 93 measured=93 name=الضحى state=3->3 pos=712->6724 PASS
+row 94 measured=94 name=الشرح state=3->3 pos=801->6814 PASS
+row 95 measured=95 name=التين state=3->3 pos=890->6904 PASS
+row 96 measured=96 name=العلق state=3->3 pos=898->6917 PASS
+row 97 measured=97 name=القدر state=3->3 pos=787->6803 PASS
+row 98 measured=98 name=البينة state=3->3 pos=732->6752 PASS
+row 99 measured=99 name=الزلزلة state=3->3 pos=761->6779 PASS
+row 100 measured=100 name=العاديات state=3->3 pos=874->6888 PASS
