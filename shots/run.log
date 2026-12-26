@@ -31405,24 +31405,31 @@ UIDUMP probe-player
 8
 PUSHED probe
 DONE-PROBE
-START 2026-12-26T09:51:10Z
-job 8b13dddd351ce6fdef8ff97c160c98fd mode=repair
+START 2026-12-26T09:48:30Z
+job 61ea8b0c7051833b1266267de94bb74e mode=sweep-fares
 === fetch apk
 using the apk committed in the repo
-d8a5400ce237727e5d326f4ee8f64844  app.apk
--rw-r--r-- 1 runner runner 38356 Dec 26 09:51 app.apk
+40c7b52fa239af8ef10dbdd7f63f1c23  app.apk
+-rw-r--r-- 1 runner runner 35181 Dec 26 09:48 app.apk
 === sdk + avd
 yes: standard output: Broken pipe
 === kvm
 ACCEL=-accel on
 === boot emulator (guest internet needs the dns flag)
-BOOTED at 45s
+BOOTED at 40s
 === guest net check
-ping rc=1
+ping rc=2
 === install
 install rc=0
 Performing Streamed Install
 Success
+=== SWEEP fares (فارس عباد)
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+PLAYER already
+text="فارس عباد"
 LIST via القرآن
 UIDUMP list-before-download
 UIDUMP dl-dialog
@@ -31431,403 +31438,160 @@ NOTFOUND ابدأ
 NO ابدأ BUTTON - continuing, the download may already have started
 DOWNLOAD STARTED for fares
 SHOT dl-started
-prep 1 stored=2
-prep 2 stored=3
-prep 3 stored=4
-prep 4 stored=5
-prep 5 stored=7
-prep 6 stored=9
-prep 7 stored=11
-prep 8 stored=15
-prep stopped with 18 stored
---- repair prefs:
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="broken" value="0" />
-    <string name="scheduleError">none</string>
-    <string name="scheduleResult">1</string>
-    <long name="lastRun" value="1798278807951" />
-    <boolean name="armed" value="true" />
-    <int name="sound" value="1" />
-    <int name="missing" value="113" />
-    <int name="checked" value="1" />
-    <int name="fixed" value="0" />
-    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
-    <int name="unrepaired" value="0" />
-</map>
---- jobscheduler grep:
-    <0>com.instinct.quran2::timeout-reg:
-    <0>com.instinct.quran2::.schedulePersisted():
-    <0>com.instinct.quran2::anr:
-    <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: e720268 com.instinct.quran2/.RepairJob
-    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
-    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
-      Service: com.instinct.quran2/.RepairJob
-    JobStatus{e720268 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m15s138ms:+23h58m15s138ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64897051
-    10209:com.instinct.quran2=false
-    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
-    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 58840 (143082ms ago)
-      com.instinct.quran2.MainActivity
-      <0>com.instinct.quran2
-  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
-  10209: {com.instinct.quran2}
-  u0a209 / com.instinct.quran2:
-        -1m44s834ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -1m44s265ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-PUSHED repair-library-ready
-=== PROOF 8: scheduled 12h repair
-PROOF8 before 003=74384260 007=69741252 011=47312516
-8+0 records in
-8+0 records out
-8192 bytes (8.0 K) copied, 0.001 s, 7.8 M/s
-4+0 records in
-4+0 records out
-4 bytes (4 B) copied, 0.001 s, 3.9 K/s
-PROOF8 corrupted 003=30000 007=69741252 011=47312516
-    <0>com.instinct.quran2::timeout-reg:
-    <0>com.instinct.quran2::.schedulePersisted():
-    <0>com.instinct.quran2::anr:
-    <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: e720268 com.instinct.quran2/.RepairJob
-    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
-    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
-      Service: com.instinct.quran2/.RepairJob
-    JobStatus{e720268 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m12s292ms:+23h58m12s292ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64897051
-    10209:com.instinct.quran2=false
-    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
-    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 58840 (145924ms ago)
-      com.instinct.quran2.MainActivity
-      <0>com.instinct.quran2
-  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
-  10209: {com.instinct.quran2}
-  u0a209 / com.instinct.quran2:
-        -1m47s677ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -1m47s108ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-PROOF8 jobid=[4207]
-Running job [FORCED]
-PROOF8 poll 1 003=30000 007=69741252 011=47312516
-PROOF8 poll 2 003=74384260 007=69741252 011=47312516
-PROOF8 REPAIRED at poll 2
-PROOF8 after 003=74384260 007=69741252 011=47312516
--rw------- 1 u0_a209 u0_a209 74384260 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/003.enc
--rw------- 1 u0_a209 u0_a209 69741252 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/007.enc
--rw------- 1 u0_a209 u0_a209 47312516 2026-12-26 09:55 /data/data/com.instinct.quran2/files/quran/fares/011.enc
---- repair prefs after the first pass
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="broken" value="0" />
-    <string name="scheduleError">none</string>
-    <string name="scheduleResult">1</string>
-    <long name="lastRun" value="1798278807951" />
-    <boolean name="armed" value="true" />
-    <int name="sound" value="1" />
-    <int name="missing" value="113" />
-    <int name="checked" value="1" />
-    <int name="fixed" value="0" />
-    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
-    <int name="unrepaired" value="0" />
-</map>
-12-26 09:55:15.266   553  1152 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
-12-26 09:55:18.221  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:20.197  2788  2794 I instinct.quran2: Background concurrent mark compact GC freed 5796KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4605KB/9211KB, paused 490us,6.169ms total 82.248ms
-12-26 09:55:21.240  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:23.185  2788  2794 I instinct.quran2: Background concurrent mark compact GC freed 5452KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4133KB/8267KB, paused 185us,7.837ms total 51.927ms
-12-26 09:55:24.238  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:28.660  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-=== PROOF8 second pass
-    <0>com.instinct.quran2::timeout-reg:
-    <0>com.instinct.quran2::.schedulePersisted():
-    <0>com.instinct.quran2::anr:
-    <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: e720268 com.instinct.quran2/.RepairJob
-    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
-    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
-      Service: com.instinct.quran2/.RepairJob
-    JobStatus{e720268 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h57m55s760ms:+23h57m55s760ms NET PERIODIC READY}: 64897051
-    10209:com.instinct.quran2=false
-    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
-    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 58840 (162458ms ago)
-      com.instinct.quran2.MainActivity
-      <0>com.instinct.quran2
-  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
-  10209: {com.instinct.quran2}
-  u0a209 / com.instinct.quran2:
-        -2m04s211ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -2m03s642ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-PROOF8 jobid2=[4207]
-Running job [FORCED]
-    <0>com.instinct.quran2::timeout-reg:
-    <0>com.instinct.quran2::.schedulePersisted():
-    <0>com.instinct.quran2::anr:
-    <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: a1ed04 com.instinct.quran2/.RepairJob
-    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
-    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
-      Service: com.instinct.quran2/.RepairJob
-    JobStatus{a1ed04 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+23h57m15s677ms:+1d11h57m15s677ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 108097051
-    10209:com.instinct.quran2=false
-    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
-    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 58840 (202538ms ago)
-      com.instinct.quran2.MainActivity
-      <0>com.instinct.quran2
-  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
-  10209: {com.instinct.quran2}
-  u0a209 / com.instinct.quran2:
-        -2m44s290ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -2m43s721ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-12-26 09:55:15.266   553  1152 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
-12-26 09:55:18.221  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:20.197  2788  2794 I instinct.quran2: Background concurrent mark compact GC freed 5796KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4605KB/9211KB, paused 490us,6.169ms total 82.248ms
-12-26 09:55:21.240  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:23.185  2788  2794 I instinct.quran2: Background concurrent mark compact GC freed 5452KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4133KB/8267KB, paused 185us,7.837ms total 51.927ms
-12-26 09:55:24.238  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:28.660  2788  2788 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 09:55:31.641   553   635 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
---- repair prefs after the second pass
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="broken" value="3" />
-    <string name="scheduleError">none</string>
-    <string name="scheduleResult">1</string>
-    <long name="lastRun" value="1798278938170" />
-    <boolean name="armed" value="true" />
-    <int name="sound" value="15" />
-    <int name="missing" value="96" />
-    <int name="checked" value="18" />
-    <int name="fixed" value="3" />
-    <string name="lastReport">إصلاح تلقائي: فُحصت 18 · سليمة: 15 · تالفة: 3 · أُصلح: 3 · ناقصة: 96&#10;أُصلح fares/003 · أُصلح fares/007 · أُصلح fares/011 · </string>
-    <int name="unrepaired" value="0" />
-</map>
-PROOF8 sizes after second pass 003=74384260 007=69741252 011=47312516
-PLAYER via المشغل
-UIDUMP 08-repair-dialog
-SHOT 08-repair-dialog
---- repair dialog texts
-القرآن الكريم
-إصلاح: متوقف
-﷽
-الفاتحة
-فارس عباد
-0:00
-0:00
-القارئ
-القرآن
-الأحاديث
-إصلاح: متوقف
-PLAYER already
-text="إصلاح: متوقف"
-text="إصلاح: متوقف"
-PUSHED proof8
-=== PROOF 9: startup self-check
-PROOF9 before 005=59152260 009=52558420
-40+0 records in
-40+0 records out
-40 bytes (40 B) copied, 0.001 s, 39 K/s
-64+0 records in
-64+0 records out
-64 bytes (64 B) copied, 0.001 s, 63 K/s
-PROOF9 corrupted 005=59152260 009=52558420
-PROOF9 uid=10209
-total 48
-drwxrwx--x 2 u0_a209 u0_a209 4096 2026-12-26 09:55 .
-drwx------ 6 u0_a209 u0_a209 4096 2026-12-26 09:52 ..
--rw-rw---- 1 u0_a209 u0_a209 2841 2026-12-26 09:55 lib.xml
--rw-rw---- 1 u0_a209 u0_a209  147 2026-12-26 09:53 quran.xml
--rw-rw---- 1 u0_a209 u0_a209  702 2026-12-26 09:55 repair.xml
--rw-rw---- 1 u0_a209 u0_a209  198 2026-12-26 09:52 selfcheck.xml
-/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 1.6 MB/s (108 bytes in 0.000s)
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="attempts" value="2" />
-</map>
-PLAYER already
-NOTFOUND تشخيص
-UIDUMP 09-selfcheck-dialog
-SHOT 09-selfcheck-dialog
---- selfcheck dialog texts
-القرآن الكريم
-إصلاح: متوقف
-﷽
-الفاتحة
-فارس عباد
-0:00
-0:00
-القارئ
-القرآن
-الأحاديث
-إصلاح: متوقف
-text="الأحاديث"
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="selfCheckReport">الفحص الذاتي: أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين · حُذف fares/005 · حُذف fares/009</string>
-    <int name="attempts" value="0" />
-</map>
-PROOF9 after 005=GONE 009=GONE
-ls: /data/data/com.instinct.quran2/files/quran/fares/005.enc: No such file or directory
-ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or directory
-12-26 09:56:45.534  5027  5027 I instinct.quran2: Using CollectorTypeCMC GC.
-12-26 09:56:45.534  5027  5027 W instinct.quran2: Unexpected CPU variant for x86: x86_64.
-12-26 09:56:45.534  5027  5027 W instinct.quran2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
-12-26 09:56:46.129  5027  5027 W ziparchive: Unable to open '/data/app/~~qlKdZWVmF7Pnb2k0f2pp1w==/com.instinct.quran2-JOnGEzJEPOTuT4aXHc3qWQ==/base.dm': No such file or directory
-12-26 09:56:46.129  5027  5027 W ziparchive: Unable to open '/data/app/~~qlKdZWVmF7Pnb2k0f2pp1w==/com.instinct.quran2-JOnGEzJEPOTuT4aXHc3qWQ==/base.dm': No such file or directory
-12-26 09:56:46.133  5027  5027 D nativeloader: Configuring clns-7 for other apk /data/app/~~qlKdZWVmF7Pnb2k0f2pp1w==/com.instinct.quran2-JOnGEzJEPOTuT4aXHc3qWQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~qlKdZWVmF7Pnb2k0f2pp1w==/com.instinct.quran2-JOnGEzJEPOTuT4aXHc3qWQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.instinct.quran2
-12-26 09:56:46.216   553  1389 I MediaSessionStack: addSession to bottom of stack | record: com.instinct.quran2/quran/8 (userId=0)
-12-26 09:56:46.218   553   990 D MediaSessionService: onSessionActiveStateChanged: record=com.instinct.quran2/quran/8 (userId=0) playbackState=null
-12-26 09:56:46.462   553   990 D CoreBackPreview: Window{c773886 u0 com.instinct.quran2/com.instinct.quran2.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@98ee174, mPriority=0, mIsAnimationCallback=false}
-12-26 09:56:46.782  5027  5032 I instinct.quran2: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
-12-26 09:56:47.055  5027  5032 I instinct.quran2: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
-12-26 09:56:47.404   553   579 W ziparchive: Unable to open '/data/app/~~qlKdZWVmF7Pnb2k0f2pp1w==/com.instinct.quran2-JOnGEzJEPOTuT4aXHc3qWQ==/base.dm': No such file or directory
-12-26 09:56:47.407   553   579 I ActivityTaskManager: Displayed com.instinct.quran2/.MainActivity for user 0: +2s74ms
-12-26 09:56:47.514   553   675 I ImeTracker: com.instinct.quran2:c5b264ef: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-12-26 09:56:47.595  1143  1143 I ImeTracker: com.instinct.quran2:c5b264ef: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
-12-26 09:56:47.618  1312  1312 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.instinct.quran2, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-12-26 09:56:47.624   553   990 W PackageConfigPersister: App-specific configuration not found for packageName: com.instinct.quran2 and userId: 0
-12-26 09:56:47.848   553   990 D CoreBackPreview: Window{3125311 u0 Splash Screen com.instinct.quran2 EXITING}: Setting back callback null
-12-26 09:56:47.851   553   990 W InputManager-JNI: Input channel object '3125311 Splash Screen com.instinct.quran2 (client)' was disposed without first being removed with the input manager!
-12-26 09:56:48.352  5027  5027 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-PUSHED proof9
-DONE-REPAIR
-START 2026-12-26T10:00:49Z
-job 8b13dddd351ce6fdef8ff97c160c98fd mode=probe
-=== fetch apk
-using the apk committed in the repo
-d8a5400ce237727e5d326f4ee8f64844  app.apk
--rw-r--r-- 1 runner runner 38356 Dec 26 10:00 app.apk
-=== sdk + avd
-yes: standard output: Broken pipe
-=== kvm
-ACCEL=-accel on
-=== boot emulator (guest internet needs the dns flag)
-BOOTED at 45s
-=== guest net check
-ping rc=1
-=== install
-install rc=0
-Performing Streamed Install
-Success
-=== PROBE app state
---- version
-    versionCode=80 minSdk=24 targetSdk=34
-    versionName=8.0
-      firstInstallTime=2026-12-26 10:02:37
---- data dir
-total 44
-drwx------   4 u0_a209 u0_a209        4096 2026-12-26 10:02 .
-drwxrwx--x 244 system  system        16384 2026-12-26 10:02 ..
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 10:02 cache
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 10:02 code_cache
---- files
-ls: /data/data/com.instinct.quran2/files: No such file or directory
---- files/quran
-ls: /data/data/com.instinct.quran2/files/quran: No such file or directory
---- shared_prefs
-ls: /data/data/com.instinct.quran2/shared_prefs: No such file or directory
---- jobscheduler
---- staging
-ls: /sdcard/Android/data/com.instinct.quran2/files/Music/staging: No such file or directory
-=== PROBE screens
-UIDUMP p1-home
-SHOT p1-home
---- HOME TEXTS
-القرآن الكريم
-إصلاح: متوقف
-﷽
-الفاتحة
-فارس عباد
-0:00
-0:00
-القارئ
-القرآن
-الأحاديث
-إصلاح: متوقف
-=== tap القارئ from the player home
-UIDUMP p3-reciter
-SHOT p3-reciter
---- p3-reciter TEXTS
-اختر القارئ
-فارس عباد
-عبد الباسط عبد الصمد
-back on player home
-=== tap الأحاديث from the player home
-UIDUMP p4-hadith
-SHOT p4-hadith
---- p4-hadith TEXTS
-الأحاديث
-كل دقيقة
-كل 5 دقائق
-كل 10 دقائق
-كل 15 دقيقة
-كل 30 دقيقة
-كل ساعة
-back on player home
-=== tap إصلاح from the player home
-UIDUMP p5-repair
-SHOT p5-repair
---- p5-repair TEXTS
-القرآن الكريم
-إصلاح: متوقف
-﷽
-الفاتحة
-فارس عباد
-0:00
-0:00
-القارئ
-القرآن
-الأحاديث
-إصلاح: متوقف
-back on player home
-=== tap تشخيص from the player home
-NOTFOUND تشخيص
-تشخيص NOT FOUND on the player home
-UIDUMP err-p6-diag
-=== tap القرآن -> the list screen
-UIDUMP p2-list
-SHOT p2-list
---- LIST TEXTS
-Slow-swipe up to show the Taskbar
-list surah rows in the hierarchy: 0
-NOTFOUND المشغل
-=== PROBE one-surah download
-NOTFOUND القرآن
-NOTFOUND القرآن
-no list yet - relaunching the app once
-LIST via relaunch
-tapped تنزيل
-stored now: 1
-dl poll 1 stored=1
-total 876
--rw------- 1 u0_a209 u0_a209 889316 2026-12-26 10:05 001.enc
-=== PROBE playback of surah 1
-t1 state=3 pos=1726 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t2 state=3 pos=4736 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t3 state=3 pos=7745 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t4 state=3 pos=10757 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t5 state=3 pos=13769 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t6 state=3 pos=16777 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t7 state=3 pos=19786 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-t8 state=3 pos=22795 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
-    quran com.instinct.quran2/quran/10 (userId=0)
-      ownerPid=4903, ownerUid=10209, userId=0
-      package=com.instinct.quran2
-      launchIntent=null
-      mediaButtonReceiver=null
-      active=true
-      flags=0
-      rating type=0
-      controllers: 4
-      state=PlaybackState {state=PLAYING(3), position=22795, buffered position=0, speed=1.0, updated=271217, actions=566, custom actions=[], active item id=-1, error=null}
-      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
-      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
-      metadata: size=2, description=الفاتحة, فارس عباد, null
-      queueTitle=null, size=0
-    BluetoothMediaBrowserService com.google.android.bluetooth/BluetoothMediaBrowserService/2 (userId=0)
-SHOT probe-player
-UIDUMP probe-player
-8
-PUSHED probe
-DONE-PROBE
+poll 1 stored=5/114
+poll 2 stored=13/114
+poll 3 stored=27/114
+poll 4 stored=47/114
+poll 5 stored=114/114
+LIBRARY READY fares 114
+PUSHED sweep-library-fares
+row 1 measured=1 name=الفاتحة state=3->3 pos=0->6794 PASS
+SHOT row-fares-1
+UIDUMP row-fares-1
+row 2 measured=2 name=البقرة state=3->3 pos=893->6913 PASS
+SHOT row-fares-2
+UIDUMP row-fares-2
+row 3 measured=3 name=آل عمران state=3->3 pos=0->5917 PASS
+SHOT row-fares-3
+UIDUMP row-fares-3
+row 4 measured=4 name=النساء state=3->3 pos=0->5981 PASS
+row 5 measured=5 name=المائدة state=3->3 pos=916->6942 PASS
+row 6 measured=6 name=الأنعام state=3->3 pos=0->5817 PASS
+row 7 measured=7 name=الأعراف state=3->3 pos=0->5987 PASS
+row 8 measured=8 name=الأنفال state=3->3 pos=0->6022 PASS
+row 9 measured=9 name=التوبة state=3->3 pos=847->6879 PASS
+row 10 measured=10 name=يونس state=3->3 pos=840->6863 PASS
+PUSHED sweep-fares-10
+row 11 measured=11 name=هود state=3->3 pos=909->6928 PASS
+row 12 measured=12 name=يوسف state=3->3 pos=965->6990 PASS
+row 13 measured=13 name=الرعد state=3->3 pos=0->5875 PASS
+row 14 measured=14 name=إبراهيم state=3->3 pos=0->5961 PASS
+row 15 measured=15 name=الحجر state=3->3 pos=0->5889 PASS
+SHOT row-fares-15
+UIDUMP row-fares-15
+row 16 measured=16 name=النحل state=3->3 pos=956->6976 PASS
+row 17 measured=17 name=الإسراء state=3->3 pos=0->5973 PASS
+row 18 measured=18 name=الكهف state=3->3 pos=922->7963 PASS
+row 19 measured=19 name=مريم state=3->3 pos=12->6035 PASS
+row 20 measured=20 name=طه state=3->3 pos=0->5887 PASS
+PUSHED sweep-fares-20
+row 21 measured=21 name=الأنبياء state=3->3 pos=0->6010 PASS
+row 22 measured=22 name=الحج state=3->3 pos=0->6004 PASS
+row 23 measured=23 name=المؤمنون state=3->3 pos=0->5863 PASS
+row 24 measured=24 name=النور state=3->3 pos=13->6041 PASS
+row 25 measured=25 name=الفرقان state=3->3 pos=0->6014 PASS
+row 26 measured=26 name=الشعراء state=3->3 pos=0->5955 PASS
+row 27 measured=27 name=النمل state=3->3 pos=54->6093 PASS
+row 28 measured=28 name=القصص state=3->3 pos=29->6052 PASS
+row 29 measured=29 name=العنكبوت state=3->3 pos=0->5809 PASS
+row 30 measured=30 name=الروم state=3->3 pos=25->6060 PASS
+SHOT row-fares-30
+UIDUMP row-fares-30
+PUSHED sweep-fares-30
+row 31 measured=31 name=لقمان state=3->3 pos=0->6958 PASS
+row 32 measured=32 name=السجدة state=3->3 pos=720->6743 PASS
+row 33 measured=33 name=الأحزاب state=3->3 pos=0->5998 PASS
+row 34 measured=34 name=سبأ state=3->3 pos=0->5960 PASS
+row 35 measured=35 name=فاطر state=3->3 pos=0->5976 PASS
+row 36 measured=36 name=يس state=3->3 pos=0->5876 PASS
+row 37 measured=37 name=الصافات state=3->3 pos=0->6006 PASS
+row 38 measured=38 name=ص state=3->3 pos=0->6017 PASS
+row 39 measured=39 name=الزمر state=3->3 pos=0->5926 PASS
+row 40 measured=40 name=غافر state=3->3 pos=0->6033 PASS
+PUSHED sweep-fares-40
+row 41 measured=41 name=فصلت state=3->3 pos=0->5877 PASS
+row 42 measured=42 name=الشورى state=3->3 pos=0->5768 PASS
+row 43 measured=43 name=الزخرف state=3->3 pos=0->5931 PASS
+row 44 measured=44 name=الدخان state=3->3 pos=880->6908 PASS
+row 45 measured=45 name=الجاثية state=3->3 pos=1003->7028 PASS
+SHOT row-fares-45
+UIDUMP row-fares-45
+row 46 measured=46 name=الأحقاف state=3->3 pos=0->5992 PASS
+row 47 measured=47 name=محمد state=3->3 pos=713->6735 PASS
+row 48 measured=48 name=الفتح state=3->3 pos=0->6001 PASS
+row 49 measured=49 name=الحجرات state=3->3 pos=3->7047 PASS
+row 50 measured=50 name=ق state=3->3 pos=0->6944 PASS
+PUSHED sweep-fares-50
+row 51 measured=51 name=الذاريات state=3->3 pos=818->6837 PASS
+row 52 measured=52 name=الطور state=3->3 pos=820->6837 PASS
+row 53 measured=53 name=النجم state=3->3 pos=0->6947 PASS
+row 54 measured=54 name=القمر state=3->3 pos=777->6803 PASS
+row 55 measured=55 name=الرحمن state=3->3 pos=943->6974 PASS
+row 56 measured=56 name=الواقعة state=3->3 pos=737->6761 PASS
+row 57 measured=57 name=الحديد state=3->3 pos=0->6777 PASS
+row 58 measured=58 name=المجادلة state=3->3 pos=0->6946 PASS
+row 59 measured=59 name=الحشر state=3->3 pos=1017->7037 PASS
+row 60 measured=60 name=الممتحنة state=3->3 pos=827->6851 PASS
+SHOT row-fares-60
+UIDUMP row-fares-60
+PUSHED sweep-fares-60
+row 61 measured=61 name=الصف state=3->3 pos=925->6949 PASS
+row 62 measured=62 name=الجمعة state=3->3 pos=1015->7039 PASS
+row 63 measured=63 name=المنافقون state=3->3 pos=906->6941 PASS
+row 64 measured=64 name=التغابن state=3->3 pos=975->6994 PASS
+row 65 measured=65 name=الطلاق state=3->3 pos=841->6863 PASS
+row 66 measured=66 name=التحريم state=3->3 pos=959->6992 PASS
+row 67 measured=67 name=الملك state=3->3 pos=832->6868 PASS
+row 68 measured=68 name=القلم state=3->3 pos=11->7032 PASS
+row 69 measured=69 name=الحاقة state=3->3 pos=969->6991 PASS
+row 70 measured=70 name=المعارج state=3->3 pos=848->6867 PASS
+PUSHED sweep-fares-70
+row 71 measured=71 name=نوح state=3->3 pos=971->6998 PASS
+row 72 measured=72 name=الجن state=3->3 pos=942->6973 PASS
+row 73 measured=73 name=المزمل state=3->3 pos=926->6953 PASS
+row 74 measured=74 name=المدثر state=3->3 pos=867->6893 PASS
+row 75 measured=75 name=القيامة state=3->3 pos=806->6835 PASS
+SHOT row-fares-75
+UIDUMP row-fares-75
+row 76 measured=76 name=الإنسان state=3->3 pos=950->6974 PASS
+row 77 measured=77 name=المرسلات state=3->3 pos=883->6905 PASS
+row 78 measured=78 name=النبأ state=3->3 pos=758->6781 PASS
+row 79 measured=79 name=النازعات state=3->3 pos=857->6877 PASS
+row 80 measured=80 name=عبس state=3->3 pos=660->6692 PASS
+PUSHED sweep-fares-80
+row 81 measured=81 name=التكوير state=3->3 pos=982->6996 PASS
+row 82 measured=82 name=الانفطار state=3->3 pos=360->6385 PASS
+row 83 measured=83 name=المطففين state=3->3 pos=950->6974 PASS
+row 84 measured=84 name=الانشقاق state=3->3 pos=1002->7030 PASS
+row 85 measured=85 name=البروج state=3->3 pos=689->6724 PASS
+row 86 measured=86 name=الطارق state=3->3 pos=624->6652 PASS
+row 87 measured=87 name=الأعلى state=3->3 pos=980->6995 PASS
+row 88 measured=88 name=الغاشية state=3->3 pos=930->6963 PASS
+row 89 measured=89 name=الفجر state=3->3 pos=695->6729 PASS
+row 90 measured=90 name=البلد state=3->3 pos=841->6861 PASS
+SHOT row-fares-90
+UIDUMP row-fares-90
+PUSHED sweep-fares-90
+row 91 measured=91 name=الشمس state=3->3 pos=527->6558 PASS
+row 92 measured=92 name=الليل state=3->3 pos=608->6629 PASS
+row 93 measured=93 name=الضحى state=3->3 pos=668->6690 PASS
+row 94 measured=94 name=الشرح state=3->3 pos=706->6738 PASS
+row 95 measured=95 name=التين state=3->3 pos=820->6849 PASS
+row 96 measured=96 name=العلق state=3->3 pos=827->6857 PASS
+row 97 measured=97 name=القدر state=3->3 pos=689->6721 PASS
+row 98 measured=98 name=البينة state=3->3 pos=778->6812 PASS
+row 99 measured=99 name=الزلزلة state=3->3 pos=682->6716 PASS
+row 100 measured=100 name=العاديات state=3->3 pos=723->6749 PASS
+PUSHED sweep-fares-100
+row 101 measured=101 name=القارعة state=3->3 pos=955->6993 PASS
+row 102 measured=102 name=التكاثر state=3->3 pos=883->6903 PASS
+row 103 measured=103 name=العصر state=3->3 pos=781->6805 PASS
+row 104 measured=104 name=الهمزة state=3->3 pos=615->6634 PASS
+row 105 measured=105 name=الفيل state=3->3 pos=591->6612 PASS
+SHOT row-fares-105
+UIDUMP row-fares-105
+row 106 measured=106 name=قريش state=3->3 pos=816->6844 PASS
+row 107 measured=107 name=الماعون state=3->3 pos=851->6879 PASS
+row 108 measured=108 name=الكوثر state=3->3 pos=613->6642 PASS
+row 109 measured=109 name=الكافرون state=3->3 pos=675->6715 PASS
+row 110 measured=110 name=النصر state=3->3 pos=836->6861 PASS
+PUSHED sweep-fares-110
+row 111 measured=111 name=المسد state=3->3 pos=944->6972 PASS
+row 112 measured=112 name=الإخلاص state=3->3 pos=884->6902 PASS
+row 113 measured=113 name=الفلق state=3->3 pos=864->6892 PASS
+row 114 measured=114 name=الناس state=3->3 pos=859->6882 PASS
+SHOT row-fares-114
+UIDUMP row-fares-114
+SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
+PUSHED sweep-done-fares
+DONE-SWEEP-fares

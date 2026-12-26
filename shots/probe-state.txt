@@ -1,13 +1,13 @@
 --- version
     versionCode=80 minSdk=24 targetSdk=34
     versionName=8.0
-      firstInstallTime=2026-12-26 10:02:37
+      firstInstallTime=2026-12-26 09:37:26
 --- data dir
 total 44
-drwx------   4 u0_a209 u0_a209        4096 2026-12-26 10:02 .
-drwxrwx--x 244 system  system        16384 2026-12-26 10:02 ..
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 10:02 cache
-drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 10:02 code_cache
+drwx------   4 u0_a209 u0_a209        4096 2026-12-26 09:37 .
+drwxrwx--x 244 system  system        16384 2026-12-26 09:37 ..
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:37 cache
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:37 code_cache
 --- files
 ls: /data/data/com.instinct.quran2/files: No such file or directory
 --- files/quran
