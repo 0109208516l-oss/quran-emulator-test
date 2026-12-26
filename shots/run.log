@@ -32337,3 +32337,56 @@ screen off: state= pos=
 --- notification while the screen was off:
 SHOT n5-screen-on
 PUSHED notif2
+START 2026-12-26T16:40:37Z
+job 46fcf19b7d570b2af9e00f0b6ffe4acd mode=notif2
+=== fetch apk
+using the apk committed in the repo
+c2c5296039509772b4be513642c267bd  app.apk
+-rw-r--r-- 1 runner runner 48076 Dec 26 16:40 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== NOTIF2: download visible in the shade, then playback with the screen off
+wm: Physical size: 1080x2400 / Physical density: 160
+Override density: 480
+notif permission: POST_NOTIFICATIONS: granted=true
+LIST via القرآن
+stored after 10s: 0
+SHOT n1-shade-early
+--- notification early:
+    NotificationRecord(0x0e2211a3: pkg=com.instinct.quran2 user=UserHandle{0} id=12 tag=null importance=4 key=0|com.instinct.quran2|12|null|10209: Notification(channel=dl3 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=progress vis=PRIVATE))
+SHOT n2-shade-later
+--- notification later:
+    NotificationRecord(0x00a2d5ae: pkg=com.instinct.quran2 user=UserHandle{0} id=12 tag=null importance=4 key=0|com.instinct.quran2|12|null|10209: Notification(channel=dl3 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=progress vis=PRIVATE))
+stored after 50s: 0
+=== playback with the screen off: one surah first, then state before and after
+001.raw bytes: 889291
+SHOT n3-player
+--- media, screen on:
+      state=PlaybackState {state=PLAYING(3), position=7947, buffered position=0, speed=1.0, updated=188928, actions=566, custom actions=[], active item id=-1, error=null}
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=25529, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=25579, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=27448, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=28040, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+screen on: state= pos=
+SHOT n4-screen-off
+--- media, screen off:
+      state=PlaybackState {state=PLAYING(3), position=38978, buffered position=0, speed=1.0, updated=220050, actions=566, custom actions=[], active item id=-1, error=null}
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=25529, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=25579, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=27448, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=28040, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+screen off: state= pos=
+--- notification while the screen was off:
+SHOT n5-screen-on
