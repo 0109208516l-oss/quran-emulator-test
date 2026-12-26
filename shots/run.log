@@ -31405,8 +31405,8 @@ UIDUMP probe-player
 8
 PUSHED probe
 DONE-PROBE
-START 2026-12-26T09:51:10Z
-job 8b13dddd351ce6fdef8ff97c160c98fd mode=repair
+START 2026-12-26T09:51:19Z
+job 8b13dddd351ce6fdef8ff97c160c98fd mode=probe
 === fetch apk
 using the apk committed in the repo
 d8a5400ce237727e5d326f4ee8f64844  app.apk
@@ -31423,56 +31423,124 @@ ping rc=1
 install rc=0
 Performing Streamed Install
 Success
-LIST via القرآن
-UIDUMP list-before-download
-UIDUMP dl-dialog
-SHOT dl-dialog
-NOTFOUND ابدأ
-NO ابدأ BUTTON - continuing, the download may already have started
-DOWNLOAD STARTED for fares
-SHOT dl-started
-prep 1 stored=2
-prep 2 stored=3
-prep 3 stored=4
-prep 4 stored=5
-prep 5 stored=7
-prep 6 stored=9
-prep 7 stored=11
-prep 8 stored=15
-prep stopped with 18 stored
---- repair prefs:
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="broken" value="0" />
-    <string name="scheduleError">none</string>
-    <string name="scheduleResult">1</string>
-    <long name="lastRun" value="1798278807951" />
-    <boolean name="armed" value="true" />
-    <int name="sound" value="1" />
-    <int name="missing" value="113" />
-    <int name="checked" value="1" />
-    <int name="fixed" value="0" />
-    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
-    <int name="unrepaired" value="0" />
-</map>
---- jobscheduler grep:
-    <0>com.instinct.quran2::timeout-reg:
-    <0>com.instinct.quran2::.schedulePersisted():
-    <0>com.instinct.quran2::anr:
-    <0>com.instinct.quran2::timeout-total:
-  JOB #u0a209/4207: e720268 com.instinct.quran2/.RepairJob
-    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
-    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
-      Service: com.instinct.quran2/.RepairJob
-    JobStatus{e720268 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h58m15s138ms:+23h58m15s138ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64897051
-    10209:com.instinct.quran2=false
-    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
-    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
-    TopAppTimer{<0>com.instinct.quran2} started at 58840 (143082ms ago)
-      com.instinct.quran2.MainActivity
-      <0>com.instinct.quran2
-  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
-  10209: {com.instinct.quran2}
-  u0a209 / com.instinct.quran2:
-        -1m44s834ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -1m44s265ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+=== PROBE app state
+--- version
+    versionCode=80 minSdk=24 targetSdk=34
+    versionName=8.0
+      firstInstallTime=2026-12-26 09:52:54
+--- data dir
+total 44
+drwx------   4 u0_a209 u0_a209        4096 2026-12-26 09:52 .
+drwxrwx--x 244 system  system        16384 2026-12-26 09:52 ..
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:52 cache
+drwxrws--x   2 u0_a209 u0_a209_cache  4096 2026-12-26 09:52 code_cache
+--- files
+ls: /data/data/com.instinct.quran2/files: No such file or directory
+--- files/quran
+ls: /data/data/com.instinct.quran2/files/quran: No such file or directory
+--- shared_prefs
+ls: /data/data/com.instinct.quran2/shared_prefs: No such file or directory
+--- jobscheduler
+--- staging
+ls: /sdcard/Android/data/com.instinct.quran2/files/Music/staging: No such file or directory
+=== PROBE screens
+UIDUMP p1-home
+SHOT p1-home
+--- HOME TEXTS
+القرآن الكريم
+إصلاح: متوقف
+﷽
+الفاتحة
+فارس عباد
+0:00
+0:00
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+=== tap القارئ from the player home
+UIDUMP p3-reciter
+SHOT p3-reciter
+--- p3-reciter TEXTS
+اختر القارئ
+فارس عباد
+عبد الباسط عبد الصمد
+back on player home
+=== tap الأحاديث from the player home
+UIDUMP p4-hadith
+SHOT p4-hadith
+--- p4-hadith TEXTS
+الأحاديث
+كل دقيقة
+كل 5 دقائق
+كل 10 دقائق
+كل 15 دقيقة
+كل 30 دقيقة
+كل ساعة
+back on player home
+=== tap إصلاح from the player home
+UIDUMP p5-repair
+SHOT p5-repair
+--- p5-repair TEXTS
+القرآن الكريم
+إصلاح: متوقف
+﷽
+الفاتحة
+فارس عباد
+0:00
+0:00
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+back on player home
+=== tap تشخيص from the player home
+NOTFOUND تشخيص
+تشخيص NOT FOUND on the player home
+UIDUMP err-p6-diag
+=== tap القرآن -> the list screen
+UIDUMP p2-list
+SHOT p2-list
+--- LIST TEXTS
+Slow-swipe up to show the Taskbar
+list surah rows in the hierarchy: 0
+NOTFOUND المشغل
+=== PROBE one-surah download
+NOTFOUND القرآن
+NOTFOUND القرآن
+no list yet - relaunching the app once
+LIST via relaunch
+tapped تنزيل
+stored now: 1
+dl poll 1 stored=1
+total 876
+-rw------- 1 u0_a209 u0_a209 889316 2026-12-26 09:55 001.enc
+=== PROBE playback of surah 1
+t1 state=3 pos=1750 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t2 state=3 pos=4756 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t3 state=3 pos=7766 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t4 state=3 pos=10774 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t5 state=3 pos=13782 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t6 state=3 pos=16789 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t7 state=3 pos=19798 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+t8 state=3 pos=22806 meta=[metadata: size=2, description=الفاتحة, فارس عباد, null]
+    quran com.instinct.quran2/quran/10 (userId=0)
+      ownerPid=4901, ownerUid=10209, userId=0
+      package=com.instinct.quran2
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 4
+      state=PlaybackState {state=PLAYING(3), position=22806, buffered position=0, speed=1.0, updated=263235, actions=566, custom actions=[], active item id=-1, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+      queueTitle=null, size=0
+    BluetoothMediaBrowserService com.google.android.bluetooth/BluetoothMediaBrowserService/2 (userId=0)
+SHOT probe-player
+UIDUMP probe-player
+8
+PUSHED probe
+DONE-PROBE
