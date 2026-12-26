@@ -29874,3 +29874,41 @@ DONE-REPAIR
 START 2026-12-26T00:48:16Z
 job 28cca916718a0e5d2c8ade39d10049a2 mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-26T00:49:07Z
+job 28cca916718a0e5d2c8ade39d10049a2 mode=sweep-fares
+=== fetch apk
+using the apk committed in the repo
+0806c2d0bf266d2720fc5d305ee3a114  app.apk
+-rw-r--r-- 1 runner runner 31793 Dec 26 00:49 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SWEEP fares (فارس عباد)
+PLAYER already
+NOTFOUND القارئ
+RECITER BUTTON MISSING
+reciter not set, continuing with whatever is selected
+PLAYER already
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+poll 1 stored=5/114
+poll 2 stored=15/114
+poll 3 stored=28/114
+poll 4 stored=54/114
+poll 5 stored=114/114
+LIBRARY READY fares 114
