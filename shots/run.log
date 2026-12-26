@@ -30687,3 +30687,4 @@ cat: /data/data/com.instinct.quran2/shared_prefs/hadith.xml: No such file or dir
 HADITH alarms before kill: 0
 HADITH alarms after kill: 0
 HADITH alarms after relaunch: 0
+PUSHED probe-bg
