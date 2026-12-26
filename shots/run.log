@@ -29315,3 +29315,73 @@ SHOT 08-repair-dialog
 NOTFOUND المشغل
 PLAYER via relaunch
 text="إصلاح: متوقف"
+PUSHED proof8
+=== PROOF 9: startup self-check
+PROOF9 before 005=59152260 009=52558420
+40+0 records in
+40+0 records out
+40 bytes (40 B) copied, 0.001 s, 39 K/s
+64+0 records in
+64+0 records out
+64 bytes (64 B) copied, 0.001 s, 63 K/s
+PROOF9 corrupted 005=59152260 009=52558420
+PROOF9 uid=10209
+total 48
+drwxrwx--x 2 u0_a209 u0_a209 4096 2026-12-26 00:24 .
+drwx------ 6 u0_a209 u0_a209 4096 2026-12-26 00:15 ..
+-rw-rw---- 1 u0_a209 u0_a209 2204 2026-12-26 00:18 lib.xml
+-rw-rw---- 1 u0_a209 u0_a209  147 2026-12-26 00:15 quran.xml
+-rw-rw---- 1 u0_a209 u0_a209  587 2026-12-26 00:24 repair.xml
+-rw-rw---- 1 u0_a209 u0_a209  198 2026-12-26 00:24 selfcheck.xml
+/tmp/selfcheck.xml: 1 file pushed, 0 skipped. 2.2 MB/s (108 bytes in 0.000s)
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="attempts" value="2" />
+</map>
+PLAYER already
+NOTFOUND تشخيص
+UIDUMP 09-selfcheck-dialog
+SHOT 09-selfcheck-dialog
+--- selfcheck dialog texts
+القرآن الكريم
+مؤقت النوم
+﷽
+الفاتحة
+فارس عباد
+0:00
+◀
+▶
+▶
+القارئ
+القرآن
+الأحاديث
+إصلاح: متوقف
+text="الأحاديث"
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="selfCheckReport">الفحص الذاتي: أُعيدت الحالة إلى وضع نظيف بعد إقلاعين غير مكتملين · حُذف fares/005 · حُذف fares/009</string>
+    <int name="attempts" value="0" />
+</map>
+PROOF9 after 005=GONE 009=GONE
+ls: /data/data/com.instinct.quran2/files/quran/fares/005.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/009.enc: No such file or directory
+12-26 00:25:14.733   561  1809 W JobScheduler: Job didn't exist in JobStore: 926b9c2 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:15.639   561  1825 W JobScheduler: Job didn't exist in JobStore: 389f609 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:16.538   561  1825 W JobScheduler: Job didn't exist in JobStore: aa2b83c #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:17.451   561  1809 W JobScheduler: Job didn't exist in JobStore: a87a4b #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:18.391   561  1728 W JobScheduler: Job didn't exist in JobStore: e90b2e6 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:19.329   561  1809 W JobScheduler: Job didn't exist in JobStore: d1f7379 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:20.294   561   638 W JobScheduler: Job didn't exist in JobStore: cf08c3b #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:21.232   561  1809 W JobScheduler: Job didn't exist in JobStore: b738eed #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:22.134   561  1825 W JobScheduler: Job didn't exist in JobStore: 5c3ac0f #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:23.036   561  1825 W JobScheduler: Job didn't exist in JobStore: ad27a #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:23.934   561  1809 W JobScheduler: Job didn't exist in JobStore: 6ce9021 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:24.850   561  1825 W JobScheduler: Job didn't exist in JobStore: 9054b34 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:25.759   561  1809 W JobScheduler: Job didn't exist in JobStore: 36083a3 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:26.666   561  1825 W JobScheduler: Job didn't exist in JobStore: b32cccc #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:27.387  6298  6298 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
+12-26 00:25:27.574   561   638 W JobScheduler: Job didn't exist in JobStore: ff0c41b #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:28.465   561   638 W JobScheduler: Job didn't exist in JobStore: d71a2f6 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:29.357   561  1825 W JobScheduler: Job didn't exist in JobStore: e2707cd #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:30.283   561   638 W JobScheduler: Job didn't exist in JobStore: 17037d0 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:25:31.217   561  1809 W JobScheduler: Job didn't exist in JobStore: 1fd15da #u0a209/4207 com.instinct.quran2/.RepairJob
