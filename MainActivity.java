@@ -194,10 +194,200 @@ public class MainActivity extends Activity {
         setContentView(v);
     }
 
+    // ---------------- the mushaf: reading, pages, search ----------------
+
+    static final int PAPER_BG = 0xFFF6EFE2;
+    static final int PAPER_TXT = 0xFF241C14;
+    static final int PAPER_DIM = 0xFF6B5B45;
+
+    int readMode = 0;              // 0 = by surah, 1 = by page
+    int readSura = 1, readPage = 1;
+    int readSp = 22;
+    boolean paper = false;
+    TextView readerBody;
+    TextView readerTitle;
+    ScrollView readerScroll;
+
+    int rbg() { return paper ? PAPER_BG : BG; }
+    int rtx() { return paper ? PAPER_TXT : TXT; }
+    int rdim() { return paper ? PAPER_DIM : DIM; }
+    int raccent() { return paper ? 0xFF8A6A22 : GOLD; }
+
+    Button rbtn(String label, boolean filled) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(12);
+        b.setAllCaps(false);
+        b.setTextColor(filled ? (paper ? 0xFFFFFFFF : 0xFF120D05) : rtx());
+        b.setBackground(box(filled ? raccent() : 0x00000000, raccent(), 14));
+        b.setPadding(4, 8, 4, 8);
+        return b;
+    }
+
+    void openReader() {
+        SharedPreferences p = getSharedPreferences("read", MODE_PRIVATE);
+        readMode = p.getInt("mode", 0);
+        readSura = p.getInt("sura", 1);
+        readPage = p.getInt("page", 1);
+        readSp = p.getInt("sp", 22);
+        paper = p.getBoolean("paper", false);
+        showReader();
+    }
+
+    void saveReaderPos() {
+        getSharedPreferences("read", MODE_PRIVATE).edit()
+                .putInt("mode", readMode).putInt("sura", readSura)
+                .putInt("page", readPage).putInt("sp", readSp)
+                .putBoolean("paper", paper).apply();
+    }
+
+    void showReader() {
+        QuranText.load(this);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(rbg());
+        page.setPadding(12, 10, 12, 10);
+
+        readerTitle = tv("", 18, raccent(), true);
+        page.addView(readerTitle, lp(-1, -2));
+
+        LinearLayout r1 = row(4);
+        Button modeBtn = rbtn(readMode == 0 ? "سورة" : "صفحة", false);
+        Button search = rbtn("بحث", false);
+        Button night = rbtn(paper ? "ليلي" : "نهاري", false);
+        Button back = rbtn("رجوع", false);
+        modeBtn.setOnClickListener(v -> { readMode = 1 - readMode; showReader(); });
+        search.setOnClickListener(v -> readerSearch());
+        night.setOnClickListener(v -> { paper = !paper; saveReaderPos(); showReader(); });
+        back.setOnClickListener(v -> showHome());
+        r1.addView(modeBtn, lp(0, -2, 1));
+        r1.addView(search, lp(0, -2, 1));
+        r1.addView(night, lp(0, -2, 1));
+        r1.addView(back, lp(0, -2, 1));
+        page.addView(r1, lp(-1, -2));
+
+        LinearLayout r2 = row(4);
+        Button smaller = rbtn("أ-", false);
+        Button bigger = rbtn("أ+", false);
+        Button prev = rbtn("السابق", false);
+        Button next = rbtn("التالي", false);
+        smaller.setOnClickListener(v -> { readSp = Math.max(14, readSp - 2); renderReader(); });
+        bigger.setOnClickListener(v -> { readSp = Math.min(40, readSp + 2); renderReader(); });
+        prev.setOnClickListener(v -> { stepRead(-1); });
+        next.setOnClickListener(v -> { stepRead(1); });
+        r2.addView(smaller, lp(0, -2, 1));
+        r2.addView(bigger, lp(0, -2, 1));
+        r2.addView(prev, lp(0, -2, 1));
+        r2.addView(next, lp(0, -2, 1));
+        page.addView(r2, lp(-1, -2));
+
+        readerScroll = new ScrollView(this);
+        readerBody = new TextView(this);
+        readerBody.setTextDirection(View.TEXT_DIRECTION_RTL);
+        readerBody.setGravity(Gravity.RIGHT);
+        readerBody.setLineSpacing(dp(10), 1.0f);
+        readerBody.setPadding(dp(4), dp(8), dp(4), dp(8));
+        readerScroll.addView(readerBody);
+        page.addView(readerScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        LinearLayout r3 = row(2);
+        Button listen = rbtn("اسمع السورة", true);
+        listen.setOnClickListener(v -> {
+            final int s = readSura;
+            showHome();
+            ui.postDelayed(() -> play(s), 300);
+        });
+        r3.addView(listen, lp(0, -2, 1));
+        page.addView(r3, lp(-1, -2));
+
+        TextView credit = tv("النص: مشروع تنزيل — tanzil.net", 10, rdim(), false);
+        page.addView(credit, lp(-1, -2));
+
+        setBody(page);
+        renderReader();
+    }
+
+    void stepRead(int dir) {
+        if (readMode == 0) {
+            readSura = Math.max(1, Math.min(114, readSura + dir));
+        } else {
+            readPage = Math.max(1, Math.min(QuranText.PAGES, readPage + dir));
+        }
+        renderReader();
+    }
+
+    void renderReader() {
+        QuranText.load(this);
+        if (readMode == 0) {
+            readSura = Math.max(1, Math.min(114, readSura));
+            readerTitle.setText("سورة " + Surahs.name(readSura));
+            readerBody.setText(QuranText.surahBody(readSura, true));
+        } else {
+            readPage = Math.max(1, Math.min(QuranText.PAGES, readPage));
+            readerTitle.setText("صفحة " + QuranText.arabicNum(readPage)
+                    + " من " + QuranText.arabicNum(QuranText.PAGES));
+            readerBody.setText(QuranText.pageBody(readPage));
+        }
+        readerBody.setTextSize(readSp);
+        readerBody.setTextColor(rtx());
+        saveReaderPos();
+        if (readerScroll != null) readerScroll.scrollTo(0, 0);
+    }
+
+    void readerSearch() {
+        android.widget.EditText in = new android.widget.EditText(this);
+        in.setHint("ابحث في القرآن");
+        in.setTextDirection(View.TEXT_DIRECTION_RTL);
+        in.setTextSize(16);
+        new AlertDialog.Builder(this)
+                .setTitle("بحث في المصحف")
+                .setView(in)
+                .setPositiveButton("ابحث", (d, w) -> runSearch(in.getText().toString()))
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
+
+    void runSearch(String query) {
+        final java.util.List<Integer> hits = QuranText.search(query, 60);
+        if (hits.isEmpty()) {
+            Toast.makeText(this, "لا نتائج", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] items = new String[hits.size()];
+        for (int i = 0; i < hits.size(); i++) {
+            int idx = hits.get(i);
+            String t = QuranText.text(idx);
+            if (t.length() > 70) t = t.substring(0, 70) + "…";
+            items[i] = QuranText.arabicNum(QuranText.sura(idx)) + ":" + QuranText.arabicNum(QuranText.aya(idx))
+                    + " — " + t;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("نتائج البحث: " + hits.size())
+                .setItems(items, (d, which) -> {
+                    int idx = hits.get(which);
+                    readMode = 0;
+                    readSura = QuranText.sura(idx);
+                    saveReaderPos();
+                    showReader();
+                })
+                .show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (readerBody != null) {
+            showHome();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     // ---------------- screens ----------------
 
     void showHome() {
         onList = false;
+        readerBody = null;
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
@@ -255,6 +445,12 @@ public class MainActivity extends Activity {
         controls.addView(playView, lp(0, dp(88), 1));
         controls.addView(next, lp(0, dp(88), 1));
         root.addView(controls, lp(-1, -2));
+
+        LinearLayout g0 = row(1);
+        Button mushaf = btn("المصحف", true);
+        mushaf.setOnClickListener(v -> openReader());
+        g0.addView(mushaf, lp(0, -2, 1));
+        root.addView(g0, lp(-1, -2));
 
         LinearLayout g1 = row(2);
         Button rec = btn("القارئ", false);
