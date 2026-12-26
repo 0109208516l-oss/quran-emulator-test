@@ -1155,6 +1155,8 @@ if [ "$MODE" = "notif2" ]; then
   echo "wm: $(adb shell wm size | tr -d '\r') / $(adb shell wm density | tr -d '\r')"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
   adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  # whitelist it first: otherwise the battery dialog opens over the player and eats the play request
+  adb shell dumpsys deviceidle whitelist +$PKG >/dev/null 2>&1
   echo "notif permission: $(adb shell dumpsys package $PKG | grep -m1 -o 'POST_NOTIFICATIONS: granted=[a-z]*')"
   launch_home
   open_list || true
@@ -1182,6 +1184,11 @@ if [ "$MODE" = "notif2" ]; then
     [ "${sz:-0}" -gt 300000 ] && break
     sleep 6
   done
+  adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
+  sleep 7
+  tap_text "Allow" >/dev/null 2>&1 || tap_text "السماح" >/dev/null 2>&1
+  sleep 2
+  # if a dialog swallowed the first request, ask again now that the screen is clear
   adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
   sleep 9
   shot n3-player
