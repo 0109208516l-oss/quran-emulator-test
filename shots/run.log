@@ -29393,3 +29393,69 @@ NO MODE REQUESTED - exiting without touching the emulator
 START 2026-12-26T00:27:41Z
 job 9d7266fe5d87240cd144f0a4507eca55 mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-26T00:31:31Z
+job 9d7266fe5d87240cd144f0a4507eca55 mode=repair
+=== fetch apk
+using the apk committed in the repo
+85b2f110079a66eaa2e2258adc6400d7  app.apk
+-rw-r--r-- 1 runner runner 31797 Dec 26 00:31 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+prep 1 stored=5
+prep 2 stored=9
+prep 3 stored=15
+prep stopped with 27 stored
+--- repair prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798245218761" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="1" />
+    <int name="missing" value="113" />
+    <int name="checked" value="1" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 1 · سليمة: 1 · تالفة: 0 · أُصلح: 0 · ناقصة: 113</string>
+    <int name="unrepaired" value="0" />
+</map>
+--- jobscheduler grep:
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 2ef96f com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{2ef96f #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=+11h59m2s782ms:+23h59m2s782ms NET PERIODIC satisfied:0x13600000 unsatisfied:0x80000000}: 64879240
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 44543 (91922ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -57s214ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -56s971ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
