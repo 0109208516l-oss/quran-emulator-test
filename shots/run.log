@@ -30578,3 +30578,57 @@ UIDUMP row-basit-114
 SWEEP basit done: PASS=114 FAIL=0 failed_surahs=[]
 PUSHED sweep-done-basit
 DONE-SWEEP-basit
+START 2026-12-26T04:11:21Z
+job d12d3c308163adac2c3d2c486b5b8501 mode=probe-bg
+=== fetch apk
+using the apk committed in the repo
+2197bde990b6bf9b54db1ff534ca27bd  app.apk
+-rw-r--r-- 1 runner runner 31917 Dec 26 04:11 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== PROBE-BG: playing while downloading, playback in the background, reminders after a kill
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+DLPLAY surah3 state=3 name=آل عمران pos=1810->13855 stored=5 raw=[metadata: size=2, description=آل عمران, فارس عباد, null]
+DLPLAY queue still running: 
+BG home state=3->3 pos=18900->38946
+BG screenoff state=3->3 pos=41917->71987
+BG back state=3 pos=79844
+  Media button session is com.instinct.quran2/quran/8 (userId=0)
+  Sessions Stack - have 6 sessions:
+    quran com.instinct.quran2/quran/8 (userId=0)
+      ownerPid=4348, ownerUid=10209, userId=0
+      package=com.instinct.quran2
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 4
+--
+  uid=10209 packages=com.instinct.quran2 
+Media session config:
+  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]
+  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]
+--- hadith prefs before the kill
+cat: /data/data/com.instinct.quran2/shared_prefs/hadith.xml: No such file or directory
+HADITH alarms before kill: 0
+HADITH alarms after kill: 0
+HADITH alarms after relaunch: 0

@@ -1,0 +1,1 @@
+cat: /data/data/com.instinct.quran2/shared_prefs/hadith.xml: No such file or directory
