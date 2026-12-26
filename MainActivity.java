@@ -326,13 +326,14 @@ public class MainActivity extends Activity {
         for (int n = 1; n <= Surahs.COUNT; n++) {
             LinearLayout line = row(4);
             final int num = n;
-            TextView label = tv(n + ". " + Surahs.name(n) + " — غير محمّلة", 14, TXT, false);
-            label.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            TextView label = tv(n + ". " + Surahs.name(n) + " — غير محمّلة", 15, TXT, false);
+            // the name sits at the right edge of the row, the download button at the left edge
+            label.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
             Button dl = btn("تنزيل", false);
             dl.setOnClickListener(v -> downloadOne(num));
             label.setOnClickListener(v -> play(num));
-            line.addView(label, lp(0, -2, 3));
             line.addView(dl, lp(0, -2, 1));
+            line.addView(label, lp(0, -2, 3));
             rowsBox.addView(line, lp(-1, -2));
             rowLabel.add(label);
             rowButton.add(dl);
