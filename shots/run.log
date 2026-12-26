@@ -29955,3 +29955,14 @@ row 29 measured=29 name=العنكبوت state=3->3 pos=0->6942 PASS
 row 30 measured=30 name=الروم state=3->3 pos=0->6997 PASS
 SHOT row-fares-30
 UIDUMP row-fares-30
+PUSHED sweep-fares-30
+row 31 measured=31 name=لقمان state=3->3 pos=970->6987 PASS
+row 32 measured=32 name=السجدة state=3->3 pos=964->6976 PASS
+row 33 measured=33 name=الأحزاب state=3->3 pos=0->5984 PASS
+row 34 measured=34 name=سبأ state=3->3 pos=988->6998 PASS
+row 35 measured=35 name=فاطر state=3->3 pos=981->6993 PASS
+row 36 measured=36 name=يس state=3->3 pos=956->6970 PASS
+row 37 measured=37 name=الصافات state=3->3 pos=956->6967 PASS
+row 38 measured=38 name=ص state=3->3 pos=1012->7026 PASS
+row 39 measured=39 name=الزمر state=3->3 pos=971->6986 PASS
+row 40 measured=40 name=غافر state=3->3 pos=982->6993 PASS
