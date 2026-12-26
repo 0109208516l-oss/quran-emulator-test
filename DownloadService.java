@@ -33,7 +33,7 @@ import java.util.Locale;
 public class DownloadService extends Service {
 
     static final int NOTIF = 12;
-    static final String CHANNEL = "downloads";
+    static final String CHANNEL = "downloads2";   // a fresh channel id so the importance is ours
     static final String PREFS = "dl";
     static final String STOP = "stop";
     static final String ACTIVE = "queueActive";
@@ -119,8 +119,12 @@ public class DownloadService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, "التنزيل", NotificationManager.IMPORTANCE_LOW);
+            // DEFAULT rather than LOW: a silent channel can be collapsed out of sight on some
+            // ROMs, and he needs to see this one in the shade while it runs
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "التنزيل", NotificationManager.IMPORTANCE_DEFAULT);
             ch.setShowBadge(false);
+            ch.setSound(null, null);
+            ch.enableVibration(false);
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) nm.createNotificationChannel(ch);
         }

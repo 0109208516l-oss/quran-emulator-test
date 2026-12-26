@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -941,6 +941,60 @@ if [ "$MODE" = "dl-keep" ]; then
   shot dlkeep-notification
   adb shell cmd statusbar collapse > /dev/null 2>&1
   push_shots "dl-keep"
+  exit 0
+fi
+
+# ================= dl-notif: the permission prompt, the shade, and the in-app line =================
+if [ "$MODE" = "dl-notif" ]; then
+  echo "=== DL-NOTIF: POST_NOTIFICATIONS prompt, the progress notification, and the in-app line"
+  pick_reciter "فارس عباد" || { echo "reciter not set"; push_shots "dlnotif-noreciter"; exit 1; }
+  adb shell "rm -rf $LIB/fares" > /dev/null 2>&1
+  sleep 2
+  open_list || { echo "list not reached"; push_shots "dlnotif-nolist"; exit 1; }
+  echo "--- notification permission before the press:"
+  adb shell "dumpsys package $PKG | grep -i POST_NOTIFICATIONS" > shots/dlnotif-perm-before.txt 2>&1
+  cat shots/dlnotif-perm-before.txt
+  shot dlnotif-00-list-before
+  uitxt dlnotif-list-before
+
+  tap_text "تنزيل الكل" || { echo "NO DOWNLOAD BUTTON"; push_shots "dlnotif-nobutton"; exit 1; }
+  sleep 3
+  shot dlnotif-01-prompt
+  uitxt dlnotif-prompt
+  echo "--- what is on screen after the press:"; alltext
+
+  echo "=== allowing the permission"
+  tap_text "Allow" > /dev/null 2>&1 || tap_text "السماح" > /dev/null 2>&1 || tap_text "While using the app" > /dev/null 2>&1
+  sleep 3
+  shot dlnotif-02-after-allow
+  echo "--- notification permission after the press:"
+  adb shell "dumpsys package $PKG | grep -i POST_NOTIFICATIONS" > shots/dlnotif-perm-after.txt 2>&1
+  cat shots/dlnotif-perm-after.txt
+
+  echo "=== the in-app line while it runs"
+  uitxt dlnotif-list-running
+  grep -o 'text="[^"]*الخدمة[^"]*"' /tmp/ui.xml > shots/dlnotif-inapp-line.txt 2>&1
+  grep -o 'text="[^"]*محفوظة[^"]*"' /tmp/ui.xml >> shots/dlnotif-inapp-line.txt 2>&1
+  cat shots/dlnotif-inapp-line.txt
+
+  sleep 8
+  echo "=== the shade"
+  adb shell cmd statusbar expand-notifications > /dev/null 2>&1
+  sleep 4
+  shot dlnotif-03-shade
+  uitxt dlnotif-shade
+  echo "--- shade texts"; alltext
+  adb shell cmd statusbar collapse > /dev/null 2>&1
+  sleep 2
+
+  echo "=== the diagnostics screen"
+  open_list > /dev/null 2>&1
+  tap_text "تشخيص" > /dev/null 2>&1
+  sleep 3
+  shot dlnotif-04-diag
+  uitxt dlnotif-diag
+  echo "--- diagnostics texts"; alltext
+  push_shots "dl-notif"
   exit 0
 fi
 

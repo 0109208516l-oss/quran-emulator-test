@@ -420,8 +420,31 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Android 13 and later hide every notification, the foreground one included, until this is
+     *  granted. Asked exactly when he presses «تنزيل الكل», which is when it means something. */
+    void askNotificationPermission() {
+        try {
+            if (Build.VERSION.SDK_INT < 33) return;
+            if (checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 101);
+        } catch (Exception ignored) {
+        }
+    }
+
+    String notifState() {
+        try {
+            if (Build.VERSION.SDK_INT < 33) return "مسموح";
+            return checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED ? "مسموح" : "ممنوع";
+        } catch (Exception e) {
+            return "غير معروف";
+        }
+    }
+
     void downloadAll() {
         if (downloading || DownloadService.isRunning()) return;
+        askNotificationPermission();
         askBatteryExemption();
         downloading = true;
         DownloadService.start(this, reciter);
@@ -735,6 +758,7 @@ public class MainActivity extends Activity {
                 + (DownloadService.queueActive(this) ? " · الطابور مفتوح" : " · الطابور مقفول")
                 + "\nآخر حدث للخدمة: " + DownloadService.lastEvent(this)
                 + "\nاستثناء البطارية: " + batteryState()
+                + "\nالتنبيهات: " + notifState()
                 + "\nالمجلد: " + dir(reciter).getAbsolutePath()
                 + "\nالإصدار: 8.0"
                 + "\nالجهاز: " + Build.MANUFACTURER + " " + Build.MODEL
