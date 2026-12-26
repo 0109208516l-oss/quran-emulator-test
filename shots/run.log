@@ -29979,3 +29979,16 @@ row 47 measured=47 name=محمد state=3->3 pos=994->7011 PASS
 row 48 measured=48 name=الفتح state=3->3 pos=902->6914 PASS
 row 49 measured=49 name=الحجرات state=3->3 pos=909->6923 PASS
 row 50 measured=50 name=ق state=3->3 pos=1049->7062 PASS
+PUSHED sweep-fares-50
+row 51 measured=51 name=الذاريات state=3->3 pos=944->6955 PASS
+row 52 measured=52 name=الطور state=3->3 pos=826->6837 PASS
+row 53 measured=53 name=النجم state=3->3 pos=899->6914 PASS
+row 54 measured=54 name=القمر state=3->3 pos=973->6987 PASS
+row 55 measured=55 name=الرحمن state=3->3 pos=1021->7037 PASS
+row 56 measured=56 name=الواقعة state=3->3 pos=1000->7014 PASS
+row 57 measured=57 name=الحديد state=3->3 pos=975->6992 PASS
+row 58 measured=58 name=المجادلة state=3->3 pos=937->6947 PASS
+row 59 measured=59 name=الحشر state=3->3 pos=896->6906 PASS
+row 60 measured=60 name=الممتحنة state=3->3 pos=906->6918 PASS
+SHOT row-fares-60
+UIDUMP row-fares-60
