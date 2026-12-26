@@ -30040,3 +30040,16 @@ row 97 measured=97 name=القدر state=3->3 pos=787->6803 PASS
 row 98 measured=98 name=البينة state=3->3 pos=732->6752 PASS
 row 99 measured=99 name=الزلزلة state=3->3 pos=761->6779 PASS
 row 100 measured=100 name=العاديات state=3->3 pos=874->6888 PASS
+PUSHED sweep-fares-100
+row 101 measured=101 name=القارعة state=3->3 pos=880->6898 PASS
+row 102 measured=102 name=التكاثر state=3->3 pos=939->6955 PASS
+row 103 measured=103 name=العصر state=3->3 pos=863->6883 PASS
+row 104 measured=104 name=الهمزة state=3->3 pos=783->6803 PASS
+row 105 measured=105 name=الفيل state=3->3 pos=1012->7032 PASS
+SHOT row-fares-105
+UIDUMP row-fares-105
+row 106 measured=106 name=قريش state=3->3 pos=1043->7064 PASS
+row 107 measured=107 name=الماعون state=3->3 pos=880->6893 PASS
+row 108 measured=108 name=الكوثر state=3->3 pos=797->6812 PASS
+row 109 measured=109 name=الكافرون state=3->3 pos=970->6989 PASS
+row 110 measured=110 name=النصر state=3->3 pos=595->6616 PASS
