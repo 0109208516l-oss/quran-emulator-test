@@ -32228,3 +32228,4 @@ SHOT n3-screen-off
 screen off: state= pos=
 --- player notification while the screen was off:
 SHOT n4-screen-on
+PUSHED notif2
