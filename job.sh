@@ -479,6 +479,10 @@ fi
 # ================= screens: the five acceptance shots =================
 if [ "$MODE" = "screens" ]; then
   echo "=== SCREENS: list top, list bottom, player playing, mid-download, reciter, hadith, repair"
+  adb shell wm size 1080x2400
+  adb shell wm density 480
+  sleep 3
+  echo "wm size: $(adb shell wm size | tr -d '\r')  density: $(adb shell wm density | tr -d '\r')"
   launch_home
   shot s1-home
   if open_list; then
