@@ -663,7 +663,11 @@ if [ "$MODE" = "probe-bg" ]; then
   echo "BG back state=$ds1 pos=$d1"
   adb shell dumpsys media_session > shots/bg-session.txt 2>&1
   grep -a -A6 "$PKG" shots/bg-session.txt | head -25
-  # 4. the hadith reminder must be a system alarm, not a Handler: set one, kill the app, watch it fire
+  # 4. the hadith reminder: a system alarm that must fire and notify even with the app killed
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+  adb shell "dumpsys package $PKG | grep -A2 POST_NOTIFICATIONS" > shots/notif-permission.txt 2>&1
+  echo "--- notification permission"; cat shots/notif-permission.txt
+  adb logcat -c > /dev/null 2>&1
   launch_home
   if tap_text "الأحاديث"; then
     sleep 4
@@ -674,24 +678,32 @@ if [ "$MODE" = "probe-bg" ]; then
     echo "HADITH BUTTON NOT FOUND on the player home"
   fi
   adb shell "cat /data/data/$PKG/shared_prefs/quran.xml" > shots/hadith-prefs.txt 2>&1
-  echo "--- quran prefs after setting the reminder"; cat shots/hadith-prefs.txt
   adb shell "dumpsys alarm" > shots/alarms-before-kill.txt 2>&1
   echo "HADITH alarms before kill: $(grep -c "$PKG" shots/alarms-before-kill.txt)"
-  grep -a -B2 -A4 "$PKG" shots/alarms-before-kill.txt | head -14
-  # am kill kills the process without putting the package in the stopped state (force-stop
-  # cancels the package's alarms, which is harsher than what Android does under memory pressure)
+  grep -a -A4 "$PKG" shots/alarms-before-kill.txt | head -12
+  echo "HADITH waiting 150s with the app alive"
+  sleep 150
+  adb shell "dumpsys notification --noredact" > shots/notif-alive.txt 2>&1
+  echo "HADITH alive notification rows: $(grep -c "pkg=com.instinct.quran2" shots/notif-alive.txt)"
+  grep -a -A12 "pkg=com.instinct.quran2" shots/notif-alive.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
+  adb shell "dumpsys alarm" > shots/alarms-after-alive.txt 2>&1
+  echo "HADITH alarms after the alive fire: $(grep -c "$PKG" shots/alarms-after-alive.txt)"
+  adb shell logcat -d -t 500 > shots/hadith-logcat-alive.txt 2>&1
+  grep -a "hadith" shots/hadith-logcat-alive.txt | tail -6
+  adb logcat -c > /dev/null 2>&1
   adb shell am kill $PKG; sleep 3
   adb shell "pidof $PKG" > shots/pid-after-kill.txt 2>&1
   echo "PID after kill: $(cat shots/pid-after-kill.txt)"
   adb shell "dumpsys alarm" > shots/alarms-after-kill.txt 2>&1
   echo "HADITH alarms after kill: $(grep -c "$PKG" shots/alarms-after-kill.txt)"
-  sleep 75
+  sleep 150
   adb shell "dumpsys notification --noredact" > shots/notif-after.txt 2>&1
-  echo "HADITH notification rows: $(grep -c "$PKG" shots/notif-after.txt)"
-  grep -a -A4 "$PKG" shots/notif-after.txt | head -16
-  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 6
+  echo "HADITH killed notification rows: $(grep -c "pkg=com.instinct.quran2" shots/notif-after.txt)"
+  grep -a -A12 "pkg=com.instinct.quran2" shots/notif-after.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
+  adb shell logcat -d -t 500 > shots/hadith-logcat-killed.txt 2>&1
+  grep -a "hadith" shots/hadith-logcat-killed.txt | tail -6
   adb shell "dumpsys alarm" > shots/alarms-relaunch.txt 2>&1
-  echo "HADITH alarms after relaunch: $(grep -c "$PKG" shots/alarms-relaunch.txt)"
+  echo "HADITH alarms at the end: $(grep -c "$PKG" shots/alarms-relaunch.txt)"
   push_shots "probe-bg"
   exit 0
 fi
