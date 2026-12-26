@@ -333,15 +333,25 @@ lib_count() { adb shell "ls -1 $LIB/$1 2>/dev/null | grep -c '\.enc'" 2>/dev/nul
 lib_sizes() { adb shell "ls -l $LIB/$1 2>/dev/null" 2>/dev/null; }
 file_size() { adb shell "stat -c %s $1 2>/dev/null" 2>/dev/null | tr -dc '0-9'; }
 
-pick_reciter() { # $1 = reciter display name
+pick_reciter() { # $1 = reciter display name; verified against the player, not the tap
   open_player || return 1
   tap_text "القارئ" || { echo "RECITER BUTTON MISSING"; return 1; }
   sleep 3
   uitxt reciter
   shot reciter
   tap_text "$1" || { echo "RECITER $1 NOT IN LIST"; return 1; }
-  sleep 3
+  sleep 4
   uitxt after-reciter
+  local got; got=$(meta_artist)
+  echo "RECITER now [$got] want [$1]"
+  if [ "$got" != "$1" ]; then
+    echo "RECITER SWITCH DID NOT TAKE - one retry"
+    tap_text "القارئ" >/dev/null 2>&1; sleep 3
+    tap_text "$1" >/dev/null 2>&1; sleep 4
+    got=$(meta_artist)
+    echo "RECITER after retry [$got]"
+    [ "$got" = "$1" ] || { echo "RECITER SWITCH FAILED"; return 1; }
+  fi
   echo "RECITER set $1"
   return 0
 }
@@ -633,7 +643,7 @@ if [ "$MODE" = "sweep-fares" ]; then REC=fares; RNAME="فارس عباد"; fi
 if [ "$MODE" = "sweep-basit" ]; then REC=basit; RNAME="عبد الباسط عبد الصمد"; fi
 if [ -n "$REC" ]; then
   echo "=== SWEEP $REC ($RNAME)"
-  pick_reciter "$RNAME" || { echo "reciter not set, continuing with whatever is selected"; }
+  pick_reciter "$RNAME" || { echo "reciter not set - stopping so the sweep is not meaningless"; push_shots "sweep-noreciter-$REC"; exit 1; }
   open_player; dump; grep -o 'text="[^"]*عباد[^"]*"\|text="[^"]*الباسط[^"]*"' /tmp/ui.xml | head -3
   download_all $REC || { echo "download could not start"; push_shots "sweep-nodl-$REC"; exit 1; }
   wait_library $REC 114 220 || { echo "library never completed for $REC"; push_shots "sweep-partial-$REC"; exit 1; }
