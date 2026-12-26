@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 
 import javax.crypto.Cipher;
@@ -83,6 +84,47 @@ public final class Lib {
         }
     }
 
+    static String key(int rec, int n) {
+        return REC_ID[rec] + "/" + Surahs.three(n);
+    }
+
+    static String hex(byte[] raw) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : raw) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
+    static String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        FileInputStream in = new FileInputStream(f);
+        byte[] buf = new byte[65536];
+        int r;
+        while ((r = in.read(buf)) > 0) md.update(buf, 0, r);
+        in.close();
+        return hex(md.digest());
+    }
+
+    /**
+     * The full check used by the 12-hour repair: header, minimum size, and the length and
+     * SHA-256 recorded when the container was written, so damage that keeps the size is
+     * caught too. Containers written before digests existed fall back to header and size.
+     */
+    public static boolean ok(Context c, int rec, int n) {
+        File f = enc(c, rec, n);
+        if (!ok(f)) return false;
+        SharedPreferences p = c.getSharedPreferences("lib", Context.MODE_PRIVATE);
+        String k = key(rec, n);
+        long want = p.getLong("l:" + k, -1L);
+        String wantHex = p.getString("h:" + k, null);
+        if (want <= 0 || wantHex == null) return true;
+        if (f.length() != want) return false;
+        try {
+            return wantHex.equals(sha256(f));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** Downloads one surah and writes QRN1 + IV + AES-CBC. Used by the activity and the repair job. */
     public static void fetch(Context c, int rec, int n) throws Exception {
         URL u = new URL(base(rec) + Surahs.three(n) + ".mp3");
@@ -98,9 +140,11 @@ public final class Lib {
         Cipher ci = Cipher.getInstance("AES/CBC/PKCS5Padding");
         ci.init(Cipher.ENCRYPT_MODE, key(c), new IvParameterSpec(iv));
         FileOutputStream fos = new FileOutputStream(tmp);
-        fos.write("QRN1".getBytes("US-ASCII"));
-        fos.write(iv);
-        CipherOutputStream cos = new CipherOutputStream(fos, ci);
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        java.security.DigestOutputStream dos = new java.security.DigestOutputStream(fos, md);
+        dos.write("QRN1".getBytes("US-ASCII"));
+        dos.write(iv);
+        CipherOutputStream cos = new CipherOutputStream(dos, ci);
         InputStream in = conn.getInputStream();
         byte[] buf = new byte[65536];
         int r;
@@ -112,5 +156,8 @@ public final class Lib {
         File out = enc(c, rec, n);
         if (out.exists()) out.delete();
         tmp.renameTo(out);
+        SharedPreferences p = c.getSharedPreferences("lib", Context.MODE_PRIVATE);
+        p.edit().putLong("l:" + key(rec, n), out.length())
+                .putString("h:" + key(rec, n), hex(md.digest())).apply();
     }
 }
