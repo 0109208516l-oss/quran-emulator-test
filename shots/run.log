@@ -29145,3 +29145,173 @@ prep stopped with 14 stored
       Source: uid=u0a209 user=0 pkg=com.instinct.quran2
         Service: com.instinct.quran2/.RepairJob
     PackageStats{0-com.instinct.quran2#runEJ=0 #runReg=1 #stagedEJ=0 #stagedReg=0 }
+PUSHED repair-library-ready
+=== PROOF 8: scheduled 12h repair
+PROOF8 before 003=74384260 007=69741252 011=47312516
+8+0 records in
+8+0 records out
+8192 bytes (8.0 K) copied, 0.001 s, 7.8 M/s
+4+0 records in
+4+0 records out
+4 bytes (4 B) copied, 0.001 s, 3.9 K/s
+PROOF8 corrupted 003=30000 007=69741252 011=47312516
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: c70a750 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{c70a750 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=-148ms:+11h59m59s852ms NET PERIODIC READY}: 21781304
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 52108 (129349ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -47s684ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -47s676ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+PROOF8 jobid=[4207]
+Running job [FORCED]
+PROOF8 poll 1 003=30000 007=69741252 011=47312516
+PROOF8 poll 2 003=30000 007=69741252 011=47312516
+PROOF8 poll 3 003=30000 007=69741252 011=47312516
+PROOF8 poll 4 003=30000 007=69741252 011=47312516
+PROOF8 poll 5 003=30000 007=69741252 011=47312516
+PROOF8 poll 6 003=30000 007=69741252 011=
+PROOF8 poll 7 003=30000 007=69741252 011=
+PROOF8 poll 8 003=30000 007= 011=
+PROOF8 poll 9 003= 007= 011=
+PROOF8 poll 10 003= 007= 011=
+PROOF8 poll 11 003= 007= 011=
+PROOF8 poll 12 003= 007= 011=
+PROOF8 poll 13 003= 007= 011=
+PROOF8 poll 14 003= 007= 011=
+PROOF8 poll 15 003= 007= 011=
+PROOF8 poll 16 003= 007= 011=
+PROOF8 poll 17 003= 007= 011=
+PROOF8 poll 18 003= 007= 011=
+PROOF8 poll 19 003= 007= 011=
+PROOF8 poll 20 003= 007= 011=
+PROOF8 poll 21 003= 007= 011=
+PROOF8 poll 22 003= 007= 011=
+PROOF8 poll 23 003= 007= 011=
+PROOF8 poll 24 003= 007= 011=
+PROOF8 poll 25 003= 007= 011=
+PROOF8 poll 26 003= 007= 011=
+PROOF8 poll 27 003= 007= 011=
+PROOF8 poll 28 003= 007= 011=
+PROOF8 poll 29 003= 007= 011=
+PROOF8 poll 30 003= 007= 011=
+PROOF8 poll 31 003= 007= 011=
+PROOF8 poll 32 003= 007= 011=
+PROOF8 poll 33 003= 007= 011=
+PROOF8 poll 34 003= 007= 011=
+PROOF8 poll 35 003= 007= 011=
+PROOF8 poll 36 003= 007= 011=
+PROOF8 poll 37 003= 007= 011=
+PROOF8 poll 38 003= 007= 011=
+PROOF8 poll 39 003= 007= 011=
+PROOF8 poll 40 003= 007= 011=
+PROOF8 poll 41 003= 007= 011=
+PROOF8 poll 42 003= 007= 011=
+PROOF8 poll 43 003= 007= 011=
+PROOF8 poll 44 003= 007= 011=
+PROOF8 poll 45 003= 007= 011=
+PROOF8 after 003= 007= 011=
+ls: /data/data/com.instinct.quran2/files/quran/fares/003.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/007.enc: No such file or directory
+ls: /data/data/com.instinct.quran2/files/quran/fares/011.enc: No such file or directory
+12-26 00:23:14.545   561   986 W JobScheduler: Job didn't exist in JobStore: ac3889f #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:16.992   561   986 W JobScheduler: Job didn't exist in JobStore: 13b844a #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:16.992  2865  5826 I quran   : repair schedule result=1 job=4207
+12-26 00:23:17.547  2865  5827 I quran   : repair schedule result=1 job=4207
+12-26 00:23:17.547   561   986 W JobScheduler: Job didn't exist in JobStore: 3610831 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:17.950   561   986 W JobScheduler: Job didn't exist in JobStore: c8fee84 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:17.954  2865  5828 I quran   : repair schedule result=1 job=4207
+12-26 00:23:17.983   561  1618 W JobScheduler: Job didn't exist in JobStore: 264bb33 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:17.983  2865  5830 I quran   : repair schedule result=1 job=4207
+12-26 00:23:18.133  2865  2879 I instinct.quran2: Background concurrent mark compact GC freed 3228KB AllocSpace bytes, 49(3236KB) LOS objects, 49% free, 5376KB/10MB, paused 201us,2.007ms total 179.151ms
+12-26 00:23:18.192  2865  5829 I quran   : repair schedule result=1 job=4207
+12-26 00:23:18.192   561  1825 W JobScheduler: Job didn't exist in JobStore: 99cf6ee #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:18.310   561  1618 W JobScheduler: Job didn't exist in JobStore: a8b8625 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:18.311  2865  5831 I quran   : repair schedule result=1 job=4207
+12-26 00:23:18.699   561  1618 W JobScheduler: Job didn't exist in JobStore: 23e2c08 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:18.699  2865  5832 I quran   : repair schedule result=1 job=4207
+12-26 00:23:18.831  2865  5842 I quran   : repair schedule result=1 job=4207
+12-26 00:23:18.838   561  1618 W JobScheduler: Job didn't exist in JobStore: 5372987 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:19.105  2865  5843 I quran   : repair schedule result=1 job=4207
+12-26 00:23:19.106   561  1618 W JobScheduler: Job didn't exist in JobStore: 6ea852 #u0a209/4207 com.instinct.quran2/.RepairJob
+=== PROOF8 second pass
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 8e761d9 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{8e761d9 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=-152ms:+11h59m59s848ms NET PERIODIC READY}: 22145632
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 52108 (493684ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -27s090ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -27s081ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+PROOF8 jobid2=[4207]
+Running job [FORCED]
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: c3e7653 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{c3e7653 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=-1s840ms:+11h59m58s160ms NET PERIODIC READY}: 22184030
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 52108 (533775ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -29s711ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -29s704ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+12-26 00:23:56.040  2865  5923 I quran   : repair schedule result=1 job=4207
+12-26 00:23:56.042   561  1825 W JobScheduler: Job didn't exist in JobStore: 7b6de06 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:56.108  2865  5926 I quran   : repair schedule result=1 job=4207
+12-26 00:23:56.109   561   986 W JobScheduler: Job didn't exist in JobStore: f498a1d #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:56.294   561   986 W JobScheduler: Job didn't exist in JobStore: 7991a60 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:56.300  2865  5927 I quran   : repair schedule result=1 job=4207
+12-26 00:23:56.794   561  1825 W JobScheduler: Job didn't exist in JobStore: 6824dbf #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:56.809  2865  5928 I quran   : repair schedule result=1 job=4207
+12-26 00:23:57.230  2865  5930 I quran   : repair schedule result=1 job=4207
+12-26 00:23:57.231   561   986 W JobScheduler: Job didn't exist in JobStore: 88063ea #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:57.470   561   986 W JobScheduler: Job didn't exist in JobStore: c6ca451 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:57.497  2865  5931 I quran   : repair schedule result=1 job=4207
+12-26 00:23:57.502   561  1825 W JobScheduler: Job didn't exist in JobStore: 40cd124 #u0a209/4207 com.instinct.quran2/.RepairJob
+12-26 00:23:57.502  2865  5929 I quran   : repair schedule result=1 job=4207
+12-26 00:23:59.144  2865  2879 I instinct.quran2: Background concurrent mark compact GC freed 2624KB AllocSpace bytes, 38(2520KB) LOS objects, 49% free, 5256KB/10MB, paused 171us,1.707ms total 174.017ms
+PROOF8 sizes after second pass 003= 007= 011=
+PLAYER via المشغل
+UIDUMP 08-repair-dialog
+SHOT 08-repair-dialog
+--- repair dialog texts
+إصلاح
+فُحصت 11 · سليمة: 11 · تالفة: 0&#10;كل الملفات سليمة
+إغلاق
+NOTFOUND المشغل
+PLAYER via relaunch
+text="إصلاح: متوقف"

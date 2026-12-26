@@ -2,19 +2,19 @@
     <0>com.instinct.quran2::.schedulePersisted():
     <0>com.instinct.quran2::anr:
     <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: c3e7653 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{c3e7653 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=-1s840ms:+11h59m58s160ms NET PERIODIC READY}: 22184030
     10209:com.instinct.quran2=false
-    TopAppTimer{<0>com.instinct.quran2} started at 41791 (493131ms ago)
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 52108 (533775ms ago)
       com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
   0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
   10209: {com.instinct.quran2}
   u0a209 / com.instinct.quran2:
-        -7m23s775ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -7m23s703ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
-        -7m20s940ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -7m20s876ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-        -7m17s990ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -7m17s906ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-        -7m14s439ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -7m14s387ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
-        -7m13s016ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
-        -7m12s970ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob app called jobFinished
+          -29s711ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -29s704ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
