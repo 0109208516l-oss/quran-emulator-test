@@ -1,2 +1,6 @@
-connect: Network is unreachable
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1026ms
+
 
