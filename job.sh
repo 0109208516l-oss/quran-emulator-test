@@ -950,10 +950,11 @@ if [ "$MODE" = "dl-notif" ]; then
   pick_reciter "فارس عباد" || { echo "reciter not set"; push_shots "dlnotif-noreciter"; exit 1; }
   adb shell "rm -rf $LIB/fares" > /dev/null 2>&1
   sleep 2
-  open_list || { echo "list not reached"; push_shots "dlnotif-nolist"; exit 1; }
   echo "=== taking the notification permission away first, so the prompt has to appear"
   adb shell "pm revoke $PKG android.permission.POST_NOTIFICATIONS" > /dev/null 2>&1
-  sleep 2
+  sleep 3
+  launch_home
+  open_list || { echo "list not reached"; push_shots "dlnotif-nolist"; exit 1; }
   echo "--- notification permission before the press:"
   adb shell "dumpsys package $PKG | grep -i POST_NOTIFICATIONS" > shots/dlnotif-perm-before.txt 2>&1
   cat shots/dlnotif-perm-before.txt
