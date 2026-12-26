@@ -31836,3 +31836,35 @@ UIDUMP dlnotif-diag
 الفحص الذاتي: كل شيء سليم&#10;إصلاح تلقائي: لم يعمل بعد&#10;الإصلاح التلقائي: غير مجدول&#10;المحفوظ: 0 من 114&#10;التنزيل: شغال الآن · الطابور مفتوح&#10;آخر حدث للخدمة: service started 14:07:46&#10;استثناء البطارية: ممنوح&#10;التنبيهات: مسموح&#10;المجلد: /data/user/0/com.instinct.quran2/files/quran/fares&#10;الإصدار: 8.0&#10;الجهاز: Google sdk_gphone64_x86_64&#10;قاعدة الأحاديث: مقروءة
 إغلاق
 PUSHED dl-notif
+START 2026-12-26T14:50:12Z
+job f8c7224e649b4fb5c5aed28f0f09508c mode=dl-notif
+=== fetch apk
+using the apk committed in the repo
+3c25a1849d612b96caf638ca83bfcec6  app.apk
+-rw-r--r-- 1 runner runner 43944 Dec 26 14:50 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== DL-NOTIF: POST_NOTIFICATIONS prompt, the progress notification, and the in-app line
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+LIST via القرآن
+=== taking the notification permission away first, so the prompt has to appear
+--- notification permission before the press:
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+SHOT dlnotif-00-list-before
+UIDUMP dlnotif-list-before
+NOTFOUND تنزيل الكل
+NO DOWNLOAD BUTTON
