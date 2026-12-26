@@ -78,3 +78,13 @@ row 77 measured=77 name=المرسلات state=3->3 pos=866->6880 PASS
 row 78 measured=78 name=النبأ state=3->3 pos=862->6877 PASS
 row 79 measured=79 name=النازعات state=3->3 pos=892->6907 PASS
 row 80 measured=80 name=عبس state=3->3 pos=826->6839 PASS
+row 81 measured=81 name=التكوير state=3->3 pos=979->6997 PASS
+row 82 measured=82 name=الانفطار state=3->3 pos=745->6762 PASS
+row 83 measured=83 name=المطففين state=3->3 pos=1053->7063 PASS
+row 84 measured=84 name=الانشقاق state=3->3 pos=901->6915 PASS
+row 85 measured=85 name=البروج state=3->3 pos=997->7010 PASS
+row 86 measured=86 name=الطارق state=3->3 pos=966->6980 PASS
+row 87 measured=87 name=الأعلى state=3->3 pos=839->6854 PASS
+row 88 measured=88 name=الغاشية state=3->3 pos=952->6965 PASS
+row 89 measured=89 name=الفجر state=3->3 pos=888->6902 PASS
+row 90 measured=90 name=البلد state=3->3 pos=838->6850 PASS
