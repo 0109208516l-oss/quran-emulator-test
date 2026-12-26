@@ -28,13 +28,3 @@ row 27 measured=27 name=النمل state=3->3 pos=0->5994 PASS
 row 28 measured=28 name=القصص state=3->3 pos=0->5922 PASS
 row 29 measured=29 name=العنكبوت state=3->3 pos=0->6002 PASS
 row 30 measured=30 name=الروم state=3->3 pos=0->5981 PASS
-row 31 measured=31 name=لقمان state=3->3 pos=1035->7052 PASS
-row 32 measured=32 name=السجدة state=3->3 pos=912->6928 PASS
-row 33 measured=33 name=الأحزاب state=3->3 pos=0->6014 PASS
-row 34 measured=34 name=سبأ state=3->3 pos=0->6956 PASS
-row 35 measured=35 name=فاطر state=3->3 pos=902->6918 PASS
-row 36 measured=36 name=يس state=3->3 pos=932->6952 PASS
-row 37 measured=37 name=الصافات state=3->3 pos=981->7000 PASS
-row 38 measured=38 name=ص state=3->3 pos=988->7008 PASS
-row 39 measured=39 name=الزمر state=3->3 pos=0->6997 PASS
-row 40 measured=40 name=غافر state=3->3 pos=0->5979 PASS
