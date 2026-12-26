@@ -131,6 +131,20 @@ public class MainActivity extends Activity {
         }
         if (it.hasExtra("download")) {
             ui.postDelayed(() -> { showList(); downloadAll(); }, 400);
+            return;
+        }
+        if (it.getIntExtra("dls", 0) == 1) {
+            ui.postDelayed(this::showDownloads, 400);
+            return;
+        }
+        String q = it.getStringExtra("search");
+        if (q != null && q.length() > 0) {
+            openReader();
+            ui.postDelayed(() -> runSearch(q), 900);
+            return;
+        }
+        if (it.getIntExtra("read", 0) == 1) {
+            ui.postDelayed(this::openReader, 300);
         }
     }
 
@@ -452,13 +466,16 @@ public class MainActivity extends Activity {
         g0.addView(mushaf, lp(0, -2, 1));
         root.addView(g0, lp(-1, -2));
 
-        LinearLayout g1 = row(2);
+        LinearLayout g1 = row(3);
         Button rec = btn("القارئ", false);
         Button list = btn("القرآن", true);
+        Button dls = btn("التنزيلات", false);
         rec.setOnClickListener(v -> pickReciter());
         list.setOnClickListener(v -> showList());
+        dls.setOnClickListener(v -> showDownloads());
         g1.addView(rec, lp(0, -2, 1));
         g1.addView(list, lp(0, -2, 1));
+        g1.addView(dls, lp(0, -2, 1));
         root.addView(g1, lp(-1, -2));
 
         LinearLayout g2 = row(2);
@@ -553,6 +570,95 @@ public class MainActivity extends Activity {
         updateStatus();
     }
 
+    // ---------------- downloads manager: what is on the phone, how big, and delete ----------------
+
+    void showDownloads() {
+        onList = false;
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(BG);
+        page.setPadding(14, 10, 14, 10);
+
+        page.addView(tv("التنزيلات", 20, GOLD, true), lp(-1, -2));
+        page.addView(tv(REC_NAME[reciter], 14, DIM, false), lp(-1, -2));
+
+        int have = Lib.countDownloaded(this, reciter);
+        long used = Lib.totalSize(this, reciter);
+        long free = Lib.freeBytes(this);
+        TextView sum = tv("على الهاتف " + have + " سورة · " + Lib.mb(used), 14, TXT, false);
+        page.addView(sum, lp(-1, -2));
+        TextView sum2 = tv("مساحة فارغة " + Lib.mb(free)
+                + " · كل السور الـ114: " + Lib.mb(Lib.totalOfReciter(reciter)), 12, DIM, false);
+        page.addView(sum2, lp(-1, -2));
+
+        LinearLayout r1 = row(2);
+        Button clear = btn("مسح الكل", false);
+        Button back = btn("رجوع", true);
+        clear.setOnClickListener(v -> confirmClear());
+        back.setOnClickListener(v -> showHome());
+        r1.addView(clear, lp(0, -2, 1));
+        r1.addView(back, lp(0, -2, 1));
+        page.addView(r1, lp(-1, -2));
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int shown = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) {
+            long sz = Lib.sizeOf(this, reciter, n);
+            if (sz <= 0) continue;
+            shown++;
+            final int num = n;
+            LinearLayout line = row(4);
+            TextView label = tv(n + ". " + Surahs.name(n) + " — " + Lib.mb(sz), 15, GOLD, false);
+            label.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            Button del = btn("حذف", false);
+            del.setOnClickListener(v -> deleteOne(num));
+            label.setOnClickListener(v -> { showHome(); play(num); });
+            line.addView(del, lp(0, -2, 1));
+            line.addView(label, lp(0, -2, 3));
+            box.addView(line, lp(-1, -2));
+        }
+        if (shown == 0) {
+            box.addView(tv("لا شيء محمّل بعد.\nشغّل أي سورة وستُحفظ وحدها، أو اضغط «القرآن» ثم «تنزيل».", 14, DIM, false), lp(-1, -2));
+        }
+        ScrollView sc = new ScrollView(this);
+        sc.setFillViewport(true);
+        sc.addView(box, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(sc, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        setBody(page);
+    }
+
+    void deleteOne(int n) {
+        if (current == n) {
+            try { if (player != null) { player.stop(); player.release(); player = null; } } catch (Exception ignored) { }
+            playing = false;
+            KeepAliveService.stop(this);
+        }
+        Lib.deleteOne(this, reciter, n);
+        Toast.makeText(this, "حُذفت " + Surahs.name(n), Toast.LENGTH_SHORT).show();
+        showDownloads();
+    }
+
+    void confirmClear() {
+        final int have = Lib.countDownloaded(this, reciter);
+        new AlertDialog.Builder(this)
+                .setTitle("مسح كل التنزيلات")
+                .setMessage("سيُحذف " + have + " سورة (" + Lib.mb(Lib.totalSize(this, reciter))
+                        + ") لـ" + REC_NAME[reciter] + ". تُنزّل من جديد عند التشغيل.")
+                .setPositiveButton("امسح", (d, w) -> {
+                    try { if (player != null) { player.stop(); player.release(); player = null; } } catch (Exception ignored) { }
+                    playing = false;
+                    KeepAliveService.stop(this);
+                    int k = Lib.deleteAll(this, reciter);
+                    Toast.makeText(this, "حُذفت " + k + " سورة", Toast.LENGTH_SHORT).show();
+                    showDownloads();
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
+
     void refreshHome() {
         if (surahView != null) surahView.setText(Surahs.name(current));
         if (reciterView != null) reciterView.setText(REC_NAME[reciter]);
@@ -562,7 +668,10 @@ public class MainActivity extends Activity {
         if (rowsBox == null) return;
         for (int n = 1; n <= Surahs.COUNT && n <= rowLabel.size(); n++) {
             boolean have = Lib.downloaded(this, reciter, n);
-            rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n) + (have ? " — محفوظة" : " — غير محمّلة"));
+            long kb = Lib.sizeKb(reciter, n);
+            String size = kb > 0 ? Lib.mb(kb * 1024L) : "";
+            rowLabel.get(n - 1).setText(n + ". " + Surahs.name(n)
+                    + (have ? " — محفوظة" : " — غير محمّلة") + (size.length() > 0 ? " · " + size : ""));
             rowLabel.get(n - 1).setTextColor(have ? GOLD : TXT);
             rowButton.get(n - 1).setVisibility(have ? View.GONE : View.VISIBLE);
         }

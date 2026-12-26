@@ -253,4 +253,73 @@ public final class Lib {
             return false;
         }
     }
+
+    /** Measured size of every surah on the CDN, in KB, taken from the files themselves.
+     *  Shown before a download so nobody spends 100 MB of mobile data by accident. */
+    public static final int[][] SIZE_KB = {
+        { 868, 106038, 72640, 74452, 57765, 60657, 68106, 25635, 51326, 44109, 46203, 37969, 17537, 18355, 15529, 38407, 31815, 31819, 21326, 28051, 26586, 28492, 24594, 28965, 19307, 32116, 26442, 30999, 21621, 18569, 11692, 8550, 30191, 19168, 19708, 16034, 20251, 15446, 14383, 24085, 16690, 16950, 17646, 7534, 9455, 12289, 10776, 10613, 6856, 7435, 7948, 6778, 7174, 7518, 9542, 9362, 11459, 9585, 9433, 7187, 4512, 3846, 4115, 5269, 5879, 5981, 6737, 6620, 5859, 4852, 4646, 5455, 4228, 5329, 3504, 5440, 4277, 4171, 4052, 3427, 2365, 2000, 4064, 2425, 2427, 1562, 1621, 2176, 3300, 1762, 1320, 1703, 983, 617, 873, 1552, 705, 1872, 912, 1055, 960, 789, 391, 787, 636, 534, 656, 344, 721, 502, 576, 315, 490, 584 }
+        { 1106, 227124, 123492, 123824, 95276, 113900, 133670, 39082, 76814, 55770, 57212, 51704, 24996, 23774, 19568, 57812, 52166, 54658, 33006, 44864, 42916, 43820, 36042, 38816, 23796, 43424, 43846, 52730, 34866, 27616, 14434, 10530, 37370, 24192, 22778, 20424, 26754, 23310, 40222, 39816, 28358, 30372, 31116, 12812, 17738, 23784, 19804, 18896, 11838, 11612, 12600, 10854, 11974, 12698, 14496, 14550, 18822, 15884, 16202, 13646, 7412, 5908, 6428, 8282, 10090, 10060, 11574, 10954, 9836, 8228, 8340, 9728, 6976, 9540, 5924, 8606, 6726, 6582, 6094, 5018, 3486, 2772, 5968, 3478, 3400, 2170, 2462, 3056, 4514, 2668, 1992, 2652, 1498, 916, 1172, 2380, 960, 2902, 1282, 1360, 1312, 1068, 540, 1186, 796, 710, 916, 434, 954, 646, 774, 428, 680, 808 }
+    };
+
+    public static int sizeKb(int rec, int n) {
+        if (rec < 0 || rec >= SIZE_KB.length || n < 1 || n > Surahs.COUNT) return 0;
+        return SIZE_KB[rec][n - 1];
+    }
+
+    public static long totalOfReciter(int rec) {
+        long t = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) t += sizeKb(rec, n) * 1024L;
+        return t;
+    }
+
+    /** What one surah actually takes on this phone right now: encrypted file, or the plain file
+     *  still waiting to be encrypted, or the partial download in flight. */
+    public static long sizeOf(Context c, int rec, int n) {
+        long a = enc(c, rec, n).length();
+        long b = raw(c, rec, n).length();
+        long p = part(c, rec, n).length();
+        return Math.max(a, Math.max(b, p));
+    }
+
+    public static long totalSize(Context c, int rec) {
+        long t = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) t += sizeOf(c, rec, n);
+        return t;
+    }
+
+    public static long freeBytes(Context c) {
+        try {
+            android.os.StatFs st = new android.os.StatFs(c.getFilesDir().getAbsolutePath());
+            return st.getAvailableBytes();
+        } catch (Throwable t) {
+            return -1L;
+        }
+    }
+
+    public static String mb(long bytes) {
+        if (bytes < 0) return "؟";
+        if (bytes >= 1073741824L) return String.format(java.util.Locale.US, "%.2f جيجا", bytes / 1073741824.0);
+        if (bytes >= 1048576L) return String.format(java.util.Locale.US, "%.0f ميجا", bytes / 1048576.0);
+        return String.format(java.util.Locale.US, "%.0f كيلو", bytes / 1024.0);
+    }
+
+    /** Deletes one surah: the encrypted container, any plain copy, any partial download, and the
+     *  bookkeeping that would otherwise claim it is still there. */
+    public static void deleteOne(Context c, int rec, int n) {
+        enc(c, rec, n).delete();
+        raw(c, rec, n).delete();
+        part(c, rec, n).delete();
+        String k = key(rec, n);
+        c.getSharedPreferences("dl", Context.MODE_PRIVATE).edit().remove("rd:" + k).apply();
+        c.getSharedPreferences("lib", Context.MODE_PRIVATE).edit()
+                .remove("l:" + k).remove("h:" + k).apply();
+    }
+
+    public static int deleteAll(Context c, int rec) {
+        int k = 0;
+        for (int n = 1; n <= Surahs.COUNT; n++) {
+            if (sizeOf(c, rec, n) > 0) { deleteOne(c, rec, n); k++; }
+        }
+        return k;
+    }
 }
