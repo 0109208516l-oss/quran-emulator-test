@@ -88,6 +88,7 @@ public class MainActivity extends Activity {
     TransportView playView;
     boolean dragging = false;
     TextView repairView;
+    TextView serviceView;
     final List<TextView> rowLabel = new ArrayList<>();
     final List<Button> rowButton = new ArrayList<>();
 
@@ -103,6 +104,10 @@ public class MainActivity extends Activity {
         if (every > 0) HadithAlarm.arm(this, every); // keep the reminder armed after a restart
         if (Lib.countStored(this, 0) > 0 || Lib.countStored(this, 1) > 0) RepairJob.schedule(this);
         showHome();
+        if (DownloadService.queueActive(this)) {
+            DownloadJob.schedule(this);
+            DownloadService.resumeIfNeeded(this);
+        }
         handleIntent(getIntent());
     }
 
@@ -284,6 +289,8 @@ public class MainActivity extends Activity {
         page.addView(reciterView, lp(-1, -2));
         statusView = tv("", 12, DIM, false);
         page.addView(statusView, lp(-1, -2));
+        serviceView = tv("", 12, DIM, false);
+        page.addView(serviceView, lp(-1, -2));
 
         LinearLayout r1 = row(3);
         Button all = btn("تنزيل الكل", true);
@@ -376,6 +383,12 @@ public class MainActivity extends Activity {
             statusView.setText("محفوظة " + have + " من " + Surahs.COUNT);
             statusView.setTextColor(DIM);
         }
+        if (serviceView != null) {
+            boolean run = DownloadService.isRunning();
+            serviceView.setText("الخدمة: " + (run ? "شغالة الآن" : "واقفة")
+                    + " · " + DownloadService.lastEvent(this));
+            serviceView.setTextColor(run ? GOLD : DIM);
+        }
     }
 
     // ---------------- library (delegated to Lib, shared with the repair job) ----------------
@@ -394,8 +407,22 @@ public class MainActivity extends Activity {
 
     /** The whole set is fetched by a foreground service, so it keeps going when the app is not
      *  on screen; the activity only watches its progress. */
+    /** Funtouch and friends stop background work unless the app is exempted; ask once, plainly. */
+    void askBatteryExemption() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (pm == null || pm.isIgnoringBatteryOptimizations(getPackageName())) return;
+            if (getSharedPreferences("dl", MODE_PRIVATE).getBoolean("askedBattery", false)) return;
+            getSharedPreferences("dl", MODE_PRIVATE).edit().putBoolean("askedBattery", true).apply();
+            startActivity(new android.content.Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    android.net.Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) {
+        }
+    }
+
     void downloadAll() {
         if (downloading || DownloadService.isRunning()) return;
+        askBatteryExemption();
         downloading = true;
         DownloadService.start(this, reciter);
         updateStatus();
@@ -684,6 +711,16 @@ public class MainActivity extends Activity {
         return Lib.ok(f);
     }
 
+    String batteryState() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (pm == null) return "غير معروف";
+            return pm.isIgnoringBatteryOptimizations(getPackageName()) ? "ممنوح" : "غير ممنوح";
+        } catch (Exception e) {
+            return "غير معروف";
+        }
+    }
+
     void diagDialog() {
         SharedPreferences sc = getSharedPreferences("selfcheck", MODE_PRIVATE);
         String report = sc.getString("selfCheckReport", "الفحص الذاتي: كل شيء سليم");
@@ -694,6 +731,10 @@ public class MainActivity extends Activity {
                 + "\n" + repair
                 + "\n" + (armed ? "الإصلاح التلقائي: مجدول" : "الإصلاح التلقائي: غير مجدول")
                 + "\nالمحفوظ: " + countStored(reciter) + " من " + Surahs.COUNT
+                + "\nالتنزيل: " + (DownloadService.isRunning() ? "شغال الآن" : "واقف")
+                + (DownloadService.queueActive(this) ? " · الطابور مفتوح" : " · الطابور مقفول")
+                + "\nآخر حدث للخدمة: " + DownloadService.lastEvent(this)
+                + "\nاستثناء البطارية: " + batteryState()
                 + "\nالمجلد: " + dir(reciter).getAbsolutePath()
                 + "\nالإصدار: 8.0"
                 + "\nالجهاز: " + Build.MANUFACTURER + " " + Build.MODEL
