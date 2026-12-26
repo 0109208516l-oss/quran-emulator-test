@@ -23,7 +23,7 @@ Loading package information...                                                  
 + echo sdk.dir=/usr/local/lib/android/sdk
 + curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 + ls -l /tmp/gradle.zip
--rw-r--r-- 1 runner runner 134184980 Dec 26 15:57 /tmp/gradle.zip
+-rw-r--r-- 1 runner runner 134184980 Dec 26 16:08 /tmp/gradle.zip
 + mkdir -p /home/runner/g
 + unzip -q /tmp/gradle.zip -d /home/runner/g
 + python3 tools/build_quran_text.py
@@ -77,8 +77,8 @@ to this project's gradle.properties.
 > Task :preBuild UP-TO-DATE
 > Task :preDebugBuild UP-TO-DATE
 > Task :mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :javaPreCompileDebug
 > Task :checkDebugAarMetadata
+> Task :javaPreCompileDebug
 > Task :generateDebugResValues
 > Task :mapDebugSourceSetPaths
 > Task :generateDebugResources
@@ -100,10 +100,10 @@ to this project's gradle.properties.
 > Task :checkDebugDuplicateClasses
 > Task :mergeDebugStartupProfile
 > Task :mergeDebugJavaResource
-> Task :mergeExtDexDebug
-> Task :mergeLibDexDebug
 > Task :mergeDebugJniLibFolders
+> Task :mergeExtDexDebug
 > Task :mergeDebugNativeLibs NO-SOURCE
+> Task :mergeLibDexDebug
 > Task :stripDebugDebugSymbols NO-SOURCE
 > Task :processDebugResources
 > Task :validateSigningDebug
@@ -113,17 +113,17 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :dexBuilderDebug
-> Task :writeDebugAppMetadata
 > Task :mergeDebugGlobalSynthetics
+> Task :writeDebugAppMetadata
 > Task :writeDebugSigningConfigVersions
 > Task :mergeProjectDexDebug
 > Task :packageDebug
 > Task :createDebugApkListingFileRedirect
 > Task :assembleDebug
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 25s
 33 actionable tasks: 33 executed
 + ls -l build/outputs/apk/debug/
 total 508
--rw-r--r-- 1 runner runner    404 Dec 26 15:57 output-metadata.json
--rw-r--r-- 1 runner runner 513390 Dec 26 15:57 quran-debug.apk
+-rw-r--r-- 1 runner runner    404 Dec 26 16:08 output-metadata.json
+-rw-r--r-- 1 runner runner 513550 Dec 26 16:08 quran-debug.apk
