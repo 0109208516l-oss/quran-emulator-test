@@ -30457,3 +30457,16 @@ row 17 measured=17 name=الإسراء state=3->3 pos=0->5974 PASS
 row 18 measured=18 name=الكهف state=3->3 pos=0->5968 PASS
 row 19 measured=19 name=مريم state=3->3 pos=13->7042 PASS
 row 20 measured=20 name=طه state=3->3 pos=0->6015 PASS
+PUSHED sweep-basit-20
+row 21 measured=21 name=الأنبياء state=3->3 pos=0->5993 PASS
+row 22 measured=22 name=الحج state=3->3 pos=0->5985 PASS
+row 23 measured=23 name=المؤمنون state=3->3 pos=0->6983 PASS
+row 24 measured=24 name=النور state=3->3 pos=0->5971 PASS
+row 25 measured=25 name=الفرقان state=3->3 pos=0->7000 PASS
+row 26 measured=26 name=الشعراء state=3->3 pos=0->5996 PASS
+row 27 measured=27 name=النمل state=3->3 pos=0->5994 PASS
+row 28 measured=28 name=القصص state=3->3 pos=0->5922 PASS
+row 29 measured=29 name=العنكبوت state=3->3 pos=0->6002 PASS
+row 30 measured=30 name=الروم state=3->3 pos=0->5981 PASS
+SHOT row-basit-30
+UIDUMP row-basit-30
