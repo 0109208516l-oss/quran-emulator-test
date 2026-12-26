@@ -31149,20 +31149,20 @@ SHOT s8-playing
 SCREENS playback: state=3 pos1=688 pos2=8710 surah=[الفاتحة] reciter=[فارس عباد]
 PUSHED screens
 DONE-SCREENS
-START 2026-12-26T09:15:49Z
+START 2026-12-26T09:16:27Z
 job 61ea8b0c7051833b1266267de94bb74e mode=screens
 === fetch apk
 using the apk committed in the repo
 78e3b2180ce028fe2a173343c35b7752  app.apk
--rw-r--r-- 1 runner runner 35165 Dec 26 09:15 app.apk
+-rw-r--r-- 1 runner runner 35165 Dec 26 09:16 app.apk
 === sdk + avd
 yes: standard output: Broken pipe
 === kvm
 ACCEL=-accel on
 === boot emulator (guest internet needs the dns flag)
-BOOTED at 45s
+BOOTED at 40s
 === guest net check
-ping rc=1
+ping rc=2
 === install
 install rc=0
 Performing Streamed Install
@@ -31222,19 +31222,19 @@ SHOT s7-mid-download
 --- MID DOWNLOAD:
 text="القرآن الكريم"
 text="فارس عباد"
-text="جاري التحميل… 15 من 114"
+text="جاري التحميل… 5 من 114"
 text="تنزيل الكل"
 text="إيقاف التنزيل"
 text="إصلاح"
 text="تشغيل"
 text="مؤقت النوم"
-dl 1 stored=16
+dl 1 stored=5
 === SCREENS: play a stored surah and show the clock moving
 SHOT s8-playing
 --- PLAYER:
 القرآن الكريم
 فارس عباد
-جاري التحميل… 15 من 114
+جاري التحميل… 5 من 114
 تنزيل الكل
 إيقاف التنزيل
 إصلاح
@@ -31248,22 +31248,21 @@ SHOT s8-playing
 3. آل عمران — محفوظة
 4. النساء — محفوظة
 5. المائدة — محفوظة
-6. الأنعام — محفوظة
-7. الأعراف — محفوظة
-8. الأنفال — محفوظة
-9. التوبة — محفوظة
-10. يونس — محفوظة
-11. هود — محفوظة
-12. يوسف — محفوظة
-13. الرعد — محفوظة
-14. إبراهيم — محفوظة
-15. الحجر — محفوظة
 تنزيل
-16. النحل — غير محمّلة
+6. الأنعام — غير محمّلة
 تنزيل
-17. الإسراء — غير محمّلة
+7. الأعراف — غير محمّلة
 تنزيل
-18. الكهف — غير محمّلة
-SCREENS playback: state=3 pos1=705 pos2=8745 surah=[الفاتحة] reciter=[فارس عباد]
+8. الأنفال — غير محمّلة
+تنزيل
+9. التوبة — غير محمّلة
+تنزيل
+10. يونس — غير محمّلة
+تنزيل
+11. هود — غير محمّلة
+تنزيل
+12. يوسف — غير محمّلة
+تنزيل
+SCREENS playback: state=3 pos1=728 pos2=8754 surah=[الفاتحة] reciter=[فارس عباد]
 PUSHED screens
 DONE-SCREENS
