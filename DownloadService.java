@@ -66,7 +66,7 @@ public class DownloadService extends Service {
         try {
             SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             p.edit().putBoolean(STOP, true).putBoolean(ACTIVE, false)
-                    .putString(EVENT, "stopped by the user " + now()).apply();
+                    .putString(EVENT, "أوقفته أنت " + now()).apply();
             c.stopService(new Intent(c, DownloadService.class));
         } catch (Exception ignored) {
         }
@@ -92,7 +92,7 @@ public class DownloadService extends Service {
         if (Lib.countStored(c, rec) >= Surahs.COUNT && Lib.countDownloaded(c, rec) >= Surahs.COUNT) return;
         try {
             SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            p.edit().putBoolean(STOP, false).putString(EVENT, "resumed " + now()).apply();
+            p.edit().putBoolean(STOP, false).putString(EVENT, "استُؤنف التنزيل " + now()).apply();
             Intent i = new Intent(c, DownloadService.class);
             if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
             else c.startService(i);
@@ -135,13 +135,13 @@ public class DownloadService extends Service {
                 startForeground(NOTIF, note("جاري التنزيل", 0, 0));
             }
         } catch (Exception e) {
-            note(this, "startForeground failed");
+            note(this, "تعذّر التشغيل");
             stopSelf();
             return START_NOT_STICKY;
         }
         if (!running) {
             running = true;
-            note(this, "service started");
+            note(this, "بدأت الخدمة");
             acquire();
             worker = new Thread(new Runnable() {
                 public void run() {
@@ -156,7 +156,7 @@ public class DownloadService extends Service {
     /** The task was swiped away. Put the service back a few seconds later instead of dying. */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        note(this, "task removed");
+        note(this, "أُغلق التطبيق");
         if (queueActive(this)) {
             AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             if (am != null) {
@@ -169,7 +169,7 @@ public class DownloadService extends Service {
                 try {
                     if (Build.VERSION.SDK_INT >= 23) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
                     else am.set(AlarmManager.RTC_WAKEUP, at, pi);
-                    note(this, "restart alarm set");
+                    note(this, "إعادة التشغيل مجدولة");
                 } catch (Exception e) {
                     DownloadJob.schedule(this);
                 }
@@ -253,7 +253,7 @@ public class DownloadService extends Service {
         running = false;
         SharedPreferences p = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         p.edit().putBoolean(ACTIVE, done ? false : queueActive(this))
-                .putString(EVENT, (done ? "finished " : "stopped ") + now()).apply();
+                .putString(EVENT, (done ? "تم التنزيل والتشفير " : "توقف " + now()).apply();
         if (lock != null && lock.isHeld()) lock.release();
         try {
             stopForeground(true);
@@ -265,7 +265,7 @@ public class DownloadService extends Service {
     @Override
     public void onDestroy() {
         running = false;
-        note(this, "service destroyed");
+        note(this, "أوقفه النظام");
         if (lock != null && lock.isHeld()) lock.release();
         super.onDestroy();
     }

@@ -385,8 +385,10 @@ public class MainActivity extends Activity {
         }
         if (serviceView != null) {
             boolean run = DownloadService.isRunning();
-            serviceView.setText("الخدمة: " + (run ? "شغالة الآن" : "واقفة")
-                    + " · " + DownloadService.lastEvent(this));
+            String line = "محمّلة " + have + " من " + Surahs.COUNT
+                    + (run ? " · التنزيل شغال الآن" : " · التنزيل واقف");
+            if (!run) line += " · آخر حدث: " + DownloadService.lastEvent(this);
+            serviceView.setText(line);
             serviceView.setTextColor(run ? GOLD : DIM);
         }
     }
