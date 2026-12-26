@@ -253,7 +253,7 @@ public class DownloadService extends Service {
         running = false;
         SharedPreferences p = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         p.edit().putBoolean(ACTIVE, done ? false : queueActive(this))
-                .putString(EVENT, (done ? "تم التنزيل والتشفير " : "توقف " + now()).apply();
+                .putString(EVENT, (done ? "تم التنزيل والتشفير " : "توقف ") + now()).apply();
         if (lock != null && lock.isHeld()) lock.release();
         try {
             stopForeground(true);
