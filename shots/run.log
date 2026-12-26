@@ -30061,3 +30061,5 @@ row 114 measured=114 name=الناس state=3->3 pos=939->6950 PASS
 SHOT row-fares-114
 UIDUMP row-fares-114
 SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
+PUSHED sweep-done-fares
+DONE-SWEEP-fares
