@@ -1,44 +1,52 @@
 --------- beginning of system
-12-26 00:34:38.233   553  2588 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
+12-26 00:44:20.957   561  1499 D JobScheduler: executeRunCommand(): com.instinct.quran2/null/0 4207 s=false f=true
 --------- beginning of main
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed live tcp sockets for uids={10177} in 1ms
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-26 00:34:38.481   553   817 D InetDiagMessage: Destroyed live tcp sockets for uids={20177} in 0ms
-12-26 00:34:39.513  2696  2696 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.513   553   817 W IPCThreadState: Sending oneway calls to frozen process.
-12-26 00:34:39.525  1201  2841 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
-12-26 00:34:39.525  1201  2841 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
-12-26 00:34:39.527  3590  3635 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
-12-26 00:34:39.528  3590  3654 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[934a1516-4292]>Handler" thread_id=65 ]
-12-26 00:34:39.537  3590  3654 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=65 ]
-12-26 00:34:39.692   356   356 I netd    : tetherGetStats() -> {[]} <0.42ms>
-12-26 00:34:39.698   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.15ms>
-12-26 00:34:39.700   356   356 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.53ms>
-12-26 00:34:39.701   356   356 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.43ms>
-12-26 00:34:40.793   356   356 I netd    : tetherGetStats() -> {[]} <2.17ms>
-12-26 00:34:40.802   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
-12-26 00:34:41.895   356   356 I netd    : tetherGetStats() -> {[]} <3.94ms>
-12-26 00:34:41.900   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
-12-26 00:34:41.904   356   356 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.49ms>
-12-26 00:34:41.904   356   356 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.33ms>
-12-26 00:34:43.204   356   356 I netd    : tetherGetStats() -> {[]} <0.30ms>
-12-26 00:34:43.208   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
-12-26 00:34:43.523   553   655 D ActivityManager: freezing 2326 com.google.android.apps.wallpaper
-12-26 00:34:43.527   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-26 00:34:43.528   553   817 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-26 00:34:43.528   553   817 D InetDiagMessage: Destroyed live tcp sockets for uids={10177} in 4ms
-12-26 00:34:44.296   356   356 I netd    : tetherGetStats() -> {[]} <0.57ms>
-12-26 00:34:44.304   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
-12-26 00:34:44.309   356   356 I netd    : bandwidthRemoveInterfaceQuota(eth0) <1.59ms>
-12-26 00:34:44.311   356   356 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.94ms>
-12-26 00:34:45.400   356   356 I netd    : tetherGetStats() -> {[]} <0.90ms>
-12-26 00:34:45.406   356   356 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
-12-26 00:34:45.563   553   586 D OomAdjuster: Not killing cached processes
+12-26 00:44:21.383   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:21.383   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:21.967  1382  2035 I IPCThreadState: oneway function results for code 2 on binder at 0x7c24fae65920 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-26 00:44:21.968   561  1499 D OomAdjuster: Not killing cached processes
+12-26 00:44:21.998   364   402 I netd    : tetherGetStats() -> {[]} <0.97ms>
+12-26 00:44:22.329  2772  2772 W JobService: onNetworkChanged() not implemented in com.instinct.quran2.RepairJob. Must override in a subclass.
+12-26 00:44:22.335   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.335  1207  1220 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-26 00:44:22.335  1207  1220 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-26 00:44:22.335   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.335   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.335   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.335   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.336   561   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:22.338  3726  3776 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-26 00:44:22.338  3726  3922 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3e1523bc-0973]>Handler" thread_id=80 ]
+12-26 00:44:22.348  3726  3922 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=80 ]
+12-26 00:44:22.446   364   402 I netd    : tetherGetStats() -> {[]} <0.68ms>
+12-26 00:44:22.451   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-26 00:44:22.515   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-26 00:44:23.623   364   402 I netd    : tetherGetStats() -> {[]} <1.10ms>
+12-26 00:44:23.630   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.07ms>
+12-26 00:44:23.631   364   402 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.61ms>
+12-26 00:44:23.632   364   402 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.88ms>
+12-26 00:44:24.790   364   402 I netd    : tetherGetStats() -> {[]} <0.40ms>
+12-26 00:44:24.798   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-26 00:44:25.960   364   402 I netd    : tetherGetStats() -> {[]} <0.40ms>
+12-26 00:44:25.966   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-26 00:44:25.968   364   402 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.48ms>
+12-26 00:44:25.968   364   402 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.47ms>
+12-26 00:44:26.973   561   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 00:44:26.974   561   819 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 00:44:26.974   561   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10131} in 1ms
+12-26 00:44:26.974   561   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 00:44:26.975   561   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 00:44:26.975   561   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20131} in 2ms
+12-26 00:44:27.118   364   402 I netd    : tetherGetStats() -> {[]} <0.47ms>
+12-26 00:44:27.122   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.28ms>
+12-26 00:44:28.270   364   402 I netd    : tetherGetStats() -> {[]} <0.74ms>
+12-26 00:44:28.276   364   402 I netd    : bandwidthSetGlobalAlert(2097152) <0.17ms>
+12-26 00:44:28.278   364   402 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.65ms>
+12-26 00:44:28.279   364   402 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.49ms>
+12-26 00:44:28.373   561   591 D OomAdjuster: Not killing cached processes
+12-26 00:44:29.070  2772  2778 I instinct.quran2: Background concurrent mark compact GC freed 5004KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4392KB/8785KB, paused 130us,7.145ms total 39.515ms
+12-26 00:44:29.116  1207  4586 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.droidguard.DroidGuardGcmTaskService started execution. cause:7 exec_start_elapsed_seconds: 164 [CONTEXT service_id=218 ]
+12-26 00:44:29.128   561  2232 D ActivityManager: sync unfroze 2015 com.google.android.gms.unstable for 6
+12-26 00:44:29.156  1207  4585 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.droidguard.DroidGuardGcmTaskService finished executing. cause:7 result: 1 elapsed_millis: 54 uptime_millis: 54 exec_start_elapsed_seconds: 164 [CONTEXT service_id=218 ]
+--------- beginning of kernel
+12-26 00:44:29.304     0     0 I logd    : logdr: UID=0 GID=0 PID=4589 n tail=1500 logMask=99 pid=0 start=0ns deadline=0ns
