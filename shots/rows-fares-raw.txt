@@ -18,3 +18,13 @@ row 17 measured=17 name=الإسراء state=3->3 pos=0->5986 PASS
 row 18 measured=18 name=الكهف state=3->3 pos=0->6997 PASS
 row 19 measured=19 name=مريم state=3->3 pos=971->6983 PASS
 row 20 measured=20 name=طه state=3->3 pos=0->6970 PASS
+row 21 measured=21 name=الأنبياء state=3->3 pos=889->6904 PASS
+row 22 measured=22 name=الحج state=3->3 pos=982->7000 PASS
+row 23 measured=23 name=المؤمنون state=3->3 pos=990->7009 PASS
+row 24 measured=24 name=النور state=3->3 pos=0->7005 PASS
+row 25 measured=25 name=الفرقان state=3->3 pos=976->6989 PASS
+row 26 measured=26 name=الشعراء state=3->3 pos=0->6987 PASS
+row 27 measured=27 name=النمل state=3->3 pos=970->6982 PASS
+row 28 measured=28 name=القصص state=3->3 pos=0->5933 PASS
+row 29 measured=29 name=العنكبوت state=3->3 pos=0->6942 PASS
+row 30 measured=30 name=الروم state=3->3 pos=0->6997 PASS
