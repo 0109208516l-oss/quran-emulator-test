@@ -29912,3 +29912,20 @@ poll 3 stored=28/114
 poll 4 stored=54/114
 poll 5 stored=114/114
 LIBRARY READY fares 114
+PUSHED sweep-library-fares
+row 1 measured=1 name=الفاتحة state=3->3 pos=950->6966 PASS
+SHOT row-fares-1
+UIDUMP row-fares-1
+row 2 measured=2 name=البقرة state=3->3 pos=971->7988 PASS
+SHOT row-fares-2
+UIDUMP row-fares-2
+row 3 measured=3 name=آل عمران state=3->3 pos=0->5947 PASS
+SHOT row-fares-3
+UIDUMP row-fares-3
+row 4 measured=4 name=النساء state=3->3 pos=0->5945 PASS
+row 5 measured=5 name=المائدة state=3->3 pos=0->5931 PASS
+row 6 measured=6 name=الأنعام state=3->3 pos=0->5956 PASS
+row 7 measured=7 name=الأعراف state=3->3 pos=0->6000 PASS
+row 8 measured=8 name=الأنفال state=3->3 pos=910->6924 PASS
+row 9 measured=9 name=التوبة state=3->3 pos=0->5902 PASS
+row 10 measured=10 name=يونس state=3->3 pos=0->6003 PASS
