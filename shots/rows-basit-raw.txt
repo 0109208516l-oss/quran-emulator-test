@@ -1,0 +1,10 @@
+row 1 measured=1 name=الفاتحة state=3->3 pos=876->6895 PASS
+row 2 measured=2 name=البقرة state=3->3 pos=0->5938 PASS
+row 3 measured=3 name=آل عمران state=3->3 pos=957->6974 PASS
+row 4 measured=4 name=النساء state=3->3 pos=1016->7032 PASS
+row 5 measured=5 name=المائدة state=3->3 pos=0->5977 PASS
+row 6 measured=6 name=الأنعام state=3->3 pos=934->6949 PASS
+row 7 measured=7 name=الأعراف state=3->3 pos=989->7004 PASS
+row 8 measured=8 name=الأنفال state=3->3 pos=0->5980 PASS
+row 9 measured=9 name=التوبة state=3->3 pos=0->5979 PASS
+row 10 measured=10 name=يونس state=3->3 pos=0->6012 PASS
