@@ -30384,3 +30384,46 @@ UIDUMP after-reciter2
 RECITER SWITCH FAILED
 reciter not set - stopping so the sweep is not meaningless
 PUSHED sweep-noreciter-basit
+START 2026-12-26T03:15:38Z
+job fdbf2ce84280bb7645a24fe6908efd1f mode=sweep-basit
+=== fetch apk
+using the apk committed in the repo
+321c2b7ea210f007e7eb8a287ee397d1  app.apk
+-rw-r--r-- 1 runner runner 31913 Dec 26 03:15 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 35s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SWEEP basit (عبد الباسط عبد الصمد)
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set عبد الباسط عبد الصمد (home screen shows it)
+PLAYER already
+text="عبد الباسط عبد الصمد"
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for basit
+SHOT dl-started
+poll 1 stored=2/114
+poll 2 stored=6/114
+poll 3 stored=11/114
+poll 4 stored=20/114
+poll 5 stored=29/114
+poll 6 stored=42/114
+SHOT lib-basit
+poll 7 stored=86/114
+poll 8 stored=114/114
+LIBRARY READY basit 114
