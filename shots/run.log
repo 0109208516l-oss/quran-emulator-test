@@ -29992,3 +29992,14 @@ row 59 measured=59 name=الحشر state=3->3 pos=896->6906 PASS
 row 60 measured=60 name=الممتحنة state=3->3 pos=906->6918 PASS
 SHOT row-fares-60
 UIDUMP row-fares-60
+PUSHED sweep-fares-60
+row 61 measured=61 name=الصف state=3->3 pos=787->6799 PASS
+row 62 measured=62 name=الجمعة state=3->3 pos=864->6877 PASS
+row 63 measured=63 name=المنافقون state=3->3 pos=882->6895 PASS
+row 64 measured=64 name=التغابن state=3->3 pos=1004->7023 PASS
+row 65 measured=65 name=الطلاق state=3->3 pos=943->6956 PASS
+row 66 measured=66 name=التحريم state=3->3 pos=846->6862 PASS
+row 67 measured=67 name=الملك state=3->3 pos=940->6952 PASS
+row 68 measured=68 name=القلم state=3->3 pos=953->6967 PASS
+row 69 measured=69 name=الحاقة state=3->3 pos=901->6915 PASS
+row 70 measured=70 name=المعارج state=3->3 pos=943->6955 PASS
