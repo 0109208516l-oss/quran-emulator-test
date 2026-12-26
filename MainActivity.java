@@ -198,7 +198,7 @@ public class MainActivity extends Activity {
         root.setPadding(14, 14, 14, 14);
 
         root.addView(tv("القرآن الكريم", 22, GOLD, true), lp(-1, -2));
-        repairView = tv("مؤقت النوم", 12, DIM, false);
+        repairView = tv("إصلاح: " + repairStatus, 12, DIM, false);
         root.addView(repairView, lp(-1, -2));
 
         // the medallion takes whatever height is left, so the player fills the screen
