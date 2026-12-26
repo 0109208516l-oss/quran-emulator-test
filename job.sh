@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon dl-bg; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -862,6 +862,72 @@ if [ "$MODE" = "dl-bg" ]; then
   shot dlbg-04-after
   uitxt dlbg-after
   push_shots "dl-bg"
+  exit 0
+fi
+
+# ================= dl-keep: play while downloading, then kill the process and resume =================
+if [ "$MODE" = "dl-keep" ]; then
+  echo "=== DL-KEEP: play while the queue is filling, then kill the process and watch it resume"
+  pick_reciter "فارس عباد" || { echo "reciter not set"; push_shots "dlkeep-noreciter"; exit 1; }
+  adb shell "rm -rf $LIB/fares" > /dev/null 2>&1
+  sleep 2
+  open_list || { echo "list not reached"; push_shots "dlkeep-nolist"; exit 1; }
+  tap_text "تنزيل الكل" || { echo "NO DOWNLOAD BUTTON"; push_shots "dlkeep-nobutton"; exit 1; }
+  for w in $(seq 1 30); do
+    raw=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+    echo "dlkeep start $w raw=${raw:-0}"
+    [ "${raw:-0}" -ge 4 ] && break
+    sleep 5
+  done
+
+  echo "=== play surah 1 while the queue is still filling"
+  raw_play=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "raw files at the moment playback starts: ${raw_play:-0}"
+  adb shell am start -n $PKG/.MainActivity --ei surah 1 > /dev/null 2>&1
+  s1=""; p1=""
+  for w in $(seq 1 12); do
+    sleep 2
+    s1=$(st); [ "$s1" = "3" ] && break
+    [ "$s1" = "2" ] && adb shell cmd media_session dispatch play > /dev/null 2>&1
+  done
+  p1=$(pos); n1=$(meta_name); a1=$(meta_artist)
+  sleep 7
+  s2=$(st); p2=$(pos)
+  raw_still=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "PLAY-WHILE-DOWNLOAD: state=$s1->$s2 pos=${p1:-?}->${p2:-?} name=[${n1:-none}] artist=[${a1:-none}] raw=${raw_play:-0}->${raw_still:-0}"
+  shot dlkeep-playing
+  uitxt dlkeep-playing
+
+  echo "=== backgrounding, then killing the process outright"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 3
+  adb shell "ls -l $LIB/fares" > shots/dlkeep-before-kill.txt 2>&1
+  adb shell "du -sk $LIB/fares" >> shots/dlkeep-before-kill.txt 2>&1
+  pid_before=$(adb shell pidof $PKG | tr -dc '0-9')
+  echo "pid before kill: [${pid_before:-none}]"
+  adb shell am kill $PKG > /dev/null 2>&1
+  sleep 3
+  pid_after=$(adb shell pidof $PKG | tr -dc '0-9')
+  echo "pid right after am kill: [${pid_after:-none}]"
+  shot dlkeep-after-kill
+  sleep 25
+  adb shell "ls -l $LIB/fares" > shots/dlkeep-after-restart.txt 2>&1
+  adb shell "du -sk $LIB/fares" >> shots/dlkeep-after-restart.txt 2>&1
+  pid_restart=$(adb shell pidof $PKG | tr -dc '0-9')
+  echo "pid 25s later: [${pid_restart:-none}]"
+  raw_after_kill=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "raw files after the kill and restart: ${raw_after_kill:-0}"
+
+  echo "=== 60 more seconds with the app still off screen"
+  sleep 60
+  raw_later=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
+  echo "raw files a minute later: ${raw_later:-0}"
+  adb shell "ls -l $LIB/fares" > shots/dlkeep-final.txt 2>&1
+  adb shell cmd statusbar expand-notifications > /dev/null 2>&1
+  sleep 3
+  shot dlkeep-notification
+  adb shell cmd statusbar collapse > /dev/null 2>&1
+  push_shots "dl-keep"
   exit 0
 fi
 
