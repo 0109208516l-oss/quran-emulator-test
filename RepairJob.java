@@ -23,6 +23,13 @@ public class RepairJob extends JobService {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
+            if (js.getPendingJob(JOB_ID) != null) {
+                // already armed: re-scheduling would reset the period and make the job run again
+                // immediately, which is what produced the reschedule storm
+                c.getSharedPreferences("repair", Context.MODE_PRIVATE).edit()
+                        .putBoolean("armed", true).apply();
+                return;
+            }
             JobInfo.Builder b = new JobInfo.Builder(JOB_ID, new ComponentName(c, RepairJob.class))
                     .setPeriodic(12L * 60L * 60L * 1000L)
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
@@ -56,7 +63,7 @@ public class RepairJob extends JobService {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                int checked = 0, sound = 0, broken = 0, fixed = 0, missing = 0;
+                int checked = 0, sound = 0, broken = 0, fixed = 0, missing = 0, left = 0;
                 StringBuilder log = new StringBuilder();
                 for (int rec = 0; rec < Lib.REC_ID.length; rec++) {
                     if (Lib.countStored(RepairJob.this, rec) == 0) continue; // reciter never used
@@ -72,42 +79,54 @@ public class RepairJob extends JobService {
                             continue;
                         }
                         broken++;
-                        boolean done;
-                        try {
-                            Lib.fetch(RepairJob.this, rec, n);
-                            done = Lib.ok(RepairJob.this, rec, n);
-                        } catch (Exception e) {
-                            done = false;
+                        boolean done = false;
+                        String why = "";
+                        for (int attempt = 1; attempt <= 2 && !done; attempt++) {
+                            try {
+                                Lib.fetch(RepairJob.this, rec, n);
+                                done = Lib.ok(RepairJob.this, rec, n);
+                                if (!done) why = "الملف الجديد لم يجتز الفحص";
+                            } catch (Exception e) {
+                                why = String.valueOf(e);
+                                android.util.Log.w("quran", "repair fetch failed " + Lib.REC_ID[rec]
+                                        + "/" + Surahs.three(n) + " attempt " + attempt + ": " + e);
+                            }
+                            if (!done && attempt < 2) {
+                                try { Thread.sleep(3000); } catch (InterruptedException ignored) { }
+                            }
                         }
                         String tag = Lib.REC_ID[rec] + "/" + Surahs.three(n);
                         if (done) {
                             fixed++;
                             log.append("أُصلح ").append(tag).append(" · ");
                         } else {
-                            f.delete();
-                            log.append("حُذف ").append(tag).append(" · ");
+                            // keep the container: a failed download must not cost the surah
+                            left++;
+                            log.append("تعذّر إصلاح ").append(tag).append(" (").append(why).append(") · ");
                         }
                     }
                 }
                 String report = "إصلاح تلقائي: فُحصت " + checked + " · سليمة: " + sound
                         + " · تالفة: " + broken + " · أُصلح: " + fixed
-                        + (missing > 0 ? " · ناقصة: " + missing : "");
+                        + (missing > 0 ? " · ناقصة: " + missing : "")
+                        + (left > 0 ? " · تعذّر إصلاح: " + left : "");
                 if (log.length() > 0) report = report + "\n" + log.toString();
                 SharedPreferences p = getSharedPreferences("repair", MODE_PRIVATE);
                 p.edit().putString("lastReport", report)
                         .putLong("lastRun", System.currentTimeMillis())
                         .putInt("checked", checked).putInt("sound", sound)
                         .putInt("broken", broken).putInt("fixed", fixed)
-                        .putInt("missing", missing).apply();
+                        .putInt("missing", missing).putInt("unrepaired", left).apply();
                 // Disarm only when every reciter in use holds all 114 containers and every one
                 // verified. A library that is still filling up, or damage that could not be
                 // repaired, keeps the 12-hour watch armed so the next pass can fix it.
-                boolean complete = missing == 0 && (broken - fixed) == 0;
+                boolean complete = missing == 0 && left == 0;
                 if (complete) {
                     cancel(RepairJob.this);
                     p.edit().putBoolean("armed", false).apply();
                 } else {
-                    schedule(RepairJob.this);
+                    // the periodic job stays scheduled; schedule() is a no-op while it is pending
+                    p.edit().putBoolean("armed", true).apply();
                 }
                 jobFinished(params, false);
             }
