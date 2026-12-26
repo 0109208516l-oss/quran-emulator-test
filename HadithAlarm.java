@@ -52,6 +52,7 @@ public class HadithAlarm extends BroadcastReceiver {
                 .putLong("hadithEvery", every)
                 .putLong("hadithNext", at)
                 .apply();
+        android.util.Log.i("quran", "hadith armed every=" + every + " at=" + at);
     }
 
     public static void cancel(Context c) {
@@ -72,6 +73,7 @@ public class HadithAlarm extends BroadcastReceiver {
             if (every > 0) arm(c, every);
             return;
         }
+        android.util.Log.i("quran", "hadith alarm fired action=" + action + " every=" + every);
         if (every <= 0) return;
         post(c);
         arm(c, every); // the next one
@@ -87,7 +89,10 @@ public class HadithAlarm extends BroadcastReceiver {
                     .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .setAutoCancel(true);
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-            if (nm != null) nm.notify(NOTIFICATION_ID, nb.build());
+            if (nm != null) {
+                nm.notify(NOTIFICATION_ID, nb.build());
+                android.util.Log.i("quran", "hadith notification posted");
+            }
         } catch (Throwable ignored) {
         }
     }
