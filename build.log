@@ -23,7 +23,7 @@ Loading package information...                                                  
 + echo sdk.dir=/usr/local/lib/android/sdk
 + curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 + ls -l /tmp/gradle.zip
--rw-r--r-- 1 runner runner 134184980 Dec 26 15:53 /tmp/gradle.zip
+-rw-r--r-- 1 runner runner 134184980 Dec 26 15:54 /tmp/gradle.zip
 + mkdir -p /home/runner/g
 + unzip -q /tmp/gradle.zip -d /home/runner/g
 + python3 tools/build_quran_text.py
@@ -78,8 +78,8 @@ to this project's gradle.properties.
 > Task :preDebugBuild UP-TO-DATE
 > Task :mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :checkDebugAarMetadata
-> Task :generateDebugResValues
 > Task :javaPreCompileDebug
+> Task :generateDebugResValues
 > Task :mapDebugSourceSetPaths
 > Task :generateDebugResources
 > Task :packageDebugResources
@@ -90,25 +90,25 @@ to this project's gradle.properties.
 > Task :processDebugMainManifest
 > Task :processDebugManifest
 > Task :mergeDebugShaders
-> Task :processDebugManifestForPackage
 > Task :compileDebugShaders NO-SOURCE
 > Task :generateDebugAssets UP-TO-DATE
 > Task :mergeDebugAssets
 > Task :desugarDebugFileDependencies
 > Task :processDebugJavaRes NO-SOURCE
-> Task :checkDebugDuplicateClasses
-> Task :mergeDebugStartupProfile
+> Task :processDebugManifestForPackage
 > Task :compressDebugAssets
-> Task :mergeExtDexDebug
-> Task :mergeLibDexDebug
-> Task :mergeDebugJniLibFolders
-> Task :mergeDebugNativeLibs NO-SOURCE
+> Task :checkDebugDuplicateClasses
 > Task :mergeDebugJavaResource
+> Task :mergeDebugStartupProfile
+> Task :mergeDebugJniLibFolders
+> Task :mergeExtDexDebug
+> Task :mergeDebugNativeLibs NO-SOURCE
 > Task :stripDebugDebugSymbols NO-SOURCE
+> Task :mergeLibDexDebug
 > Task :processDebugResources
 > Task :validateSigningDebug
 
-> Task :compileDebugJavaWithJavac FAILED
+> Task :compileDebugJavaWithJavac
 /home/runner/work/quran-emulator-test/quran-emulator-test/Lib.java:260: error: '}' expected
         { 868, 106038, 72640, 74452, 57765, 60657, 68106, 25635, 51326, 44109, 46203, 37969, 17537, 18355, 15529, 38407, 31815, 31819, 21326, 28051, 26586, 28492, 24594, 28965, 19307, 32116, 26442, 30999, 21621, 18569, 11692, 8550, 30191, 19168, 19708, 16034, 20251, 15446, 14383, 24085, 16690, 16950, 17646, 7534, 9455, 12289, 10776, 10613, 6856, 7435, 7948, 6778, 7174, 7518, 9542, 9362, 11459, 9585, 9433, 7187, 4512, 3846, 4115, 5269, 5879, 5981, 6737, 6620, 5859, 4852, 4646, 5455, 4228, 5329, 3504, 5440, 4277, 4171, 4052, 3427, 2365, 2000, 4064, 2425, 2427, 1562, 1621, 2176, 3300, 1762, 1320, 1703, 983, 617, 873, 1552, 705, 1872, 912, 1055, 960, 789, 391, 787, 636, 534, 656, 344, 721, 502, 576, 315, 490, 584 }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
@@ -248,6 +248,8 @@ to this project's gradle.properties.
     }
     ^
 46 errors
+
+> Task :compileDebugJavaWithJavac FAILED
 
 FAILURE: Build failed with an exception.
 
@@ -451,5 +453,5 @@ Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Com
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
 
 
-BUILD FAILED in 30s
+BUILD FAILED in 26s
 26 actionable tasks: 26 executed
