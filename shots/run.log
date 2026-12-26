@@ -31869,3 +31869,83 @@ UIDUMP dlnotif-list-before
 NOTFOUND تنزيل الكل
 NO DOWNLOAD BUTTON
 PUSHED dlnotif-nobutton
+START 2026-12-26T14:54:35Z
+job 29a0ba759846f4d1c90f5a71c2c20370 mode=dl-notif
+=== fetch apk
+using the apk committed in the repo
+3c25a1849d612b96caf638ca83bfcec6  app.apk
+-rw-r--r-- 1 runner runner 43944 Dec 26 14:54 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== DL-NOTIF: POST_NOTIFICATIONS prompt, the progress notification, and the in-app line
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+=== taking the notification permission away first, so the prompt has to appear
+LIST via القرآن
+--- notification permission before the press:
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+SHOT dlnotif-00-list-before
+UIDUMP dlnotif-list-before
+SHOT dlnotif-01-prompt
+UIDUMP dlnotif-prompt
+--- what is on screen after the press:
+Let app always run in background?
+Allowing القرآن الكريم to always run in the background may reduce battery life. &#10;&#10;You can change this later from Settings &gt; Apps.
+Deny
+Allow
+=== allowing the permission
+SHOT dlnotif-02-after-allow
+--- notification permission after the press:
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+=== the in-app line while it runs
+UIDUMP dlnotif-list-running
+=== the shade
+SHOT dlnotif-03-shade
+UIDUMP dlnotif-shade
+--- shade texts
+2:58
+Sat, Dec 26
+T-Mobile
+100%
+Internet, AndroidWifi
+Internet
+Bluetooth, On
+Bluetooth
+Flashlight, Camera in use
+Flashlight
+Do Not Disturb, Off
+Do Not Disturb
+Alarm, No alarm set
+Alarm
+Airplane mode, Off
+Airplane mode
+Silent
+Android System
+2
+AT Translated Set 2 keyboard configured
+Keyboard layout set to English (US). Tap to change.
+Serial console enabled
+Performance is impacted. To disable, check bootloader.
+Manage
+=== the diagnostics screen
+SHOT dlnotif-04-diag
+UIDUMP dlnotif-diag
+--- diagnostics texts
+Allow ‎‫القرآن الكريم‬‎ to send you notifications?
+Allow
+Don’t allow
+PUSHED dl-notif
