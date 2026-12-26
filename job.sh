@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif read; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif read notif2; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -1140,6 +1140,56 @@ if [ "$MODE" = "read" ]; then
   echo "--- player after the screen came back:"; alltext | head -10
 
   push_shots "read"
+  exit 0
+fi
+
+# ================= notif2: the quran2 download notification, and audio with the screen off ==========
+if [ "$MODE" = "notif2" ]; then
+  PKG=com.instinct.quran2
+  ACT=com.instinct.quran2/.MainActivity
+  LIB=/data/data/$PKG/files/quran
+  echo "=== NOTIF2: download visible in the shade, then playback with the screen off"
+  adb shell wm size 1080x2400
+  adb shell wm density 480
+  sleep 5
+  echo "wm: $(adb shell wm size | tr -d '\r') / $(adb shell wm density | tr -d '\r')"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  echo "notif permission: $(adb shell dumpsys package $PKG | grep -m1 -o 'POST_NOTIFICATIONS: granted=[a-z]*')"
+  launch_home
+  open_list || true
+  tap_text "تنزيل الكل" || echo "download-all not found"
+  sleep 10
+  echo "stored after 10s: $(lib_count fares)"
+  adb shell cmd statusbar expand-notifications >/dev/null 2>&1
+  sleep 4
+  shot n1-shade-early
+  adb shell dumpsys notification --noredact > shots/n1-notif.txt 2>&1
+  echo "--- notification early:"; grep -a -A10 "pkg=$PKG" shots/n1-notif.txt | grep -aiE "android.title|android.text|android.subText|progress|channel=" | head -8
+  sleep 40
+  shot n2-shade-later
+  adb shell dumpsys notification --noredact > shots/n2-notif.txt 2>&1
+  echo "--- notification later:"; grep -a -A10 "pkg=$PKG" shots/n2-notif.txt | grep -aiE "android.title|android.text|android.subText|progress|channel=" | head -8
+  echo "stored after 50s: $(lib_count fares)"
+  adb shell cmd statusbar collapse >/dev/null 2>&1
+  sleep 2
+
+  echo "=== playback with the screen off"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
+  for w in $(seq 1 15); do sleep 2; s=$(st); [ "$s" = "3" ] && break; done
+  p1=$(pos); echo "screen on: state=$s pos=$p1 surah=[$(meta_name)]"
+  adb shell input keyevent 26 >/dev/null 2>&1
+  sleep 8
+  shot n3-screen-off
+  sleep 22
+  p2=$(pos); s2=$(st); echo "screen off: state=$s2 pos=$p2"
+  adb shell dumpsys media_session > shots/n3-media.txt 2>&1
+  adb shell dumpsys notification --noredact > shots/n3-notif.txt 2>&1
+  echo "--- player notification while the screen was off:"; grep -a -A8 "pkg=$PKG" shots/n3-notif.txt | grep -aiE "android.title|android.text" | head -4
+  adb shell input keyevent 26 >/dev/null 2>&1; sleep 3
+  shot n4-screen-on
+  push_shots "notif2"
   exit 0
 fi
 

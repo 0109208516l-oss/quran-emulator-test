@@ -1,0 +1,67 @@
+# trigger 13 - mode selectable, harness committed in the repo
+name: proof
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "screens | probe | repair | probe-bg | icon | dl-bg | dl-keep | dl-notif | sweep-fares | sweep-basit | read | notif2"
+        required: true
+        default: "screens"
+        type: choice
+        options:
+          - screens
+          - probe
+          - repair
+          - probe-bg
+          - icon
+          - dl-bg
+          - dl-keep
+          - dl-notif
+          - sweep-fares
+          - sweep-basit
+          - read
+          - notif2
+
+permissions:
+  contents: write
+
+env:
+  JOB_URL: "https://drive.usercontent.google.com/download?id=1EKfHqrne2C5dXUjubHzdFJCWBgVfA6nU&export=download&confirm=t"
+  MODE: ${{ github.event.inputs.mode }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch job script
+        run: |
+          mkdir -p shots
+          if [ -s job.sh ]; then
+            echo "using the job.sh committed in the repo"
+          else
+            curl -sSL --retry 3 --max-time 120 -o job.sh "$JOB_URL"
+          fi
+          wc -c job.sh
+          head -3 job.sh
+      - name: execute
+        run: bash job.sh
+      - name: commit logs
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "shots [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED $i"; break; fi
+            sleep $((i * 5))
+          done
