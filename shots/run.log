@@ -31595,8 +31595,8 @@ UIDUMP row-fares-114
 SWEEP fares done: PASS=114 FAIL=0 failed_surahs=[]
 PUSHED sweep-done-fares
 DONE-SWEEP-fares
-START 2026-12-26T13:24:19Z
-job 6b08c92ef719133acf4a5346c4a9e3a6 mode=icon
+START 2026-12-26T13:24:37Z
+job 6b08c92ef719133acf4a5346c4a9e3a6 mode=dl-bg
 === fetch apk
 using the apk committed in the repo
 c845586580b431b200b357c672677c51  app.apk
@@ -31606,36 +31606,60 @@ yes: standard output: Broken pipe
 === kvm
 ACCEL=-accel on
 === boot emulator (guest internet needs the dns flag)
-BOOTED at 40s
+BOOTED at 45s
 === guest net check
 ping rc=1
 === install
 install rc=0
 Performing Streamed Install
 Success
-=== ICON: what the system shows for the app
-    versionCode=80 minSdk=24 targetSdk=34
-    versionName=8.0
-      firstInstallTime=2026-12-26 13:25:52
-priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-com.instinct.quran2/.MainActivity
-Segmentation fault 
-SHOT icon-home
-SHOT icon-drawer
-UIDUMP icon-drawer
---- drawer texts
-Sat, Dec 26
-Saturday, Dec 26, 1:26 PM
-Google
-Calendar
-Sign in to view your schedule
-Sign in
-Gmail
-Chrome
-YouTube
-Photos
-Messages
-القرآن الكريم
---- entries mentioning the app label:
-1
-PUSHED icon
+=== DL-BG: the whole set downloaded while the app is not on screen, then one encryption pass
+UIDUMP reciter
+SHOT reciter
+UIDUMP after-reciter
+RECITER set فارس عباد (home screen shows it)
+LIST via القرآن
+SHOT dlbg-00-list
+library before: [0] files
+=== waiting for the first files to land
+dlbg start 1 raw=2
+dlbg start 2 raw=2
+dlbg start 3 raw=2
+dlbg start 4 raw=3
+dlbg start 5 raw=4
+dlbg start 6 raw=4
+dlbg start 7 raw=5
+SHOT dlbg-01-downloading
+UIDUMP dlbg-downloading
+=== leaving the app: HOME, then the notification shade
+SHOT dlbg-02-home
+SHOT dlbg-03-notification
+UIDUMP dlbg-notification
+raw before the screen goes off: 7
+=== screen off for 90 seconds, no app on screen
+raw after 90s with the screen off: 35
+=== polling until the whole set is on disk and encrypted
+poll 1 raw=35 enc=0 kb=11807242
+poll 2 raw=37 enc=0 kb=12216762
+poll 3 raw=39 enc=0 kb=12620242
+poll 4 raw=41 enc=0 kb=13017482
+poll 5 raw=44 enc=0 kb=13410242
+poll 6 raw=47 enc=0 kb=13754922
+poll 7 raw=52 enc=0 kb=14139202
+poll 8 raw=57 enc=0 kb=14522282
+poll 9 raw=61 enc=0 kb=14893722
+poll 10 raw=68 enc=0 kb=15294042
+poll 11 raw=76 enc=0 kb=15688242
+poll 12 raw=88 enc=0 kb=16055002
+poll 13 raw=113 enc=1 kb=17256002
+poll 14 raw=105 enc=9 kb=16698442
+poll 15 raw=89 enc=25 kb=16520402
+poll 16 raw=62 enc=52 kb=16370642
+poll 17 raw=0 enc=114 kb=16305962
+peak size while every file was still plain: 0 KB
+1630596	/data/data/com.instinct.quran2/files/quran/fares
+--- final counts
+raw=0 enc=114
+SHOT dlbg-04-after
+UIDUMP dlbg-after
+PUSHED dl-bg
