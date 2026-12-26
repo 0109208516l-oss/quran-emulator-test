@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <long name="hadithEvery" value="60000" />
-    <long name="hadithNext" value="1798261637940" />
-    <string name="aes">mtBM+HwOhZBY3/YTuApz3L2AcQREa5zQ+lL/P5qKHEI=</string>
+    <long name="hadithNext" value="1798262111405" />
+    <string name="aes">0vlGalM5cKtWfCSMXWU16aIao+RMOQJB9Jjfd18is6I=</string>
 </map>
