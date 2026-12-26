@@ -905,14 +905,27 @@ if [ "$MODE" = "dl-keep" ]; then
   adb shell "du -sk $LIB/fares" >> shots/dlkeep-before-kill.txt 2>&1
   pid_before=$(adb shell pidof $PKG | tr -dc '0-9')
   echo "pid before kill: [${pid_before:-none}]"
-  adb shell am kill $PKG > /dev/null 2>&1
-  sleep 3
+  adb shell "ls -l $LIB/fares" 2>/dev/null | awk '{print $5, $8}' | sort > shots/dlkeep-sizes-before.txt
+  adb shell am crash $PKG > /dev/null 2>&1
+  sleep 4
   pid_after=$(adb shell pidof $PKG | tr -dc '0-9')
-  echo "pid right after am kill: [${pid_after:-none}]"
+  echo "pid after am crash: [${pid_after:-none}]"
+  if [ "${pid_after:-x}" = "${pid_before:-y}" ]; then
+    echo "am crash did not take the process down - killing it outright"
+    adb root > /dev/null 2>&1; sleep 3
+    adb shell "kill -9 ${pid_before:-0}" > /dev/null 2>&1
+    sleep 4
+    pid_after=$(adb shell pidof $PKG | tr -dc '0-9')
+    echo "pid after kill -9: [${pid_after:-none}]"
+  fi
   shot dlkeep-after-kill
   sleep 25
   adb shell "ls -l $LIB/fares" > shots/dlkeep-after-restart.txt 2>&1
   adb shell "du -sk $LIB/fares" >> shots/dlkeep-after-restart.txt 2>&1
+  echo "--- did any file shrink across the kill (a restart from zero would show it):"
+  adb shell "ls -l $LIB/fares" 2>/dev/null | awk '{print $5, $8}' | sort > shots/dlkeep-sizes-after.txt
+  shrunk=$(join -j 2 shots/dlkeep-sizes-before.txt shots/dlkeep-sizes-after.txt 2>/dev/null | awk '$2 > $3' | wc -l)
+  echo "files smaller after the restart than before: ${shrunk:-?}"
   pid_restart=$(adb shell pidof $PKG | tr -dc '0-9')
   echo "pid 25s later: [${pid_restart:-none}]"
   raw_after_kill=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
