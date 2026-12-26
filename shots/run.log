@@ -31149,3 +31149,119 @@ SHOT s8-playing
 SCREENS playback: state=3 pos1=688 pos2=8710 surah=[الفاتحة] reciter=[فارس عباد]
 PUSHED screens
 DONE-SCREENS
+START 2026-12-26T09:15:49Z
+job 61ea8b0c7051833b1266267de94bb74e mode=screens
+=== fetch apk
+using the apk committed in the repo
+78e3b2180ce028fe2a173343c35b7752  app.apk
+-rw-r--r-- 1 runner runner 35165 Dec 26 09:15 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 45s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== SCREENS: list top, list bottom, player playing, mid-download, reciter, hadith, repair
+Physical density: 160
+Override density: 480
+Physical size: 1080x2400
+wm size: Physical size: 1080x2400  density: Physical density: 160
+Override density: 480
+SHOT s1-home
+LIST via القرآن
+SHOT s2-list-top
+rows visible at top: 10
+SHOT s3-list-bottom
+rows visible at bottom: 10
+last rows on screen:
+text="111. المسد — غير محمّلة"
+text="112. الإخلاص — غير محمّلة"
+text="113. الفلق — غير محمّلة"
+text="114. الناس — غير محمّلة"
+PLAYER via المشغل
+SHOT s4-reciter
+UIDUMP s4-reciter
+--- RECITER:
+اختر القارئ
+فارس عباد
+عبد الباسط عبد الصمد
+PLAYER already
+SHOT s5-hadith
+UIDUMP s5-hadith
+--- HADITH:
+الأحاديث
+كل دقيقة
+كل 5 دقائق
+كل 10 دقائق
+كل 15 دقيقة
+كل 30 دقيقة
+كل ساعة
+PLAYER already
+SHOT s6-repair
+UIDUMP s6-repair
+--- REPAIR:
+إصلاح
+فُحصت 0 · سليمة: 0 · تالفة: 0&#10;كل الملفات سليمة
+إغلاق
+=== SCREENS: download-all, then catch it mid-download
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+SHOT s7-mid-download
+--- MID DOWNLOAD:
+text="القرآن الكريم"
+text="فارس عباد"
+text="جاري التحميل… 15 من 114"
+text="تنزيل الكل"
+text="إيقاف التنزيل"
+text="إصلاح"
+text="تشغيل"
+text="مؤقت النوم"
+dl 1 stored=16
+=== SCREENS: play a stored surah and show the clock moving
+SHOT s8-playing
+--- PLAYER:
+القرآن الكريم
+فارس عباد
+جاري التحميل… 15 من 114
+تنزيل الكل
+إيقاف التنزيل
+إصلاح
+تشغيل
+مؤقت النوم
+تفعيل الأحاديث
+المشغل
+تشخيص
+1. الفاتحة — محفوظة
+2. البقرة — محفوظة
+3. آل عمران — محفوظة
+4. النساء — محفوظة
+5. المائدة — محفوظة
+6. الأنعام — محفوظة
+7. الأعراف — محفوظة
+8. الأنفال — محفوظة
+9. التوبة — محفوظة
+10. يونس — محفوظة
+11. هود — محفوظة
+12. يوسف — محفوظة
+13. الرعد — محفوظة
+14. إبراهيم — محفوظة
+15. الحجر — محفوظة
+تنزيل
+16. النحل — غير محمّلة
+تنزيل
+17. الإسراء — غير محمّلة
+تنزيل
+18. الكهف — غير محمّلة
+SCREENS playback: state=3 pos1=705 pos2=8745 surah=[الفاتحة] reciter=[فارس عباد]
