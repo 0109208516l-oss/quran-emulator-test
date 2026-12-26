@@ -619,7 +619,7 @@ public class MainActivity extends Activity {
                 repairStatus = "متوقف";
                 if (repairView != null) repairView.setText("إصلاح: متوقف");
                 String body = "فُحصت " + c + " · سليمة: " + s + " · تالفة: " + b
-                        + (b == 0 ? "\nكل الملفات سليمة" : "\nأُصلح: " + drop);
+                        + (b == 0 ? "\nكل الملفات سليمة" : "\nحُذف: " + drop);
                 new AlertDialog.Builder(MainActivity.this)
                         .setTitle("إصلاح")
                         .setMessage(body)
