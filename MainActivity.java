@@ -87,6 +87,7 @@ public class MainActivity extends Activity {
     SeekBar seekBar;
     TransportView playView;
     boolean dragging = false;
+    boolean pendingStart = false;
     TextView repairView;
     TextView serviceView;
     final List<TextView> rowLabel = new ArrayList<>();
@@ -444,14 +445,36 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** One dialog at a time: the notification request first, and the queue starts when it comes
+     *  back. Asking for both at once loses the second dialog behind the first. */
     void downloadAll() {
         if (downloading || DownloadService.isRunning()) return;
-        askNotificationPermission();
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            pendingStart = true;
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 101);
+            return;
+        }
+        startDownloadNow();
+    }
+
+    void startDownloadNow() {
+        if (downloading || DownloadService.isRunning()) return;
         askBatteryExemption();
         downloading = true;
         DownloadService.start(this, reciter);
         updateStatus();
         ui.postDelayed(dlTick, 800);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] granted) {
+        super.onRequestPermissionsResult(code, perms, granted);
+        if (code == 101 && pendingStart) {
+            pendingStart = false;
+            startDownloadNow();
+        }
     }
 
     final Runnable dlTick = new Runnable() {
