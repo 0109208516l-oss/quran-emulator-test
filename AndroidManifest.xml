@@ -19,7 +19,7 @@
     <application
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="القرآن الكريم"
+        android:label="القرآن +"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:allowBackup="true"
         android:supportsRtl="true">

@@ -18,7 +18,8 @@ if [ -z "$MODE" ]; then echo "NO MODE REQUESTED - exiting without touching the e
 
 APK_URL="https://drive.usercontent.google.com/download?id=109upnj1HFJgTjTBF_HHw_HvOxmnu3_id&export=download&confirm=t"
 APK_MD5="d547b17b35c370679abba06074dc8244"
-PKG=com.instinct.quran2
+PKG=com.instinct.quran3
+ACT=com.instinct.quran3/com.instinct.quran2.MainActivity
 STAGE=/sdcard/Android/data/$PKG/files/Music/staging
 LIB=/data/data/$PKG/files/quran
 export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
@@ -272,7 +273,7 @@ uitxt() { dump; cp /tmp/ui.xml "shots/ui-$1.xml"; echo "UIDUMP $1"; }
 alltext() { grep -o 'text="[^"]*"' /tmp/ui.xml | grep -v 'text=""' | sed 's/^text="//; s/"$//' | head -60; }
 
 # media session of our package only
-msess() { adb shell dumpsys media_session 2>/dev/null | grep -A26 "quran com.instinct.quran2" | head -30; }
+msess() { adb shell dumpsys media_session 2>/dev/null | grep -A26 "quran com.instinct.quran3" | head -30; }
 st() { msess | grep -o 'state=[A-Z]*([0-9]*)' | head -1 | sed 's/.*(\([0-9]*\)).*/\1/'; }
 pos() { msess | grep -o 'position=[0-9]*' | head -1 | cut -d= -f2; }
 meta_line() { msess | grep -o 'metadata: size=[0-9]*, description=.*' | head -1; }
@@ -307,7 +308,7 @@ open_player() {
   if on_player; then echo "PLAYER via المشغل"; return 0; fi
   adb shell am force-stop $PKG >/dev/null 2>&1
   sleep 2
-  adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1
+  adb shell am start -W -n $ACT >/dev/null 2>&1
   sleep 12
   if on_player; then echo "PLAYER via relaunch"; return 0; fi
   echo "PLAYER NOT REACHED"
@@ -318,14 +319,14 @@ open_player() {
 launch_home() {
   adb shell am force-stop $PKG >/dev/null 2>&1
   sleep 2
-  adb shell am start -W -n $PKG/.MainActivity >/dev/null 2>&1
+  adb shell am start -W -n $ACT >/dev/null 2>&1
   sleep 12
   dump
 }
 launch_surah() { # $1 = surah number
   adb shell am force-stop $PKG >/dev/null 2>&1
   sleep 2
-  adb shell am start -W -n $PKG/.MainActivity --ei surah "$1" >/dev/null 2>&1
+  adb shell am start -W -n $ACT --ei surah "$1" >/dev/null 2>&1
 }
 
 # ---------- library ----------
@@ -466,7 +467,7 @@ if [ "$MODE" = "probe" ]; then
     echo "t$i state=$(st) pos=$(pos) meta=[$(meta_line)]"
   done
   adb shell dumpsys media_session > shots/probe-media.txt 2>&1
-  sed -n '/quran com.instinct.quran2/,/^    [A-Za-z]/p' shots/probe-media.txt | head -25
+  sed -n '/quran com.instinct.quran3/,/^    [A-Za-z]/p' shots/probe-media.txt | head -25
   shot probe-player
   uitxt probe-player
   adb shell dumpsys notification --noredact > shots/probe-notif.txt 2>&1
@@ -622,7 +623,7 @@ if [ "$MODE" = "repair" ]; then
   adb push /tmp/selfcheck.xml /data/data/$PKG/shared_prefs/selfcheck.xml > shots/09-push.txt 2>&1; cat shots/09-push.txt
   adb shell "chown $UID9:$UID9 /data/data/$PKG/shared_prefs/selfcheck.xml; chmod 660 /data/data/$PKG/shared_prefs/selfcheck.xml" 2>&1
   adb shell "cat /data/data/$PKG/shared_prefs/selfcheck.xml" > shots/09-marker.txt 2>&1; cat shots/09-marker.txt
-  adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+  adb shell am start -W -n $ACT > /dev/null 2>&1
   sleep 16
   open_player
   tap_text "تشخيص"; sleep 8; uitxt 09-selfcheck-dialog; shot 09-selfcheck-dialog
@@ -664,7 +665,7 @@ if [ "$MODE" = "probe-bg" ]; then
   c1=$(pos); cs1=$(st); sleep 30; c2=$(pos); cs2=$(st)
   echo "BG screenoff state=$cs1->$cs2 pos=$c1->$c2"
   adb shell input keyevent 26; sleep 2
-  adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 6
+  adb shell am start -n $ACT > /dev/null 2>&1; sleep 6
   d1=$(pos); ds1=$(st)
   echo "BG back state=$ds1 pos=$d1"
   adb shell dumpsys media_session > shots/bg-session.txt 2>&1
@@ -690,8 +691,8 @@ if [ "$MODE" = "probe-bg" ]; then
   echo "HADITH waiting 150s with the app alive"
   sleep 150
   adb shell "dumpsys notification --noredact" > shots/notif-alive.txt 2>&1
-  echo "HADITH alive notification rows: $(grep -c "pkg=com.instinct.quran2" shots/notif-alive.txt)"
-  grep -a -A12 "pkg=com.instinct.quran2" shots/notif-alive.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
+  echo "HADITH alive notification rows: $(grep -c "pkg=com.instinct.quran3" shots/notif-alive.txt)"
+  grep -a -A12 "pkg=com.instinct.quran3" shots/notif-alive.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
   adb shell "dumpsys alarm" > shots/alarms-after-alive.txt 2>&1
   echo "HADITH alarms after the alive fire: $(grep -c "$PKG" shots/alarms-after-alive.txt)"
   adb shell logcat -d -t 500 > shots/hadith-logcat-alive.txt 2>&1
@@ -704,8 +705,8 @@ if [ "$MODE" = "probe-bg" ]; then
   echo "HADITH alarms after kill: $(grep -c "$PKG" shots/alarms-after-kill.txt)"
   sleep 150
   adb shell "dumpsys notification --noredact" > shots/notif-after.txt 2>&1
-  echo "HADITH killed notification rows: $(grep -c "pkg=com.instinct.quran2" shots/notif-after.txt)"
-  grep -a -A12 "pkg=com.instinct.quran2" shots/notif-after.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
+  echo "HADITH killed notification rows: $(grep -c "pkg=com.instinct.quran3" shots/notif-after.txt)"
+  grep -a -A12 "pkg=com.instinct.quran3" shots/notif-after.txt | grep -aiE "حديث|صحيح|android.title|android.text" | head -6
   adb shell logcat -d -t 500 > shots/hadith-logcat-killed.txt 2>&1
   grep -a "hadith" shots/hadith-logcat-killed.txt | tail -6
   adb shell "dumpsys alarm" > shots/alarms-relaunch.txt 2>&1
@@ -856,7 +857,7 @@ if [ "$MODE" = "dl-bg" ]; then
   echo "--- final counts"
   echo "raw=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" | tr -dc '0-9') enc=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.enc'" | tr -dc '0-9')"
 
-  adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1
+  adb shell am start -W -n $ACT > /dev/null 2>&1
   sleep 8
   open_list > /dev/null 2>&1
   shot dlbg-04-after
@@ -883,7 +884,7 @@ if [ "$MODE" = "dl-keep" ]; then
   echo "=== play surah 1 while the queue is still filling"
   raw_play=$(adb shell "ls -1 $LIB/fares 2>/dev/null | grep -c '\.raw'" 2>/dev/null | tr -dc '0-9')
   echo "raw files at the moment playback starts: ${raw_play:-0}"
-  adb shell am start -n $PKG/.MainActivity --ei surah 1 > /dev/null 2>&1
+  adb shell am start -n $ACT --ei surah 1 > /dev/null 2>&1
   s1=""; p1=""
   for w in $(seq 1 12); do
     sleep 2
@@ -1018,7 +1019,7 @@ if [ "$MODE" = "read" ]; then
 
   echo "--- 1) reading by surah, the app's night look (defaults: dark, surah mode, al-Fatiha)"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
-  adb shell am start -W -n $PKG/.MainActivity --ei read 1 >/dev/null 2>&1
+  adb shell am start -W -n $ACT --ei read 1 >/dev/null 2>&1
   sleep 15
   shot r1-reader-surah-night
   uitxt r1-reader-surah-night
@@ -1052,7 +1053,7 @@ if [ "$MODE" = "read" ]; then
 
   echo "--- 5) search"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
-  adb shell am start -W -n $PKG/.MainActivity --es search "الرحمن" >/dev/null 2>&1
+  adb shell am start -W -n $ACT --es search "الرحمن" >/dev/null 2>&1
   sleep 18
   shot r6-search
   uitxt r6-search
@@ -1072,7 +1073,7 @@ if [ "$MODE" = "read" ]; then
   echo "--- LIST with sizes:"; alltext | head -24
   echo "--- on disk: $(adb shell du -sh $LIB 2>/dev/null | tr -d '\r')"
   adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
-  adb shell am start -W -n $PKG/.MainActivity --ei dls 1 >/dev/null 2>&1
+  adb shell am start -W -n $ACT --ei dls 1 >/dev/null 2>&1
   sleep 15
   shot r8-downloads
   uitxt r8-downloads

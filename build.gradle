@@ -24,7 +24,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.instinct.quran2'
+        applicationId 'com.instinct.quran3'
         minSdk 24
         targetSdk 34
         versionCode 82
