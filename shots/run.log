@@ -28901,3 +28901,247 @@ NO MODE REQUESTED - exiting without touching the emulator
 START 2026-12-26T00:07:06Z
 job 9d7266fe5d87240cd144f0a4507eca55 mode=none
 NO MODE REQUESTED - exiting without touching the emulator
+START 2026-12-26T00:13:20Z
+job 9d7266fe5d87240cd144f0a4507eca55 mode=repair
+=== fetch apk
+using the apk committed in the repo
+914f2606371d4383cd81c4e86443de33  app.apk
+-rw-r--r-- 1 runner runner 31289 Dec 26 00:13 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 40s
+=== guest net check
+ping rc=1
+=== install
+install rc=0
+Performing Streamed Install
+Success
+LIST via القرآن
+UIDUMP list-before-download
+UIDUMP dl-dialog
+SHOT dl-dialog
+NOTFOUND ابدأ
+NO ابدأ BUTTON - continuing, the download may already have started
+DOWNLOAD STARTED for fares
+SHOT dl-started
+prep 1 stored=2
+prep 2 stored=3
+prep 3 stored=4
+prep 4 stored=6
+prep 5 stored=8
+prep 6 stored=10
+prep 7 stored=12
+prep stopped with 14 stored
+--- repair prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="broken" value="0" />
+    <string name="scheduleError">none</string>
+    <string name="scheduleResult">1</string>
+    <long name="lastRun" value="1798244230456" />
+    <boolean name="armed" value="true" />
+    <int name="sound" value="14" />
+    <int name="missing" value="100" />
+    <int name="checked" value="14" />
+    <int name="fixed" value="0" />
+    <string name="lastReport">إصلاح تلقائي: فُحصت 14 · سليمة: 14 · تالفة: 0 · أُصلح: 0 · ناقصة: 100</string>
+</map>
+--- jobscheduler grep:
+    <0>com.instinct.quran2::timeout-reg:
+    <0>com.instinct.quran2::.schedulePersisted():
+    <0>com.instinct.quran2::anr:
+    <0>com.instinct.quran2::timeout-total:
+  JOB #u0a209/4207: 6615a52 com.instinct.quran2/.RepairJob
+    u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+    Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      Service: com.instinct.quran2/.RepairJob
+    JobStatus{6615a52 #u0a209/4207 com.instinct.quran2/.RepairJob u=0 s=10209 TIME=-2s436ms:+11h59m57s564ms NET PERIODIC READY}: 21777004
+    10209:com.instinct.quran2=false
+    ##u0a209/4207 from u0a209 active: com.instinct.quran2 [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a209/4207 from u0a209: com.instinct.quran2 RUNNABLE
+    TopAppTimer{<0>com.instinct.quran2} started at 52108 (127348ms ago)
+      com.instinct.quran2.MainActivity
+      <0>com.instinct.quran2
+  0-ComponentInfo{com.instinct.quran2/com.instinct.quran2.RepairJob}: com.instinct.quran2
+  10209: {com.instinct.quran2}
+  u0a209 / com.instinct.quran2:
+          -50s353ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -50s276ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -50s269ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -49s390ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -49s390ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -45s683ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -45s675ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -45s529ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -45s528ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -45s246ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -45s233ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -44s182ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -44s181ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -44s049ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -44s043ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -42s760ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -42s759ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -39s326ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -39s323ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -39s304ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -39s297ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -38s474ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -38s473ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -38s364ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -38s361ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -37s769ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -37s769ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -37s398ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -37s394ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -36s343ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -36s342ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -33s914ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -33s913ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -33s035ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -33s033ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -32s180ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -32s179ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -31s051ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -31s049ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -31s001ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -31s000ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -30s960ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -30s959ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -30s691ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -30s690ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -28s313ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -28s302ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -27s532ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -27s531ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -26s551ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -26s519ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -22s944ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -22s901ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -20s953ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -20s951ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -20s945ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -20s940ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -20s536ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -20s534ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -20s533ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob cancelled while waiting for bind
+          -20s532ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -19s643ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -19s637ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -19s564ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -19s563ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -17s897ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -17s895ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -17s630ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -17s629ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -15s139ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -15s054ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -14s926ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -14s912ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -12s189ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -12s188ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+          -11s274ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+          -11s273ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -8s269ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -8s268ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -8s230ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -8s185ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -7s733ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -7s725ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -6s648ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -6s641ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -6s510ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -6s505ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -4s988ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -4s987ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -4s782ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -4s781ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -4s472ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -4s469ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -4s393ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -4s372ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+           -2s452ms START-P: #u0a209/4207 com.instinct.quran2/.RepairJob
+           -2s451ms  STOP-P: #u0a209/4207 com.instinct.quran2/.RepairJob canceled
+  Slot #0(ID=66665956): 6615a52 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+      869f9a1 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      c54e669 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      7ea84a2 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      5c29697 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      4234543 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      779aa54 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      d2f6153 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      bae70b7 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      b0b0478 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      88ba8ca #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      eff7179 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      817ce3c #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      4d23937 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      e08b299 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      8e9ee12 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      ffce1ba #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      ca72d29 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      f42a862 #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+      67ac75f #u0a209/4207 com.instinct.quran2/.RepairJob
+      u0a209 tag=*job*/com.instinct.quran2/.RepairJob
+      Source: uid=u0a209 user=0 pkg=com.instinct.quran2
+        Service: com.instinct.quran2/.RepairJob
+    PackageStats{0-com.instinct.quran2#runEJ=0 #runReg=1 #stagedEJ=0 #stagedReg=0 }
