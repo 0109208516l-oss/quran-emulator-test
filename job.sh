@@ -678,7 +678,11 @@ if [ "$MODE" = "probe-bg" ]; then
   adb shell "dumpsys alarm" > shots/alarms-before-kill.txt 2>&1
   echo "HADITH alarms before kill: $(grep -c "$PKG" shots/alarms-before-kill.txt)"
   grep -a -B2 -A4 "$PKG" shots/alarms-before-kill.txt | head -14
-  adb shell am force-stop $PKG; sleep 3
+  # am kill kills the process without putting the package in the stopped state (force-stop
+  # cancels the package's alarms, which is harsher than what Android does under memory pressure)
+  adb shell am kill $PKG; sleep 3
+  adb shell "pidof $PKG" > shots/pid-after-kill.txt 2>&1
+  echo "PID after kill: $(cat shots/pid-after-kill.txt)"
   adb shell "dumpsys alarm" > shots/alarms-after-kill.txt 2>&1
   echo "HADITH alarms after kill: $(grep -c "$PKG" shots/alarms-after-kill.txt)"
   sleep 75
