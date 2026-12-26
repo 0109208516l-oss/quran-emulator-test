@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     static final int DIM = 0xFF9A8A62;
     static final int TXT = 0xFFF3EAD8;
 
-    int reciter = 0;
+    int reciter = 0; // restored from prefs in onCreate; the choice must survive a restart
     int current = 1;
     boolean onList = false;
     volatile boolean downloading = false;
@@ -92,6 +92,8 @@ public class MainActivity extends Activity {
         makeChannel();
         setupSession();
         startSelfCheck();
+        reciter = Math.max(0, Math.min(REC_ID.length - 1,
+                getSharedPreferences("quran", MODE_PRIVATE).getInt("reciter", 0)));
         if (Lib.countStored(this, 0) > 0 || Lib.countStored(this, 1) > 0) RepairJob.schedule(this);
         showHome();
         handleIntent(getIntent());
@@ -539,6 +541,7 @@ public class MainActivity extends Activity {
                 .setTitle("اختر القارئ")
                 .setItems(REC_NAME, (d, which) -> {
                     reciter = which;
+                    getSharedPreferences("quran", MODE_PRIVATE).edit().putInt("reciter", which).apply();
                     refreshHome();
                     if (onList) { refreshRows(); updateStatus(); }
                 })
