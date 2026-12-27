@@ -32391,3 +32391,6 @@ screen off: state= pos=
 --- notification while the screen was off:
 SHOT n5-screen-on
 PUSHED notif2
+START 2026-12-27T03:36:14Z
+job 46fcf19b7d570b2af9e00f0b6ffe4acd mode=none
+NO MODE REQUESTED - exiting without touching the emulator
