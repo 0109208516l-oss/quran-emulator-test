@@ -1284,11 +1284,25 @@ if [ "$MODE" = "play2" ]; then
   echo "at 114: $(grep -a -m1 'description=' shots/p5-media-114.txt | head -1)"
   grep -a -m1 "description=" shots/p5-media-114.txt | head -1
   adb shell input tap 940 1785 >/dev/null 2>&1
-  sleep 8
+  sleep 9
   shot p5-loop-to-1
   adb shell dumpsys media_session > shots/p5b-media.txt 2>&1
   echo "after next from 114:"; grep -a -m2 "state=PlaybackState|description=" shots/p5b-media.txt | head -2
   grep -a -m2 "description=" shots/p5b-media.txt | head -2
+  echo "--- auto-advance at the end: start 114 and let it finish by itself"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei surah 114 >/dev/null 2>&1
+  sleep 14
+  grep -a -m1 "description=" shots/p5-media-114.txt | head -1
+  for w in $(seq 1 12); do
+    sleep 8
+    d=$(adb shell dumpsys media_session | grep -a -m1 "description=" | head -1)
+    echo "auto t$w $d"
+    case "$d" in *الفاتحة*) break;; esac
+  done
+  adb shell dumpsys media_session > shots/p6-auto-loop.txt 2>&1
+  echo "--- after An-Nas finished:"; grep -a -m2 "description=" shots/p6-auto-loop.txt | head -2
+  shot p6-auto-loop
   push_shots "play2"
   exit 0
 fi

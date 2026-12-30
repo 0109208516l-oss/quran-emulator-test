@@ -618,8 +618,8 @@ public class MainActivity extends Activity {
 
     void step(int d) {
         int n = current + d;
-        if (n < 1) n = 1;
-        if (n > Surahs.COUNT) n = Surahs.COUNT;
+        if (n < 1) n = Surahs.COUNT;      // previous on Al-Fatiha wraps to the last surah
+        if (n > Surahs.COUNT) n = 1;      // next on An-Nas wraps back to Al-Fatiha
         play(n);
     }
 
