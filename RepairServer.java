@@ -24,12 +24,17 @@ public final class RepairServer {
 
     private RepairServer() {}
 
-    public static JSONObject call(JSONObject state) {
+    public static JSONObject call(Context c, JSONObject state) {
         HttpURLConnection conn = null;
         try {
             JSONObject body = new JSONObject();
             body.put("app", "quran");
-            body.put("versionCode", BuildConfig.VERSION_CODE);
+            int vc = 0;
+            try {
+                vc = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode;
+            } catch (Exception ignored) {
+            }
+            body.put("versionCode", vc);
             body.put("client", "android");
             body.put("state", state);
 

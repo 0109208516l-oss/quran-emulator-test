@@ -819,7 +819,7 @@ public class MainActivity extends Activity {
         final int rec = reciter;
         pool.execute(() -> {
             // 1) the server first: its rules are newer than any APK
-            JSONObject ans = RepairServer.call(stateForServer());
+            JSONObject ans = RepairServer.call(MainActivity.this, stateForServer());
             final List<String> lines = new ArrayList<>();
             boolean attention = false;
             if (ans == null) {
