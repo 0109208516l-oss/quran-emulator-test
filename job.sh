@@ -1241,8 +1241,10 @@ if [ "$MODE" = "play2" ]; then
   shot p2-playing
   adb shell dumpsys media_session > shots/p2-media.txt 2>&1
   echo "--- session:"; grep -a -B2 -A6 "quran com.instinct.quran2" shots/p2-media.txt | grep -aE "state=PlaybackState|metadata|description" | head -4
-  echo "--- the next button"
-  tap_text "التالي"
+  echo "--- the next button (tapped by its place on the controls row: the buttons are drawn shapes)"
+  uitxt p2-before-next
+  grep -o 'content-desc="[^"]*"' /tmp/ui.xml | head -6
+  adb shell input tap 940 1785 >/dev/null 2>&1
   sleep 2
   for w in $(seq 1 20); do
     s=$(st); echo "next t$w state=$s title=$(meta_name)"
@@ -1254,7 +1256,7 @@ if [ "$MODE" = "play2" ]; then
   adb shell dumpsys media_session > shots/p2b-media.txt 2>&1
   echo "--- session after next:"; grep -a -A6 "quran com.instinct.quran2" shots/p2b-media.txt | grep -aE "state=PlaybackState|description" | head -3
   echo "--- the previous button"
-  tap_text "السابق"
+  adb shell input tap 172 1785 >/dev/null 2>&1
   sleep 2
   for w in $(seq 1 20); do
     s=$(st); echo "prev t$w state=$s title=$(meta_name)"
@@ -1273,6 +1275,20 @@ if [ "$MODE" = "play2" ]; then
   adb shell input keyevent 26 >/dev/null 2>&1
   sleep 3
   shot p4-screen-on
+
+  echo "--- the loop: surah 114, then next, must come back to Al-Fatiha"
+  adb shell am force-stop $PKG >/dev/null 2>&1; sleep 2
+  adb shell am start -W -n $ACT --ei surah 114 >/dev/null 2>&1
+  sleep 12
+  adb shell dumpsys media_session > shots/p5-media-114.txt 2>&1
+  echo "at 114: $(grep -a -m1 'description=' shots/p5-media-114.txt | head -1)"
+  grep -a -m1 "description=" shots/p5-media-114.txt | head -1
+  adb shell input tap 940 1785 >/dev/null 2>&1
+  sleep 8
+  shot p5-loop-to-1
+  adb shell dumpsys media_session > shots/p5b-media.txt 2>&1
+  echo "after next from 114:"; grep -a -m2 "state=PlaybackState|description=" shots/p5b-media.txt | head -2
+  grep -a -m2 "description=" shots/p5b-media.txt | head -2
   push_shots "play2"
   exit 0
 fi
