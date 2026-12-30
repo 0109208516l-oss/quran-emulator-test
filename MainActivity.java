@@ -37,6 +37,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.SecureRandom;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -63,6 +65,8 @@ public class MainActivity extends Activity {
     static final int TXT = 0xFFF3EAD8;
 
     int reciter = 0; // restored from prefs in onCreate; the choice must survive a restart
+    int resumeMs = 0;   // where he stopped in this surah, restored on launch
+    int tickCount = 0;
     int current = 1;
     boolean onList = false;
     volatile boolean downloading = false;
@@ -101,6 +105,9 @@ public class MainActivity extends Activity {
         startSelfCheck();
         reciter = Math.max(0, Math.min(REC_ID.length - 1,
                 getSharedPreferences("quran", MODE_PRIVATE).getInt("reciter", 0)));
+        current = Math.max(1, Math.min(Surahs.COUNT,
+                getSharedPreferences("quran", MODE_PRIVATE).getInt("cur", 1)));
+        resumeMs = Math.max(0, getSharedPreferences("quran", MODE_PRIVATE).getInt("posMs", 0));
         long every = getSharedPreferences("quran", MODE_PRIVATE).getLong("hadithEvery", 0L);
         if (every > 0) HadithAlarm.arm(this, every); // keep the reminder armed after a restart
         if (Lib.countStored(this, 0) > 0 || Lib.countStored(this, 1) > 0) RepairJob.schedule(this);
@@ -593,6 +600,7 @@ public class MainActivity extends Activity {
                     if (timeView != null) timeView.setText(clock(ms));
                     if (totalView != null) totalView.setText(clock(dur));
                     if (seekBar != null && !dragging && dur > 0) seekBar.setProgress((int) (1000L * ms / dur));
+                    if (++tickCount % 5 == 0) savePos();   // survive a kill without warning
                 }
                 ui.postDelayed(this, 1000);
             }
@@ -610,6 +618,7 @@ public class MainActivity extends Activity {
 
     void pause() {
         playing = false;
+        savePos();
         if (playView != null) playView.setPlaying(false);
         try { if (player != null) player.pause(); } catch (Exception ignored) { }
         KeepAliveService.stop(this);
@@ -642,6 +651,10 @@ public class MainActivity extends Activity {
             player = new MediaPlayer();
             player.setDataSource(f.getAbsolutePath());
             player.prepare();
+            if (resumeMs > 0) {
+                try { player.seekTo(resumeMs); } catch (Exception ignored) { }
+                resumeMs = 0;
+            }
             player.start();
             playing = true;
             if (playView != null) playView.setPlaying(true);
@@ -766,12 +779,63 @@ public class MainActivity extends Activity {
         }
     };
 
+    int playerPos() {
+        try { return player == null ? 0 : player.getCurrentPosition(); } catch (Exception e) { return 0; }
+    }
+
+    void savePos() {
+        getSharedPreferences("quran", MODE_PRIVATE).edit()
+                .putInt("cur", current)
+                .putInt("posMs", playerPos())
+                .apply();
+    }
+
+    @Override
+    protected void onPause() {
+        savePos();
+        super.onPause();
+    }
+
+    JSONObject stateForServer() {
+        JSONObject st = new JSONObject();
+        try {
+            SharedPreferences q = getSharedPreferences("quran", MODE_PRIVATE);
+            st.put("reciter", reciter);
+            st.put("hadithEvery", q.getLong("hadithEvery", 0L));
+            st.put("cur", current);
+            st.put("posMs", playerPos());
+            st.put("encFiles", Lib.encCount(this));
+            st.put("rawFiles", Lib.rawCount(this));
+            st.put("aesPresent", Lib.aesPresent(this));
+        } catch (Exception ignored) {
+        }
+        return st;
+    }
+
     void repairDialog() {
         repairRunning = true;
         repairStatus = "يعمل…";
         if (repairView != null) repairView.setText("إصلاح: يعمل…");
         final int rec = reciter;
         pool.execute(() -> {
+            // 1) the server first: its rules are newer than any APK
+            JSONObject ans = RepairServer.call(stateForServer());
+            final List<String> lines = new ArrayList<>();
+            boolean attention = false;
+            if (ans == null) {
+                lines.add("السيرفر مش متاح دلوقتي — الإصلاح اتعمل على الموبايل");
+            } else {
+                try {
+                    JSONArray rep = ans.optJSONArray("report");
+                    if (rep != null) for (int i = 0; i < rep.length(); i++) lines.add(rep.getString(i));
+                    attention = ans.optBoolean("attention", false);
+                    JSONObject st = ans.optJSONObject("state");
+                    if (st != null) applyServerState(st);
+                } catch (Exception e) {
+                    lines.add("رد السيرفر مش مفهوم — الإصلاح اتعمل على الموبايل");
+                }
+            }
+            // 2) the local check always runs as well
             int checked = 0, sound = 0, broken = 0;
             List<String> dropped = new ArrayList<>();
             for (int n = 1; n <= Surahs.COUNT; n++) {
@@ -782,22 +846,41 @@ public class MainActivity extends Activity {
                 if (ok) sound++;
                 else { broken++; f.delete(); dropped.add(Surahs.three(n)); }
             }
-            final int c = checked, s = sound, b = broken;
+            final boolean attn = attention;
+            final int c = checked, sd = sound, b = broken;
             final String drop = dropped.isEmpty() ? "" : android.text.TextUtils.join(", ", dropped);
             ui.post(() -> {
                 repairRunning = false;
                 repairStatus = "متوقف";
                 if (repairView != null) repairView.setText("إصلاح: متوقف");
-                String body = "فُحصت " + c + " · سليمة: " + s + " · تالفة: " + b
-                        + (b == 0 ? "\nكل الملفات سليمة" : "\nحُذف: " + drop);
+                StringBuilder body = new StringBuilder();
+                for (String l : lines) body.append(l).append("\n");
+                body.append("\nفُحصت ").append(c).append(" · سليمة: ").append(sd).append(" · تالفة: ").append(b);
+                if (b > 0) body.append("\nحُذف: ").append(drop);
+                if (!Lib.aesPresent(MainActivity.this) && Lib.encCount(MainActivity.this) > 0) {
+                    body.append("\nالمفتاح مش موجود والملفات المشفّرة موجودة — مش هعمل مفتاح جديد عشان مايضيعش اللي متخزن.");
+                }
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("إصلاح")
-                        .setMessage(body)
+                        .setTitle(attn ? "إصلاح — محتاج انتباهك" : "إصلاح")
+                        .setMessage(body.toString())
                         .setPositiveButton("إغلاق", null)
                         .show();
                 if (onList) refreshRows();
             });
         });
+    }
+
+    void applyServerState(JSONObject st) {
+        try {
+            if (st.has("reciter")) reciter = Math.max(0, Math.min(REC_ID.length - 1, st.getInt("reciter")));
+            if (st.has("cur")) current = Math.max(1, Math.min(Surahs.COUNT, st.getInt("cur")));
+            if (st.has("posMs")) resumeMs = Math.max(0, st.getInt("posMs"));
+            SharedPreferences.Editor e = getSharedPreferences("quran", MODE_PRIVATE).edit()
+                    .putInt("reciter", reciter).putInt("cur", current).putInt("posMs", resumeMs);
+            if (st.has("hadithEvery")) e.putLong("hadithEvery", st.getLong("hadithEvery"));
+            e.apply();
+        } catch (Exception ignored) {
+        }
     }
 
     boolean headerOk(File f) {
