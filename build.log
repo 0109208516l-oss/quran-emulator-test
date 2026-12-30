@@ -23,7 +23,7 @@ Loading package information...                                                  
 + echo sdk.dir=/usr/local/lib/android/sdk
 + curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 + ls -l /tmp/gradle.zip
--rw-r--r-- 1 runner runner 134184980 Dec 30 02:04 /tmp/gradle.zip
+-rw-r--r-- 1 runner runner 134184980 Dec 30 02:17 /tmp/gradle.zip
 + mkdir -p /home/runner/g
 + unzip -q /tmp/gradle.zip -d /home/runner/g
 + python3 tools/build_quran_text.py
@@ -96,14 +96,14 @@ to this project's gradle.properties.
 > Task :compressDebugAssets
 > Task :desugarDebugFileDependencies
 > Task :processDebugJavaRes NO-SOURCE
-> Task :processDebugManifestForPackage
-> Task :mergeDebugJavaResource
-> Task :mergeDebugStartupProfile
 > Task :checkDebugDuplicateClasses
+> Task :mergeDebugStartupProfile
+> Task :processDebugManifestForPackage
+> Task :mergeExtDexDebug
+> Task :mergeDebugJavaResource
 > Task :mergeDebugJniLibFolders
 > Task :mergeDebugNativeLibs NO-SOURCE
 > Task :stripDebugDebugSymbols NO-SOURCE
-> Task :mergeExtDexDebug
 > Task :mergeLibDexDebug
 > Task :processDebugResources
 > Task :validateSigningDebug
@@ -121,9 +121,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :createDebugApkListingFileRedirect
 > Task :assembleDebug
 
-BUILD SUCCESSFUL in 33s
+BUILD SUCCESSFUL in 24s
 33 actionable tasks: 33 executed
 + ls -l build/outputs/apk/debug/
 total 52
--rw-r--r-- 1 runner runner   404 Dec 30 02:04 output-metadata.json
--rw-r--r-- 1 runner runner 48664 Dec 30 02:04 quran-debug.apk
+-rw-r--r-- 1 runner runner   404 Dec 30 02:18 output-metadata.json
+-rw-r--r-- 1 runner runner 48664 Dec 30 02:18 quran-debug.apk
