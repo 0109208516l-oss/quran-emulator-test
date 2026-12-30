@@ -32501,20 +32501,20 @@ SHOT p3-screen-off
 after 20s with the screen off: state= pos=
 SHOT p4-screen-on
 PUSHED play2
-START 2026-12-30T02:12:58Z
-job 451aa002e9b312dd3df2cabaa8b41347 mode=play2
+START 2026-12-30T02:18:12Z
+job e193fc0d01eb886fcf9f115c051eee8d mode=play2
 === fetch apk
 using the apk committed in the repo
 dde88f02359556e18b14ce6ac6a976fa  app.apk
--rw-r--r-- 1 runner runner 48664 Dec 30 02:12 app.apk
+-rw-r--r-- 1 runner runner 48664 Dec 30 02:18 app.apk
 === sdk + avd
 yes: standard output: Broken pipe
 === kvm
 ACCEL=-accel on
 === boot emulator (guest internet needs the dns flag)
-BOOTED at 45s
+BOOTED at 40s
 === guest net check
-ping rc=1
+ping rc=2
 === install
 install rc=0
 Performing Streamed Install
@@ -32550,8 +32550,8 @@ t24 state= pos= raw=889291
 t25 state= pos= raw=889291
 SHOT p2-playing
 --- session:
---- the next button
-NOTFOUND التالي
+--- the next button (tapped by its place on the controls row: the buttons are drawn shapes)
+UIDUMP p2-before-next
 next t1 state= title=
 next t2 state= title=
 next t3 state= title=
@@ -32575,7 +32575,6 @@ next t20 state= title=
 SHOT p2b-next-surah
 --- session after next:
 --- the previous button
-NOTFOUND السابق
 prev t1 state= title=
 prev t2 state= title=
 prev t3 state= title=
@@ -32601,4 +32600,11 @@ SHOT p2c-prev-surah
 SHOT p3-screen-off
 after 20s with the screen off: state= pos=
 SHOT p4-screen-on
+--- the loop: surah 114, then next, must come back to Al-Fatiha
+at 114:       metadata: size=2, description=الناس, فارس عباد, null
+      metadata: size=2, description=الناس, فارس عباد, null
+SHOT p5-loop-to-1
+after next from 114:
+      metadata: size=2, description=الناس, فارس عباد, null
+      metadata: size=0, description=null, null, null
 PUSHED play2
