@@ -9,7 +9,7 @@ echo "START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 H=$(md5sum "$0" | cut -d' ' -f1)
 MODE="${MODE:-}"
 if [ -z "$MODE" ]; then
-  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif read notif2; do
+  for m in probe repair sweep-fares sweep-basit icon dl-bg dl-keep dl-notif read notif2 play2; do
     [ -f "shots/MODE-$m" ] && MODE=$m
   done
 fi
@@ -85,6 +85,8 @@ exact, part = [], []
 for m in re.finditer(r'<node[^>]*>', xml):
     s = m.group(0)
     t = re.search(r'text="([^"]*)"', s)
+    if not t or not t.group(1).strip():
+        t = re.search(r'content-desc="([^"]*)"', s)
     b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s)
     if not (t and b):
         continue
@@ -1210,6 +1212,68 @@ if [ "$MODE" = "notif2" ]; then
   sleep 3
   shot n5-screen-on
   push_shots "notif2"
+  exit 0
+fi
+
+# ================= play2: one tap on a fresh install must play, with nothing downloaded =========
+if [ "$MODE" = "play2" ]; then
+  PKG=com.instinct.quran2
+  ACT=com.instinct.quran2/.MainActivity
+  LIB=/data/data/$PKG/files/quran
+  echo "=== PLAY2: fresh install, nothing downloaded, one tap"
+  adb shell wm size 1080x2400
+  adb shell wm density 480
+  sleep 5
+  adb shell dumpsys deviceidle whitelist +$PKG >/dev/null 2>&1
+  adb shell pm clear $PKG >/dev/null 2>&1
+  sleep 3
+  echo "files before: $(adb shell "ls $LIB/fares 2>/dev/null | wc -l" | tr -dc 0-9)"
+  adb shell am start -W -n $ACT --ei surah 1 >/dev/null 2>&1
+  sleep 9
+  shot p1-first-tap
+  echo "raw bytes after 9s: $(adb shell "stat -c %s $LIB/fares/001.raw 2>/dev/null" | tr -dc 0-9)"
+  for w in $(seq 1 25); do
+    s=$(st); p=$(pos)
+    echo "t$w state=$s pos=$p raw=$(adb shell "stat -c %s $LIB/fares/001.raw 2>/dev/null" | tr -dc 0-9)"
+    [ "$s" = "3" ] && break
+    sleep 3
+  done
+  shot p2-playing
+  adb shell dumpsys media_session > shots/p2-media.txt 2>&1
+  echo "--- session:"; grep -a -B2 -A6 "quran com.instinct.quran2" shots/p2-media.txt | grep -aE "state=PlaybackState|metadata|description" | head -4
+  echo "--- the next button"
+  tap_text "التالي"
+  sleep 2
+  for w in $(seq 1 20); do
+    s=$(st); echo "next t$w state=$s title=$(meta_name)"
+    [ "$s" = "3" ] && break
+    sleep 3
+  done
+  sleep 3
+  shot p2b-next-surah
+  adb shell dumpsys media_session > shots/p2b-media.txt 2>&1
+  echo "--- session after next:"; grep -a -A6 "quran com.instinct.quran2" shots/p2b-media.txt | grep -aE "state=PlaybackState|description" | head -3
+  echo "--- the previous button"
+  tap_text "السابق"
+  sleep 2
+  for w in $(seq 1 20); do
+    s=$(st); echo "prev t$w state=$s title=$(meta_name)"
+    [ "$s" = "3" ] && break
+    sleep 3
+  done
+  sleep 2
+  shot p2c-prev-surah
+  adb shell dumpsys media_session > shots/p2c-media.txt 2>&1
+  echo "--- session after previous:"; grep -a -A6 "quran com.instinct.quran2" shots/p2c-media.txt | grep -aE "state=PlaybackState|description" | head -3
+  adb shell input keyevent 26 >/dev/null 2>&1
+  sleep 6
+  shot p3-screen-off
+  sleep 20
+  echo "after 20s with the screen off: state=$(st) pos=$(pos)"
+  adb shell input keyevent 26 >/dev/null 2>&1
+  sleep 3
+  shot p4-screen-on
+  push_shots "play2"
   exit 0
 fi
 

@@ -628,14 +628,15 @@ public class MainActivity extends Activity {
         refreshHome();
         File f = playable(n);
         if (f == null) {
-            if (onList) {
-                Toast.makeText(this, "السورة غير محمّلة بعد. اضغط مطولاً لتنزيلها", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, "السورة غير محمّلة بعد", Toast.LENGTH_SHORT).show();
-            }
-            publish("NONE");
+            // Not on the phone yet. Fetch this one surah and start the moment there is enough to
+            // play, so a fresh install plays with a single tap instead of asking him to download.
+            startOnDemand(n);
             return;
         }
+        startPlayer(f);
+    }
+
+    void startPlayer(File f) {
         try {
             if (player != null) { player.release(); player = null; }
             player = new MediaPlayer();
@@ -645,7 +646,7 @@ public class MainActivity extends Activity {
             playing = true;
             if (playView != null) playView.setPlaying(true);
             if (seekBar != null) seekBar.setProgress(0);
-            player.setOnCompletionListener(mp -> { if (current < Surahs.COUNT) play(current + 1); });
+            player.setOnCompletionListener(mp -> play(current >= Surahs.COUNT ? 1 : current + 1));   // surah after surah, then back to 1
             KeepAliveService.start(this);
             publish("PLAYING");
             ui.removeCallbacks(tick);
@@ -657,7 +658,51 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------------- dialogs ----------------
+    // ---------------- playing a surah that is not on the phone yet ----------------
+
+    volatile boolean onDemand = false;
+    int onDemandSura = 0;
+    int onDemandWaited = 0;
+
+    final Runnable onDemandPoll = new Runnable() {
+        public void run() {
+            if (!onDemand) return;
+            File f = playable(onDemandSura);
+            if (f != null) {
+                onDemand = false;
+                startPlayer(f);
+                return;
+            }
+            if (onDemandWaited++ > 60) {
+                onDemand = false;
+                Toast.makeText(MainActivity.this, "تعذر تحميل السورة — اتأكد من الإنترنت وحاول تاني", Toast.LENGTH_LONG).show();
+                publish("NONE");
+                return;
+            }
+            ui.postDelayed(this, 1200);
+        }
+    };
+
+    void startOnDemand(int n) {
+        onDemandSura = n;
+        onDemandWaited = 0;
+        onDemand = true;
+        Toast.makeText(this, "جاري تحميل " + Surahs.name(n) + "…", Toast.LENGTH_SHORT).show();
+        publish("NONE");
+        KeepAliveService.start(this);
+        final int rec = reciter;
+        final int sura = n;
+        pool.execute(() -> {
+            try {
+                Lib.download(MainActivity.this, rec, sura);
+                if (Lib.awaitingEncryption(MainActivity.this, rec, sura)) RepairJob.schedule(MainActivity.this);
+            } catch (Exception ignored) {
+            }
+        });
+        ui.removeCallbacks(onDemandPoll);
+        ui.postDelayed(onDemandPoll, 1500);
+    }
+
 
     void pickReciter() {
         new AlertDialog.Builder(this)
