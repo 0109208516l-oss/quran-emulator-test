@@ -32608,3 +32608,117 @@ after next from 114:
       metadata: size=2, description=الناس, فارس عباد, null
       metadata: size=0, description=null, null, null
 PUSHED play2
+START 2026-12-30T02:42:12Z
+job 817616ce32bb1961cb810cf4141cec5f mode=play2
+=== fetch apk
+using the apk committed in the repo
+24d7da647fe698163e55a8ac645523e3  app.apk
+-rw-r--r-- 1 runner runner 49588 Dec 30 02:42 app.apk
+=== sdk + avd
+yes: standard output: Broken pipe
+=== kvm
+ACCEL=-accel on
+=== boot emulator (guest internet needs the dns flag)
+BOOTED at 40s
+=== guest net check
+ping rc=2
+=== install
+install rc=0
+Performing Streamed Install
+Success
+=== PLAY2: fresh install, nothing downloaded, one tap
+files before: 0
+SHOT p1-first-tap
+raw bytes after 9s: 889291
+t1 state= pos= raw=889291
+t2 state= pos= raw=889291
+t3 state= pos= raw=889291
+t4 state= pos= raw=889291
+t5 state= pos= raw=889291
+t6 state= pos= raw=889291
+t7 state= pos= raw=889291
+t8 state= pos= raw=889291
+t9 state= pos= raw=889291
+t10 state= pos= raw=889291
+t11 state= pos= raw=889291
+t12 state= pos= raw=889291
+t13 state= pos= raw=889291
+t14 state= pos= raw=889291
+t15 state= pos= raw=889291
+t16 state= pos= raw=889291
+t17 state= pos= raw=889291
+t18 state= pos= raw=889291
+t19 state= pos= raw=889291
+t20 state= pos= raw=889291
+t21 state= pos= raw=889291
+t22 state= pos= raw=889291
+t23 state= pos= raw=889291
+t24 state= pos= raw=889291
+t25 state= pos= raw=889291
+SHOT p2-playing
+--- session:
+--- the next button (tapped by its place on the controls row: the buttons are drawn shapes)
+UIDUMP p2-before-next
+next t1 state= title=
+next t2 state= title=
+next t3 state= title=
+next t4 state= title=
+next t5 state= title=
+next t6 state= title=
+next t7 state= title=
+next t8 state= title=
+next t9 state= title=
+next t10 state= title=
+next t11 state= title=
+next t12 state= title=
+next t13 state= title=
+next t14 state= title=
+next t15 state= title=
+next t16 state= title=
+next t17 state= title=
+next t18 state= title=
+next t19 state= title=
+next t20 state= title=
+SHOT p2b-next-surah
+--- session after next:
+--- the previous button
+prev t1 state= title=
+prev t2 state= title=
+prev t3 state= title=
+prev t4 state= title=
+prev t5 state= title=
+prev t6 state= title=
+prev t7 state= title=
+prev t8 state= title=
+prev t9 state= title=
+prev t10 state= title=
+prev t11 state= title=
+prev t12 state= title=
+prev t13 state= title=
+prev t14 state= title=
+prev t15 state= title=
+prev t16 state= title=
+prev t17 state= title=
+prev t18 state= title=
+prev t19 state= title=
+prev t20 state= title=
+SHOT p2c-prev-surah
+--- session after previous:
+SHOT p3-screen-off
+after 20s with the screen off: state= pos=
+SHOT p4-screen-on
+--- the loop: surah 114, then next, must come back to Al-Fatiha
+at 114:       metadata: size=2, description=الفاتحة, فارس عباد, null
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+SHOT p5-loop-to-1
+after next from 114:
+      metadata: size=2, description=البقرة, فارس عباد, null
+      metadata: size=0, description=null, null, null
+--- auto-advance at the end: start 114 and let it finish by itself
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+auto t1       metadata: size=2, description=الناس, فارس عباد, null
+auto t2       metadata: size=2, description=الفاتحة, فارس عباد, null
+--- after An-Nas finished:
+      metadata: size=2, description=الفاتحة, فارس عباد, null
+      metadata: size=0, description=null, null, null
+SHOT p6-auto-loop
